@@ -6,7 +6,7 @@ import { applyMapping, parseCsvText, suggestMapping } from '../lib/csv';
 import { sampleContactsCsv } from '../lib/sample';
 import { unknownPlaceholders } from '../lib/placeholders';
 import { draftOutputSchema } from './schema';
-import { demoOutput } from './demo';
+import { demoOutput, demoUsedIn } from './demo';
 
 const sample = (() => {
   const parsed = parseCsvText(sampleContactsCsv(), true);
@@ -52,5 +52,18 @@ describe('demo drafts', () => {
     const { output } = demoOutput(contact, custom, defaultSettings('fr'));
     expect(output.body.startsWith('Hello {{firstName}},')).toBe(true);
     expect(output.personalizationUsed).toMatch(/mode démo/);
+  });
+
+  it('show their "used" line in the interface language, even after switching', () => {
+    const contact = { ...emptyContact(), firstName: 'Claire', email: 'claire.dubois@example.net', notes: 'x' };
+    const template = BUILT_IN_TEMPLATES[0];
+    const inEnglish = demoOutput(contact as never, template as never, { ...defaultSettings('en'), uiLanguage: 'en' }).output.personalizationUsed;
+    const inFrench = demoOutput(contact as never, template as never, { ...defaultSettings('fr'), uiLanguage: 'fr' }).output.personalizationUsed;
+    expect(inEnglish).not.toBe(inFrench);
+    expect(demoUsedIn(inEnglish, 'fr')).toBe(inFrench);
+    expect(demoUsedIn(inFrench, 'en')).toBe(inEnglish);
+    expect(demoUsedIn(inFrench, 'fr')).toBe(inFrench);
+    // Anything that isn't fixture text (edited, or written by the AI) is left alone.
+    expect(demoUsedIn('Used "something else"', 'fr')).toBe('Used "something else"');
   });
 });

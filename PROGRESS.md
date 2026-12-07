@@ -559,3 +559,10 @@ covered.
 
 **Checked** at 1440 and 390 px in EN and FR, plus the tour at 1280×720 and
 1366×768 (production build on its own port). Tests added for every logic change.
+
+## Sample text in French, one tab label
+- Sample contacts load with notes, work done, where met and left open in the
+  interface language (and the example CSV download follows it). Demo drafts' "used"
+  line follows the interface language, even after switching EN/FR.
+- Review's third tab renders only one label ("Exported, not sent" or, under 640 px,
+  "Not sent"), so screen readers no longer announce both.

@@ -242,7 +242,7 @@ export function ContactsScreen() {
             <button
               type="button"
               onClick={() =>
-                downloadFile('\uFEFF' + sampleContactsCsv(), 'sample-contacts.csv', 'text/csv;charset=utf-8')
+                downloadFile('\uFEFF' + sampleContactsCsv(new Date(), settings.uiLanguage), 'sample-contacts.csv', 'text/csv;charset=utf-8')
               }
               className="font-medium underline underline-offset-4"
             >

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { applyMapping, parseCsvText, suggestMapping } from './csv';
-import { sampleContactsCsv } from './sample';
+import { db } from '../db/db';
+import { ensureSettings, updateSettings } from '../db/settings';
+import { loadSampleContacts, sampleContactsCsv } from './sample';
 
-function contactsOn(today: Date) {
-  const parsed = parseCsvText(sampleContactsCsv(today), true);
+function contactsOn(today: Date, lang: 'en' | 'fr' = 'en') {
+  const parsed = parseCsvText(sampleContactsCsv(today, lang), true);
   return applyMapping(parsed, suggestMapping(parsed.headers), { defaultType: 'client' }).contacts;
 }
 
@@ -26,4 +28,29 @@ describe('sample contacts', () => {
       expect(years.every((y) => y >= today.getFullYear() - 2 && y < today.getFullYear())).toBe(true);
     });
   }
+
+  it('come in French when the interface is French: same people, every detail translated', () => {
+    const today = new Date(2026, 11, 7);
+    const en = contactsOn(today, 'en');
+    const fr = contactsOn(today, 'fr');
+    expect(fr.map((c) => c.email)).toEqual(en.map((c) => c.email));
+    expect(fr.map((c) => c.lastContacted)).toEqual(en.map((c) => c.lastContacted));
+    for (const [i, c] of fr.entries()) {
+      for (const field of ['notes', 'serviceHistory', 'whereMet', 'openThread'] as const) {
+        // Filled in both languages or in neither, and never left in English.
+        expect(Boolean(c[field])).toBe(Boolean(en[i][field]));
+        if (c[field]) expect(c[field]).not.toBe(en[i][field]);
+      }
+    }
+    expect(fr.find((c) => c.firstName === 'Claire')?.notes).toContain('Son équipe est passée de 8 à 14 personnes');
+  });
+
+  it('load in the interface language stored in settings', async () => {
+    await Promise.all(db.tables.map((table) => table.clear()));
+    await ensureSettings();
+    await updateSettings({ uiLanguage: 'fr' });
+    await loadSampleContacts(new Date(2026, 11, 7));
+    const claire = await db.contacts.where('email').equals('claire.dubois@example.net').first();
+    expect(claire?.notes).toContain('Son équipe est passée de 8 à 14 personnes');
+  });
 });

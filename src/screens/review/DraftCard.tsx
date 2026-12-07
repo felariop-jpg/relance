@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { demoUsedIn } from '../../ai/demo';
 import { AutoTextarea } from '../../components/AutoTextarea';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
@@ -306,7 +307,7 @@ export const DraftCard = forwardRef<
 });
 
 function Personalization({ draft }: { draft: Draft }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (draft.source === 'template') {
     return (
       <p data-tour="draft-used" className="flex items-center gap-2 text-sm text-stone-600">
@@ -316,21 +317,24 @@ function Personalization({ draft }: { draft: Draft }) {
     );
   }
   if (!draft.personalizationUsed) return null;
+  // Example drafts follow the interface language even after it is switched.
+  const used =
+    draft.source === 'demo' ? demoUsedIn(draft.personalizationUsed, i18n.language === 'fr' ? 'fr' : 'en') : draft.personalizationUsed;
   return draft.notesAvailable ? (
     <p data-tour="draft-used" className="flex items-start gap-2 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-950">
       <InfoIcon className="mt-0.5 shrink-0" />
       <span>
         {/* No label when the model says it used nothing from the notes ("No source: …"). */}
-        {!/^(No source|Aucune source)\s*:/i.test(draft.personalizationUsed) && (
+        {!/^(No source|Aucune source)\s*:/i.test(used) && (
           <span className="font-semibold">{t('review.fromNotes')} </span>
         )}
-        {draft.personalizationUsed}
+        {used}
       </span>
     </p>
   ) : (
     <p data-tour="draft-used" className="flex items-start gap-2 rounded-md bg-amber-100 px-3 py-2 text-sm font-medium text-amber-950">
       <WarningIcon className="mt-0.5 shrink-0" />
-      {draft.personalizationUsed}
+      {used}
     </p>
   );
 }

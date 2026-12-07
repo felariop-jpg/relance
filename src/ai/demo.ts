@@ -56,3 +56,18 @@ export function demoOutput(
     personal,
   };
 }
+
+/**
+ * A demo draft's "used" line in the interface language, so switching EN/FR
+ * after the examples were written changes it too. Only fixture text is
+ * translated; anything else (an edited or AI-written line) is left as it is.
+ */
+export function demoUsedIn(text: string, lang: Lang): string {
+  const pairs: Record<Lang, string>[] = [
+    ...Object.values(data.openings).map((o) => ({ en: o.en[1], fr: o.fr[1] })),
+    { en: data.generic.en[1], fr: data.generic.fr[1] },
+    data.noNotes,
+  ];
+  const match = pairs.find((p) => p.en === text || p.fr === text);
+  return match ? match[lang] : text;
+}

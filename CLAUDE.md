@@ -184,7 +184,11 @@ README notes that swapping models is a one-line change.
   imports it directly (duplicate check makes it safe to click twice).
 - **Sample dates are relative** (`src/lib/sample.ts`): last-contacted dates are days
   before today and years in the text are "last year"/"two years ago" numbers, worked
-  out at load time; four contacts are never contacted. The example CSV download is
+  out at load time; four contacts are never contacted. Their notes, work done, where
+  met and left open are in the interface language at load time (EN or FR); loaded
+  contacts are the user's data and aren't rewritten when the language changes later.
+  Demo drafts' "used" line follows the interface language even after a switch
+  (`demoUsedIn`, display only). The example CSV download is
   generated from the same rows (UTF-8 with BOM, for Excel). No year is hardcoded in
   anything a user sees; examples like the "where you met" hint use a recent month.
 - **Fixture dates are relative to the snapshot date** (`{year-2}`, `{date-30}`,
@@ -619,7 +623,9 @@ README notes that swapping models is a one-line change.
   met, left open, work done, earlier drafts). Below 1280 px, one column as before.
 - **Review filters**: To review, Approved, Exported not sent up front; Skipped and
   All in a "More" menu, counts kept (`filterCounts`). They are toggle buttons
-  (`aria-pressed`), no longer ARIA tabs (a menu inside a tablist isn't valid).
+  (`aria-pressed`), no longer ARIA tabs (a menu inside a tablist isn't valid). Under
+  640 px the third reads "Not sent"; only one label is rendered (`filterLabelKey`,
+  `useMediaQuery`), so screen readers never hear both.
 - **Settings** is centred (max 63rem with its side menu); the side menu marks the
   section being read (`activeSection`, `aria-current`). The "AI" group label is
   hidden next to the side menu (duplicate); the interface language is set only by

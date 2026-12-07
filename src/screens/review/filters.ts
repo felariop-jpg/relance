@@ -35,3 +35,12 @@ export function exportableItems(drafts: Draft[], contacts: Map<string, Contact> 
     return draft.status === 'approved' && !draft.sentAt && contact && !needsInput(draft) ? [{ draft, contact }] : [];
   });
 }
+
+/**
+ * The one label a filter button shows. Phones get "Not sent" for the third tab
+ * so the row stays on one line; only this label is rendered, so a screen reader
+ * never hears both.
+ */
+export function filterLabelKey(filter: Filter, wide: boolean): 'review.filters.toSendShort' | `review.filters.${Filter}` {
+  return filter === 'toSend' && !wide ? 'review.filters.toSendShort' : `review.filters.${filter}`;
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { newDraft } from '../../db/drafts';
 import type { Draft } from '../../db/schema';
-import { FILTERS, filterCounts, MAIN_FILTERS, MORE_FILTERS } from './filters';
+import { FILTERS, filterCounts, filterLabelKey, MAIN_FILTERS, MORE_FILTERS } from './filters';
 import { pastDrafts } from './panelData';
 
 const draft = (patch: Partial<Draft>) => newDraft({ contactId: 'c', templateId: 't', language: 'en', ...patch });
@@ -32,5 +32,13 @@ describe('side panel: earlier drafts', () => {
     const other = draft({ id: 'x', contactId: 'someone-else', createdAt: '2026-09-01' });
     const writing = draft({ id: 'p', status: 'pending', createdAt: '2026-12-02' });
     expect(pastDrafts([older, current, other, newer, writing], current).map((d) => d.id)).toEqual(['new', 'old']);
+  });
+});
+
+describe('filterLabelKey', () => {
+  it('gives the third tab one short label on phones and the full one on wider screens', () => {
+    expect(filterLabelKey('toSend', false)).toBe('review.filters.toSendShort');
+    expect(filterLabelKey('toSend', true)).toBe('review.filters.toSend');
+    expect(filterLabelKey('approved', false)).toBe('review.filters.approved');
   });
 });

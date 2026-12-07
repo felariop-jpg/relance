@@ -1,12 +1,13 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMediaQuery } from '../../lib/useMediaQuery';
 import { Button } from '../../components/Button';
 import { ChevronDownIcon, DownloadIcon, KeyboardIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { deleteDrafts, isWaitingToSend, restoreDrafts, setDraftStatus } from '../../db/drafts';
 import { MarkSentForm } from './MarkSent';
-import { exportableItems, filterCounts, inFilter, MAIN_FILTERS, MORE_FILTERS, type Filter } from './filters';
+import { exportableItems, filterCounts, inFilter, filterLabelKey, MAIN_FILTERS, MORE_FILTERS, type Filter } from './filters';
 import { Menu, menuItemClass } from '../../components/Menu';
 import { ContactPanel } from './ContactPanel';
 import { enqueueDrafts } from '../../ai/batch';
@@ -40,6 +41,8 @@ export function ReviewScreen() {
 
   const visible = useMemo(() => (drafts ?? []).filter((d) => inFilter(d, filter)), [drafts, filter]);
   const counts = useMemo(() => filterCounts(drafts ?? []), [drafts]);
+  // sm breakpoint (640 px), as in the CSS.
+  const wide = useMediaQuery('(min-width: 640px)');
   const exportItems: ExportItem[] = useMemo(() => exportableItems(drafts ?? [], contacts), [drafts, contacts]);
   // Approved drafts already marked as sent: kept, but never exported again.
   const sentApproved = useMemo(() => (drafts ?? []).filter((d) => d.status === 'approved' && d.sentAt).length, [drafts]);
@@ -187,15 +190,9 @@ export function ReviewScreen() {
                   onClick={() => setFilter(f)}
                   className="min-h-9 rounded-md px-2 text-sm font-medium whitespace-nowrap text-stone-700 sm:px-3 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 aria-pressed:bg-white aria-pressed:text-stone-900 aria-pressed:shadow-sm"
                 >
-                  {f === 'toSend' ? (
-                    // Phones: "Not sent", so the row stays on one line.
-                    <>
-                      <span className="sm:hidden">{t('review.filters.toSendShort')}</span>
-                      <span className="hidden sm:inline">{t('review.filters.toSend')}</span>
-                    </>
-                  ) : (
-                    t(`review.filters.${f}`)
-                  )}{' '}
+                  {/* Phones: "Not sent", so the row stays on one line. Only one label is
+                      ever in the page, so screen readers don't read both. */}
+                  {t(filterLabelKey(f, wide))}{' '}
                   <span className="tabular-nums text-stone-600">{counts[f]}</span>
                 </button>
               ))}
