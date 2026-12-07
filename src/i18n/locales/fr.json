@@ -285,7 +285,8 @@
       "approved": "Validés",
       "toSend": "Exportés, pas envoyés",
       "skipped": "Écartés",
-      "all": "Tous"
+      "all": "Tous",
+      "more": "Plus"
     },
     "empty": {
       "title": "Aucun brouillon pour l'instant",
@@ -403,6 +404,14 @@
       "notExportedAgain": "Envoyé le {{date}}. Il ne sera pas exporté à nouveau.",
       "cardHint": "Vous avez envoyé cet e-mail depuis votre messagerie ? Indiquez-le comme envoyé pour que Relance sache quand vous avez écrit à cette personne pour la dernière fois.",
       "filterIntro": "Ces e-mails ont été exportés mais pas encore indiqués comme envoyés. Une fois envoyés depuis votre messagerie, indiquez-les comme envoyés. Relance met alors à jour « Dernier contact » et sait quand relancer chaque personne."
+    },
+    "panel": {
+      "title": "À propos de ce contact",
+      "none": "Non renseigné",
+      "noNotes": "Pas encore de notes : ce brouillon ne peut rien mentionner de précis.",
+      "past": "Brouillons précédents",
+      "noPast": "Aucun pour l'instant.",
+      "unknownTemplate": "Modèle supprimé"
     }
   },
   "export": {
@@ -428,7 +437,8 @@
     "failed": "L'export n'a pas fonctionné. Veuillez réessayer.",
     "txt": "Fichiers texte (fichiers .txt dans un .zip)",
     "txtHint": "Un fichier par e-mail, au nom du contact, avec l'adresse et l'objet en haut. À utiliser si les fichiers e-mail ne s'ouvrent pas correctement dans votre messagerie.",
-    "doneTxt": "Retrouvez le fichier .zip dans votre dossier Téléchargements et double-cliquez dessus pour l'ouvrir. Ouvrez chaque fichier texte, puis copiez l'adresse, l'objet et le texte dans un nouvel e-mail de votre messagerie habituelle."
+    "doneTxt": "Retrouvez le fichier .zip dans votre dossier Téléchargements et double-cliquez dessus pour l'ouvrir. Ouvrez chaque fichier texte, puis copiez l'adresse, l'objet et le texte dans un nouvel e-mail de votre messagerie habituelle.",
+    "moreOptions": "Plus d'options"
   },
   "settings": {
     "title": "Réglages",
@@ -491,7 +501,6 @@
       "calendly": "Lien de prise de rendez-vous (facultatif)",
       "calendlyHint": "Par exemple un lien Calendly. Les modèles qui le mentionnent omettent cette ligne s'il est vide.",
       "calendlyInvalid": "Cela ne ressemble pas à une adresse web. Elle doit commencer par https://",
-      "uiLanguage": "Langue de Relance",
       "calendlyPlaceholder": "https://calendly.com/votre-nom",
       "gender": "Dans les e-mails en français, les mots qui vous concernent s'accordent au",
       "genderHint": "En français, les adjectifs s'accordent avec la personne qui écrit (« ravi » ou « ravie »). Ce réglage ne concerne que les e-mails en français. Avec la formulation neutre, Relance écrit des phrases qui ne demandent aucun accord.",
@@ -531,7 +540,7 @@
         "serviceHistory": "Travail réalisé ensemble",
         "notes": "Notes",
         "whereMet": "Lieu de rencontre",
-        "openThread": "Resté en suspens"
+        "openThread": "Resté en suspens (une question sans réponse, une décision attendue)"
       }
     },
     "voice": {
@@ -812,7 +821,7 @@
     "finish": "Terminer",
     "sample": {
       "title": "Partons de vrais contacts",
-      "body": "La visite est plus claire avec des personnes dedans. Charger 12 contacts d'exemple fictifs pour suivre ? À la fin, Relance propose de les supprimer pour que vous commenciez avec les vôtres.",
+      "body": "La visite est plus claire avec des personnes dedans. Charger 12 contacts d'exemple fictifs pour suivre ? Ensuite, la page Contacts propose de les supprimer pour que vous commenciez avec les vôtres.",
       "load": "Charger les contacts d'exemple",
       "loading": "Chargement…"
     },
@@ -834,7 +843,7 @@
     },
     "review": {
       "title": "Relire chaque brouillon",
-      "body": "Chaque brouillon est une fiche que vous pouvez modifier. Cette ligne colorée indique les détails de vos notes utilisés par le brouillon : vous vérifiez ainsi que rien n'a été inventé.",
+      "body": "Chaque brouillon est une fiche que vous pouvez modifier. Cette ligne indique les détails de vos notes utilisés par le brouillon : vous vérifiez ainsi que rien n'a été inventé.",
       "payload": "Le panneau en bas de chaque fiche montre exactement ce qui quitte cet ordinateur pour cet e-mail, et rien d'autre : ni nom de famille, ni adresse e-mail, ni téléphone. Cliquez dessus pour l'ouvrir."
     },
     "export": {
@@ -881,7 +890,11 @@
       "prospect": "Prospects",
       "lead": "Pistes",
       "noNotes": "Sans notes",
-      "noNotesHint": "Leurs brouillons ne pourront pas être personnels."
+      "noNotesHint": "Leurs brouillons ne pourront pas être personnels.",
+      "addNotes_one": "Ajouter des notes pour {{count}} personne",
+      "addNotes_many": "Ajouter des notes pour {{count}} personnes",
+      "addNotes_other": "Ajouter des notes pour {{count}} personnes",
+      "allHaveNotes": "Tout le monde a des notes."
     },
     "due": {
       "title": "À relancer ce mois-ci",

@@ -225,7 +225,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               }`}
             >
               <UploadIcon className="text-2xl text-stone-600" />
-              <span className="font-medium text-accent-700 underline underline-offset-4">
+              <span className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
                 {t('import.chooseFile')}
               </span>
               <span className="text-sm text-stone-600">{t('import.dropHere')}</span>
@@ -254,7 +254,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => setStep('map')}
-                className="font-medium text-accent-700 underline underline-offset-4"
+                className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800"
               >
                 {t('import.adjustColumns')}
               </button>

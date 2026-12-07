@@ -100,7 +100,7 @@ function RestoreDialog({ backup, onClose }: { backup: Backup; onClose: () => voi
   }
 
   const option = (value: 'merge' | 'replace') => (
-    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-accent-600 has-[:checked]:bg-accent-50">
+    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-stone-700 has-[:checked]:bg-stone-50 has-[:checked]:ring-1 has-[:checked]:ring-stone-700">
       <input
         type="radio"
         name="restore-mode"

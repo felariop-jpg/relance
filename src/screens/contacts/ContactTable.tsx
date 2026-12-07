@@ -73,7 +73,7 @@ export function ContactTable({
           type="button"
           onClick={() => onSort(key)}
           title={t('contacts.sortBy', { column: label })}
-          className={`inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-stone-200/70 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 ${active ? 'bg-accent-50 font-semibold text-accent-800' : ''}`}
+          className={`inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-stone-200/70 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 ${active ? 'bg-stone-200/70 font-semibold text-stone-900' : ''}`}
         >
           {label}
           <SortIcon dir={active ? sort.dir : null} className={active ? 'text-sm' : 'text-sm opacity-60'} />
@@ -129,7 +129,8 @@ export function ContactTable({
             return (
               <tr
                 key={c.id}
-                className={`border-t border-stone-100 align-top ${isSelected ? 'bg-accent-50/70 hover:bg-accent-50' : 'hover:bg-stone-100/80'}`}
+                data-tour="contact-row"
+                className={`border-t border-stone-100 align-top ${isSelected ? 'bg-stone-100 hover:bg-stone-200/60' : 'hover:bg-stone-100/80'}`}
               >
                 <td className="px-3 py-2">
                   <Checkbox

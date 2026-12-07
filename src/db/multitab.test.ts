@@ -157,6 +157,15 @@ describe('two tabs writing at the same time', () => {
     expect((await db.drafts.get(draft.id))?.sentAt).toBeNull();
   });
 
+  it('dismissing the "start with your own contacts" banner keeps settings another tab changed', async () => {
+    await updateSettings({ startFreshOffer: true, tourExampleIds: ['x'] });
+    await Promise.all([
+      updateSettings({ startFreshOffer: false, tourExampleIds: [] }),
+      tabB.settings.update(SETTINGS_ID, { senderName: 'Sam from B' }),
+    ]);
+    expect(await getSettings()).toMatchObject({ startFreshOffer: false, tourExampleIds: [], senderName: 'Sam from B' });
+  });
+
   it('restoring never overwrites a record that exists again', async () => {
     const id = await addContact(person('Ann', { notes: 'v1' }));
     const removed = await deleteContacts([id]);

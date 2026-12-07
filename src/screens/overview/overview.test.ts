@@ -5,6 +5,7 @@ import { BUILT_IN_TEMPLATES } from '../../db/seed';
 import { defaultSettings } from '../../db/settings-defaults';
 import type { Contact } from '../../db/schema';
 import { overviewData } from './overview';
+import { overviewPrimary } from './overview';
 
 const nov = new Date(2026, 10, 5); // the holiday greeting goes to everyone in November
 const contact = (id: string, patch: Partial<Contact> = {}): Contact => ({
@@ -64,5 +65,15 @@ describe('overviewData', () => {
       toReview: 2,
       approvedNotExported: 1,
     });
+  });
+});
+
+describe('the Overview’s one solid button', () => {
+  it('goes to drafts waiting first, else to people due, else nothing', () => {
+    const due = (people: number) => ({ people, groups: [] });
+    expect(overviewPrimary({ drafts: { toReview: 2, approvedNotExported: 0 }, due: due(5) })).toBe('review');
+    expect(overviewPrimary({ drafts: { toReview: 0, approvedNotExported: 1 }, due: due(5) })).toBe('review');
+    expect(overviewPrimary({ drafts: { toReview: 0, approvedNotExported: 0 }, due: due(5) })).toBe('due');
+    expect(overviewPrimary({ drafts: { toReview: 0, approvedNotExported: 0 }, due: due(0) })).toBeNull();
   });
 });

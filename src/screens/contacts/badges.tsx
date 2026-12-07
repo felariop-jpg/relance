@@ -41,7 +41,7 @@ export function NoNotesBadge() {
 export function DueBadge() {
   const { t } = useTranslation();
   return (
-    <span title={t('contacts.dueHint')} className={`${badge} bg-accent-700 text-white ring-accent-700`}>
+    <span title={t('contacts.dueHint')} className={`${badge} bg-white font-semibold text-stone-800 ring-stone-400`}>
       {t('contacts.due')}
     </span>
   );

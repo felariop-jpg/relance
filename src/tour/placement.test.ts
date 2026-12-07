@@ -36,4 +36,38 @@ describe('placeCard', () => {
   it('goes in the corner when there is no target', () => {
     expect(placeCard(null, size, viewport)).toEqual({ right: 16, bottom: 16 });
   });
+
+  it('puts the card right above a button at the bottom right (the export bar), clear of the draft’s buttons', () => {
+    const exportButton = rect(1203, 846, 221, 40);
+    const draftActions = rect(16, 760, 896, 60);
+    const place = placeCard(exportButton, size, viewport, [draftActions]);
+    expect(overlaps(place, exportButton)).toBe(false);
+    expect(overlaps(place, draftActions)).toBe(false);
+    expect(place.top! + size.height).toBeLessThanOrEqual(exportButton.top);
+  });
+
+  it('keeps the areas a step talks about clear, not only the ring', () => {
+    const notes = rect(980, 240, 410, 100);
+    const firstRow = rect(16, 284, 1408, 56);
+    const place = placeCard(notes, size, viewport, [firstRow]);
+    expect(overlaps(place, notes)).toBe(false);
+    expect(overlaps(place, firstRow)).toBe(false);
+  });
+
+  it('on a laptop, keeps a draft card’s buttons clear while explaining a line inside it', () => {
+    const laptop = { width: 1280, height: 720 };
+    const used = rect(32, 120, 864, 40);
+    const actions = rect(16, 600, 896, 60);
+    const place = placeCard(used, size, laptop, [actions]);
+    expect(overlaps(place, used)).toBe(false);
+    expect(overlaps(place, actions)).toBe(false);
+  });
+
+  it('when nothing is clear of everything, still never covers the target', () => {
+    const small = { width: 700, height: 500 };
+    const target = rect(100, 200, 200, 40);
+    const everything = rect(0, 0, 700, 500);
+    const place = placeCard(target, size, small, [everything]);
+    expect(overlaps(place, target)).toBe(false);
+  });
 });

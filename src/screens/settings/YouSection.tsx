@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AutoTextarea } from '../../components/AutoTextarea';
 import { Field, inputClass } from '../../components/Field';
-import { LANGUAGE_ENDONYMS, LANGUAGES, SENDER_GENDERS, type SenderGender } from '../../db/schema';
+import { SENDER_GENDERS, type SenderGender } from '../../db/schema';
 import { updateSettings, useSettings } from '../../db/settings';
 import { Section } from './Section';
 import { useSettingDraft } from './useSettingDraft';
@@ -21,20 +21,6 @@ export function YouSection() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id={`${id}-name`} label={t('settings.you.senderName')}>
           <input id={`${id}-name`} className={inputClass} value={name} onChange={(e) => setName(e.target.value)} onBlur={flushName} autoComplete="name" />
-        </Field>
-        <Field id={`${id}-ui`} label={t('settings.you.uiLanguage')}>
-          <select
-            id={`${id}-ui`}
-            className={inputClass}
-            value={settings.uiLanguage}
-            onChange={(e) => void updateSettings({ uiLanguage: e.target.value as 'en' | 'fr' })}
-          >
-            {LANGUAGES.map((lang) => (
-              <option key={lang} value={lang} lang={lang}>
-                {LANGUAGE_ENDONYMS[lang]}
-              </option>
-            ))}
-          </select>
         </Field>
         <Field
           id={`${id}-gender`}

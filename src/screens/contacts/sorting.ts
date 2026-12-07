@@ -120,6 +120,16 @@ export function filtersFromParams(params: URLSearchParams): ContactFilters {
   };
 }
 
+/**
+ * The filter part of a link ("type=client&notes=missing"), in a fixed order, or
+ * '' when the link sets no filter. Contacts re-applies filters when this changes.
+ */
+export function linkFilterKey(params: URLSearchParams): string {
+  return ['type', 'language', 'country', 'notes']
+    .flatMap((k) => (params.get(k) ? [`${k}=${params.get(k)}`] : []))
+    .join('&');
+}
+
 /** The countries that appear in the list, sorted by name, for the country filter. */
 export function countriesInUse(contacts: Contact[], locale: string): { code: string; name: string }[] {
   const codes = [...new Set(contacts.map((c) => c.country).filter(Boolean))];

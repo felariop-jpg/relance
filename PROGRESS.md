@@ -514,3 +514,41 @@ exported; the export checkbox starts unticked, so in practice dates never moved.
   approved is sent, the bottom bar says so instead of "Approve the drafts…".
 - Tests: upgrade, transaction, undo, filter, Due now state, backup, multi-tab,
   export selection.
+
+## Walkthrough fixes (owner walkthrough of the live site)
+Fresh first run, sample contacts, English, laptop width. Decisions in CLAUDE.md
+("Walkthrough fixes" and the tour entries).
+
+**Tour**
+- Example drafts use the template due this month, else the next batch Due now shows
+  (`pickTourExamples`); in December that's Re-engagement, not Spring check-in.
+- The card keeps clear of what the step explains, not only the ring (`avoid` areas:
+  first contact row, the draft card, its buttons). The export step puts the card
+  above the Export button and scrolls the first draft's buttons into view. The ring
+  snaps into place (no animation, which could leave it offset) and stays inside the
+  window. Phones: the sheet moves to the top for targets in the lower half.
+- "Step n of total" counts the review step's two parts separately (7 steps, 8 with
+  the sample offer).
+- "Start with your own contacts?" is a dismissible banner on Contacts
+  (`StartFreshBanner`, `settings.startFreshOffer`), not a card over the export bar.
+
+**Screens**
+- Export dialog: "Mark … as contacted today" behind "More options".
+- Contact form: Notes right after Company.
+- Due now (nobody due): the "Next" template isn't repeated in Coming up; the
+  headline has its own "Write these N emails".
+- Settings: side menu marks the current section while scrolling; duplicate "AI"
+  label removed; "Language of Relance itself" removed (header EN/FR does it);
+  "Left open" explained in What the AI sees; page centred.
+- Review: "Remove all" is a red-outline button; To review / Approved / Exported not
+  sent up front, Skipped and All under "More" (counts kept, shortcuts unchanged);
+  from 1280 px a side panel shows the selected draft's contact and earlier drafts.
+- Overview: tiles link to filtered Contacts (and a second link while on Contacts now
+  replaces the filter); "Without notes" ends with "Add notes for N people"; one
+  solid button.
+- First run: card pinned a fixed distance from the top.
+- Colour: solid teal only for each screen's primary action; neutral selected tabs,
+  options and bars, quieter links, green "Approved" toggle.
+
+**Checked** at 1440 and 390 px in EN and FR, plus the tour at 1280×720 and
+1366×768 (production build on its own port). Tests added for every logic change.

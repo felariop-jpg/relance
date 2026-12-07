@@ -117,7 +117,7 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
 
    ![A draft ready to review](screenshots/review.jpg)
 
-2. Look at the coloured line above the subject. It says which detail from your notes the email uses. A **yellow** line means the email could not be personal, usually because the contact has no notes.
+2. Look at the line above the subject, next to the ⓘ sign. It says which detail from your notes the email uses. A **yellow** line means the email could not be personal, usually because the contact has no notes.
 3. Click into the subject or the text to change anything. Your changes are saved as you type.
 4. If you would like a different version, click **Rewrite**. To steer it, click **Rewrite with an instruction** and type something like "shorter" or "mention the workshop".
 5. When the email is right, click **Approve**. If you don't want to send it, click **Skip**.

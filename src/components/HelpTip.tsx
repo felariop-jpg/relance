@@ -40,7 +40,7 @@ export function HelpTip({ topic, children }: { topic: string; children: ReactNod
         aria-expanded={open}
         aria-controls={id}
         onClick={popoverSupported ? undefined : () => setOpen((v) => !v)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 bg-white text-xs leading-none font-semibold text-stone-600 normal-case hover:border-accent-600 hover:text-accent-700 focus-visible:outline-2 focus-visible:outline-accent-600"
+        className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 bg-white text-xs leading-none font-semibold text-stone-600 normal-case hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600"
       >
         ?
       </button>

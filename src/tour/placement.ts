@@ -1,42 +1,73 @@
 const GAP = 14;
 const MARGIN = 8;
 
+export interface Box {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
+  width: number;
+}
+
 /**
- * Where the card goes so it never covers the highlighted area. A target up to
- * 60 % of the screen wide (a table column, a button, a card) gets the card
- * beside it (left, then right), so the column stays readable; wider ones get it
- * below, then above. Failing all of those, the corner that doesn't overlap it.
+ * Where the tour card goes so it never covers the highlighted target, nor any
+ * of the `avoid` areas (what the step talks about: the first contact row, the
+ * draft card, its action buttons). A target up to 60 % of the screen wide gets
+ * the card beside it (left, then right), so a table column stays readable;
+ * wider ones get it below, then above. Each avoid area is then tried the same
+ * way, then the corners. If nothing is clear of everything, the spot covering
+ * the least of the target (then of the rest) wins: the target itself is the
+ * last thing to be covered.
  */
 export function placeCard(
-  rect: { top: number; left: number; right: number; bottom: number; width: number } | null,
+  rect: Box | null,
   size: { width: number; height: number },
   viewport: { width: number; height: number },
+  avoid: Box[] = [],
 ): { top?: number; left?: number; right?: number; bottom?: number } {
   const { width: w, height: h } = size;
   if (!rect) return { right: 16, bottom: 16 };
-  const clamp = (v: number, max: number) => Math.min(Math.max(MARGIN, v), max);
-  const top = clamp(rect.top, viewport.height - h - MARGIN);
-  const left = clamp(rect.left, viewport.width - w - MARGIN);
-  const beside = [
-    { top, left: rect.left - GAP - w },
-    { top, left: rect.right + GAP },
-  ];
-  const stacked = [
-    { top: rect.bottom + GAP, left },
-    { top: rect.top - GAP - h, left },
-  ];
-  const candidates = rect.width <= viewport.width * 0.6 ? [...beside, ...stacked] : [...stacked, ...beside];
-  const fits = (p: { top: number; left: number }) =>
-    p.left >= MARGIN && p.top >= MARGIN && p.left + w <= viewport.width - MARGIN && p.top + h <= viewport.height - MARGIN;
-  const found = candidates.find(fits);
-  if (found) return found;
-  const overlaps = (p: { top: number; left: number }) =>
-    p.left < rect.right && p.left + w > rect.left && p.top < rect.bottom && p.top + h > rect.top;
+  const clampTop = (v: number) => Math.min(Math.max(MARGIN, v), viewport.height - h - MARGIN);
+  const clampLeft = (v: number) => Math.min(Math.max(MARGIN, v), viewport.width - w - MARGIN);
+
+  const around = (r: Box) => {
+    const beside = [
+      { top: clampTop(r.top), left: r.left - GAP - w },
+      { top: clampTop(r.top), left: r.right + GAP },
+    ];
+    // Below/above: aligned with the target's left edge, else its right edge
+    // (a button at the right of the screen gets the card right above it).
+    const stacked = [
+      { top: r.bottom + GAP, left: clampLeft(r.left) },
+      { top: r.top - GAP - h, left: clampLeft(r.left) },
+      { top: r.top - GAP - h, left: clampLeft(r.right - w) },
+      { top: r.bottom + GAP, left: clampLeft(r.right - w) },
+    ];
+    return r.width <= viewport.width * 0.6 ? [...beside, ...stacked] : [...stacked, ...beside];
+  };
   const corners = [
     { top: viewport.height - h - 16, left: viewport.width - w - 16 },
     { top: viewport.height - h - 16, left: 16 },
     { top: 16, left: viewport.width - w - 16 },
     { top: 16, left: 16 },
   ];
-  return corners.find((c) => !overlaps(c)) ?? corners[0];
+  const candidates = [...around(rect), ...avoid.flatMap(around), ...corners];
+
+  const inside = (p: { top: number; left: number }) =>
+    p.left >= MARGIN && p.top >= MARGIN && p.left + w <= viewport.width - MARGIN && p.top + h <= viewport.height - MARGIN;
+  const overlap = (p: { top: number; left: number }, r: Box) => {
+    const x = Math.min(p.left + w, r.right) - Math.max(p.left, r.left);
+    const y = Math.min(p.top + h, r.bottom) - Math.max(p.top, r.top);
+    return x > 0 && y > 0 ? x * y : 0;
+  };
+  const onScreen = candidates.filter(inside);
+  const clear = onScreen.find((p) => overlap(p, rect) === 0 && avoid.every((r) => overlap(p, r) === 0));
+  if (clear) return clear;
+  const cost = (p: { top: number; left: number }) => [overlap(p, rect), avoid.reduce((sum, r) => sum + overlap(p, r), 0)];
+  const best = [...(onScreen.length > 0 ? onScreen : corners)].sort((a, b) => {
+    const [ta, ra] = cost(a);
+    const [tb, rb] = cost(b);
+    return ta - tb || ra - rb;
+  });
+  return best[0];
 }

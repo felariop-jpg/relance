@@ -324,7 +324,7 @@ export function TemplateEditor({
                         type="button"
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => insert(p)}
-                        className="rounded-full border border-stone-300 bg-white px-2.5 py-1 text-xs hover:border-accent-600 hover:bg-accent-50"
+                        className="rounded-full border border-stone-300 bg-white px-2.5 py-1 text-xs hover:border-stone-500 hover:bg-stone-50"
                       >
                         <span className="font-mono">{`{{${p}}}`}</span>{' '}
                         <span className="text-stone-600">{t(`templates.placeholder.${p}`)}</span>

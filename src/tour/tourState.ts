@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from 'react';
 import { createPendingDrafts, generateDraft } from '../ai/generate';
 import { db } from '../db/db';
-import type { Contact, Draft } from '../db/schema';
+import type { Contact, Draft, Settings, Template } from '../db/schema';
 import { getSettings, updateSettings } from '../db/settings';
-import { canUseTemplate, groupFamilies, pickVersion } from '../db/templates';
+import { canUseTemplate, groupFamilies, pickVersion, type TemplateFamily } from '../db/templates';
+import { dueGroups, familyRule, nextBatch, upcoming } from '../lib/schedule';
 import { resolveLanguage } from '../lib/language';
 import { SAMPLE_EMAILS } from '../lib/sample';
 import type { Route } from '../nav';
@@ -16,11 +17,15 @@ export interface TourStep {
   /** CSS selectors: the first visible match, or with `union` the first visible match of each, together. */
   targets: string[];
   union?: boolean;
+  /** What the card must also keep clear of (first visible match of each): what the step talks about. */
+  avoid?: string[];
+  /** Scrolled into view instead of the target (for a target fixed on screen, like the export bar). */
+  scrollTo?: string;
   /**
    * One step that shows two things in turn (the review card: its "Used" line, then
    * what was sent to the AI). Next moves through the parts before the next step.
    */
-  parts?: { targets: string[]; body: 'tour.review.body' | 'tour.review.payload' }[];
+  parts?: { targets: string[]; avoid?: string[]; body: 'tour.review.body' | 'tour.review.payload' }[];
 }
 
 /** The workflow, in the order a user actually works, not the order of the nav. */
@@ -29,7 +34,14 @@ export const STEPS: TourStep[] = [
   // The starting page; the card also says the tour can be restarted from the ? menu.
   { id: 'overview', route: 'overview', targets: ['[data-tour="overview"]'] },
   // Desktop: the Notes header and the first note. Phones: the contact list.
-  { id: 'contacts', route: 'contacts', targets: ['[data-tour="notes"]', '[data-tour="notes-cell"]', '[data-tour="contacts"]'], union: true },
+  // The card keeps the first row clear too: "each row is one person".
+  {
+    id: 'contacts',
+    route: 'contacts',
+    targets: ['[data-tour="notes"]', '[data-tour="notes-cell"]', '[data-tour="contacts"]'],
+    union: true,
+    avoid: ['[data-tour="contact-row"]'],
+  },
   { id: 'due', route: 'due', targets: ['[data-tour="due"]', '[data-tour="upcoming"]'], union: true },
   { id: 'generate', route: 'due', targets: ['[data-tour="generate"]'] },
   {
@@ -37,12 +49,24 @@ export const STEPS: TourStep[] = [
     route: 'review',
     targets: ['[data-tour="draft-used"]'],
     parts: [
-      { targets: ['[data-tour="draft-used"]'], body: 'tour.review.body' },
-      { targets: ['[data-tour="draft-payload"]'], body: 'tour.review.payload' },
+      { targets: ['[data-tour="draft-used"]'], avoid: ['[data-tour="draft-card"]', '[data-tour="draft-actions"]'], body: 'tour.review.body' },
+      { targets: ['[data-tour="draft-payload"]'], avoid: ['[data-tour="draft-card"]', '[data-tour="draft-actions"]'], body: 'tour.review.payload' },
     ],
   },
-  { id: 'export', route: 'review', targets: ['[data-tour="export"]'] },
+  // "Approve …, then click Export": both the card's buttons and the export bar stay visible.
+  { id: 'export', route: 'review', targets: ['[data-tour="export"]'], avoid: ['[data-tour="draft-actions"]'], scrollTo: '[data-tour="draft-actions"]' },
 ];
+
+/**
+ * "Step n of total", counting each part of a step as its own step, so the
+ * number changes every time the card does.
+ */
+export function stepPosition(steps: TourStep[], index: number, part: number): { n: number; total: number } {
+  const size = (s: TourStep) => s.parts?.length ?? 1;
+  const total = steps.reduce((sum, s) => sum + size(s), 0);
+  const before = steps.slice(0, index).reduce((sum, s) => sum + size(s), 0);
+  return { n: before + Math.min(part, size(steps[index] ?? STEPS[0]) - 1) + 1, total };
+}
 
 interface TourSnapshot {
   active: boolean;
@@ -102,10 +126,18 @@ export function backward(): void {
   if (previous) goTo(state.index - 1, previous.parts ? previous.parts.length - 1 : 0);
 }
 
-/** Skipping is remembered, so the tour never starts on its own again. */
+/**
+ * Skipping is remembered, so the tour never starts on its own again. If the tour
+ * leaves sample contacts or example drafts behind, Contacts then offers (in a
+ * banner, not a pop-up) to clear them.
+ */
 export async function endTour(how: 'skipped' | 'finished'): Promise<void> {
+  const exampleIds = state.exampleIds;
   set({ active: false });
-  await updateSettings({ tourState: how });
+  const [contacts, drafts] = await Promise.all([db.contacts.toArray(), db.drafts.toArray()]);
+  const { samples, examples } = tourLeftovers(contacts, drafts, exampleIds);
+  const offer = samples.length > 0 || examples.length > 0;
+  await updateSettings({ tourState: how, ...(offer ? { startFreshOffer: true, tourExampleIds: exampleIds } : {}) });
 }
 
 export function rememberExamples(ids: string[]): void {
@@ -118,26 +150,70 @@ export function hasShowableDrafts(drafts: Draft[]): boolean {
 }
 
 /**
+ * The template the tour's examples use: the one due this month, else the next
+ * one coming up (the same choice Due now shows), and up to `count` contacts it
+ * suits. Contacts it is actually due for come first, then the sample contacts,
+ * then those with notes. Null when no scheduled template suits anyone.
+ */
+export function pickTourExamples(
+  contacts: Contact[],
+  templates: Template[],
+  settings: Settings,
+  today: Date,
+  count = 3,
+): { family: TemplateFamily; contacts: Contact[] } | null {
+  const group = dueGroups(contacts, templates, [], settings, today)[0];
+  const next = group ? undefined : nextBatch(upcoming(contacts, templates, settings, today));
+  const family = group?.family ?? next?.family;
+  if (!family) return null;
+  const due = new Set(group ? group.entries.map((e) => e.contact.id) : (next?.contactIds ?? []));
+  const { appliesTo } = familyRule(family);
+  const suits = (c: Contact) => {
+    if (appliesTo.length > 0 && !appliesTo.includes(c.contactType)) return false;
+    const template = pickVersion(family, resolveLanguage(c, settings));
+    return !!template && canUseTemplate(template, c, settings.withheldFields);
+  };
+  const sample = (c: Contact) => /@example\.(com|net|org)$/i.test(c.email);
+  const chosen = contacts
+    .filter(suits)
+    .sort(
+      (a, b) =>
+        Number(due.has(b.id)) - Number(due.has(a.id)) ||
+        Number(sample(b)) - Number(sample(a)) ||
+        Number(!!b.notes.trim()) - Number(!!a.notes.trim()),
+    )
+    .slice(0, count);
+  return chosen.length > 0 ? { family, contacts: chosen } : null;
+}
+
+/**
  * Three free example drafts for the review step, marked "Example": the demo
  * writer, even when an API key is set, so the tour never spends anything or
- * sends anything. Prefers contacts with notes, and the sample contacts.
+ * sends anything. Uses the template due now (or next), so a tour in December
+ * doesn't write spring check-ins. Falls back to any usable template per contact.
  */
-export async function writeExampleDrafts(count = 3): Promise<string[]> {
+export async function writeExampleDrafts(count = 3, today = new Date()): Promise<string[]> {
   const [contacts, templates, settings] = await Promise.all([db.contacts.toArray(), db.templates.toArray(), getSettings()]);
-  const sample = (c: Contact) => /@example\.(com|net|org)$/i.test(c.email);
-  const chosen = [...contacts]
-    .sort((a, b) => Number(sample(b)) - Number(sample(a)) || Number(!!b.notes.trim()) - Number(!!a.notes.trim()))
-    .slice(0, count);
-  const families = groupFamilies(templates, settings.uiLanguage);
   const ids: string[] = [];
-  for (const contact of chosen) {
-    const family = families.find((f) => {
-      const template = pickVersion(f, resolveLanguage(contact, settings));
-      return template && canUseTemplate(template, contact, settings.withheldFields);
-    });
-    if (!family) continue;
-    const drafts = await createPendingDrafts([contact], family, settings);
+  const picked = pickTourExamples(contacts, templates, settings, today, count);
+  if (picked) {
+    const drafts = await createPendingDrafts(picked.contacts, picked.family, settings);
     ids.push(...drafts.map((d) => d.id));
+  } else {
+    const sample = (c: Contact) => /@example\.(com|net|org)$/i.test(c.email);
+    const chosen = [...contacts]
+      .sort((a, b) => Number(sample(b)) - Number(sample(a)) || Number(!!b.notes.trim()) - Number(!!a.notes.trim()))
+      .slice(0, count);
+    const families = groupFamilies(templates, settings.uiLanguage);
+    for (const contact of chosen) {
+      const family = families.find((f) => {
+        const template = pickVersion(f, resolveLanguage(contact, settings));
+        return template && canUseTemplate(template, contact, settings.withheldFields);
+      });
+      if (!family) continue;
+      const drafts = await createPendingDrafts([contact], family, settings);
+      ids.push(...drafts.map((d) => d.id));
+    }
   }
   await Promise.all(ids.map((id) => generateDraft(id, { forceDemo: true, demoDelayMs: 250 })));
   return ids;

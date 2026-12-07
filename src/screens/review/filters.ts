@@ -5,6 +5,9 @@ import { needsInput } from '../../lib/needsInput';
 
 export const FILTERS = ['toReview', 'approved', 'toSend', 'skipped', 'all'] as const;
 export type Filter = (typeof FILTERS)[number];
+/** The everyday path, always shown; the rest sit in a smaller "More" menu. */
+export const MAIN_FILTERS = ['toReview', 'approved', 'toSend'] as const satisfies readonly Filter[];
+export const MORE_FILTERS = ['skipped', 'all'] as const satisfies readonly Filter[];
 
 /** toSend = "Exported, not sent": exported, not yet marked as sent, not skipped. */
 export const inFilter = (d: Draft, f: Filter): boolean =>
@@ -13,6 +16,13 @@ export const inFilter = (d: Draft, f: Filter): boolean =>
   (f === 'toSend' && isWaitingToSend(d)) ||
   (f === 'skipped' && d.status === 'skipped') ||
   (f === 'toReview' && d.status !== 'approved' && d.status !== 'skipped');
+
+/** How many drafts each filter holds (shown on the tabs and in the More menu). */
+export function filterCounts(drafts: Draft[]): Record<Filter, number> {
+  const counts = Object.fromEntries(FILTERS.map((f) => [f, 0])) as Record<Filter, number>;
+  for (const d of drafts) for (const f of FILTERS) if (inFilter(d, f)) counts[f] += 1;
+  return counts;
+}
 
 /**
  * What "Export approved drafts" exports: approved, not yet marked as sent, with

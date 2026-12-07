@@ -29,7 +29,7 @@ export function ContactList({
       {contacts.map((c) => {
         const name = contactName(c);
         return (
-          <li key={c.id} className={`flex items-start gap-3 px-3 py-3 ${selected.has(c.id) ? 'bg-accent-50/70' : ''}`}>
+          <li key={c.id} className={`flex items-start gap-3 px-3 py-3 ${selected.has(c.id) ? 'bg-stone-100' : ''}`}>
             <Checkbox
               className="mt-1 h-5 w-5"
               checked={selected.has(c.id)}

@@ -23,5 +23,7 @@ export function defaultSettings(uiLanguage: Lang = browserLanguage()): Settings 
     tourState: 'none',
     lastImportAt: null,
     contactColumns: [],
+    startFreshOffer: false,
+    tourExampleIds: [],
   };
 }

@@ -55,3 +55,10 @@ export function overviewData(
     },
   };
 }
+
+/** The one action the Overview shows as a solid button: drafts waiting first, else people due. */
+export function overviewPrimary(data: Pick<OverviewData, 'drafts' | 'due'>): 'review' | 'due' | null {
+  if (data.drafts.toReview + data.drafts.approvedNotExported > 0) return 'review';
+  if (data.due.people > 0) return 'due';
+  return null;
+}

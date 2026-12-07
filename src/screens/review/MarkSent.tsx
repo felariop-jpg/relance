@@ -71,7 +71,7 @@ export function MarkSentForm({ draftIds, bulk = false }: { draftIds: string[]; b
       <Button
         type="submit"
         size={bulk ? 'sm' : 'md'}
-        variant={bulk ? 'secondary' : 'primary'}
+        variant="secondary"
         className={bulk ? 'min-h-11 sm:min-h-8' : 'min-h-11 sm:min-h-10'}
         disabled={!valid || busy || count === 0}
       >

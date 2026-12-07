@@ -114,3 +114,8 @@ export const ColumnsIcon = (p: IconProps) => (
     <path d="M8 4v12M12.5 4v12" />
   </Icon>
 );
+export const ChevronDownIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M6 8l4 4 4-4" />
+  </Icon>
+);

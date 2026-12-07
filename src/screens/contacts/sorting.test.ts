@@ -3,6 +3,7 @@ import { emptyContact } from '../../db/contacts';
 import { defaultSettings } from '../../db/settings-defaults';
 import type { Contact } from '../../db/schema';
 import { countriesInUse, filterContacts, filtersFromParams, hasFilters, NO_FILTERS } from './sorting';
+import { filtersFromParams as fromParams, linkFilterKey } from './sorting';
 
 const contact = (id: string, patch: Partial<Contact> = {}): Contact => ({
   ...emptyContact(),
@@ -56,5 +57,16 @@ describe('filtersFromParams', () => {
 describe('countriesInUse', () => {
   it('lists each country once, sorted by name, without blanks', () => {
     expect(countriesInUse(people, 'en').map((c) => c.code)).toEqual(['BE', 'FR', 'GB']);
+  });
+});
+
+describe('filter links', () => {
+  it('give each Overview tile its own key, so a second link replaces the first filter', () => {
+    const client = new URLSearchParams('type=client');
+    const missing = new URLSearchParams('notes=missing');
+    expect(linkFilterKey(client)).toBe('type=client');
+    expect(linkFilterKey(missing)).toBe('notes=missing');
+    expect(linkFilterKey(new URLSearchParams('action=import'))).toBe('');
+    expect(fromParams(missing)).toMatchObject({ type: '', notes: 'missing' });
   });
 });

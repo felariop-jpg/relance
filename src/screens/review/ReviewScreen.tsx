@@ -2,11 +2,13 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
-import { DownloadIcon, KeyboardIcon } from '../../components/icons';
+import { ChevronDownIcon, DownloadIcon, KeyboardIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { deleteDrafts, isWaitingToSend, restoreDrafts, setDraftStatus } from '../../db/drafts';
 import { MarkSentForm } from './MarkSent';
-import { exportableItems, FILTERS, inFilter, type Filter } from './filters';
+import { exportableItems, filterCounts, inFilter, MAIN_FILTERS, MORE_FILTERS, type Filter } from './filters';
+import { Menu, menuItemClass } from '../../components/Menu';
+import { ContactPanel } from './ContactPanel';
 import { enqueueDrafts } from '../../ai/batch';
 import { rewriteDraft } from '../../ai/rewrite';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -37,6 +39,7 @@ export function ReviewScreen() {
   const cardRefs = useRef(new Map<string, HTMLElement>());
 
   const visible = useMemo(() => (drafts ?? []).filter((d) => inFilter(d, filter)), [drafts, filter]);
+  const counts = useMemo(() => filterCounts(drafts ?? []), [drafts]);
   const exportItems: ExportItem[] = useMemo(() => exportableItems(drafts ?? [], contacts), [drafts, contacts]);
   // Approved drafts already marked as sent: kept, but never exported again.
   const sentApproved = useMemo(() => (drafts ?? []).filter((d) => d.status === 'approved' && d.sentAt).length, [drafts]);
@@ -127,8 +130,8 @@ export function ReviewScreen() {
   }
 
   return (
-    <section className={`max-w-4xl space-y-4 ${drafts.length > 0 ? 'pb-24' : ''}`}>
-      <div className="flex items-center justify-between gap-3">
+    <section className={`space-y-4 ${drafts.length > 0 ? 'pb-24' : ''}`}>
+      <div className="flex max-w-4xl items-center justify-between gap-3 xl:max-w-none">
         <h1 className="text-2xl font-semibold tracking-tight">{t('review.title')}</h1>
         {drafts.length > 0 && (
           <button
@@ -145,13 +148,13 @@ export function ReviewScreen() {
       <BatchBanner />
 
       {drafts.length === 0 ? (
-        <div className="rounded-xl border border-stone-200 bg-white px-5 py-6">
+        <div className="max-w-4xl rounded-xl border border-stone-200 bg-white px-5 py-6">
           <h2 className="text-lg font-semibold">{t('review.empty.title')}</h2>
           <p className="mt-1 text-sm text-stone-600">{t('review.empty.intro')}</p>
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             {(['due', 'write', 'review'] as const).map((step, i) => (
               <li key={step} className="flex gap-3 rounded-lg bg-stone-50 p-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent-700 text-sm font-semibold text-white" aria-hidden="true">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-200 text-sm font-semibold text-stone-800" aria-hidden="true">
                   {i + 1}
                 </span>
                 <span>
@@ -172,22 +175,52 @@ export function ReviewScreen() {
         </div>
       ) : (
         <>
-          <div role="tablist" aria-label={t('review.filters.label')} className="flex gap-1 overflow-x-auto rounded-lg bg-stone-200/60 p-1">
-            {FILTERS.map((f) => {
-              const n = drafts.filter((d) => inFilter(d, f)).length;
-              return (
+        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:gap-6">
+        <div className="max-w-4xl min-w-0 space-y-4 xl:max-w-none">
+          <div role="group" aria-label={t('review.filters.label')} className="flex flex-wrap items-center gap-2">
+            <div className="flex gap-1 overflow-x-auto rounded-lg bg-stone-200/60 p-1">
+              {MAIN_FILTERS.map((f) => (
                 <button
                   key={f}
-                  role="tab"
                   type="button"
-                  aria-selected={filter === f}
+                  aria-pressed={filter === f}
                   onClick={() => setFilter(f)}
-                  className="min-h-9 flex-1 rounded-md px-3 text-sm font-medium whitespace-nowrap text-stone-600 aria-selected:bg-white aria-selected:text-stone-900 aria-selected:shadow-sm"
+                  className="min-h-9 rounded-md px-3 text-sm font-medium whitespace-nowrap text-stone-700 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 aria-pressed:bg-white aria-pressed:text-stone-900 aria-pressed:shadow-sm"
                 >
-                  {t(`review.filters.${f}`)} <span className="text-stone-600">{n}</span>
+                  {t(`review.filters.${f}`)} <span className="tabular-nums text-stone-600">{counts[f]}</span>
                 </button>
-              );
-            })}
+              ))}
+            </div>
+            <Menu
+              align="left"
+              button={
+                <>
+                  {MORE_FILTERS.includes(filter as (typeof MORE_FILTERS)[number])
+                    ? `${t(`review.filters.${filter}`)} ${counts[filter]}`
+                    : t('review.filters.more')}
+                  <ChevronDownIcon />
+                </>
+              }
+              buttonClassName={`inline-flex min-h-9 items-center gap-1 rounded-md border px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-accent-600 ${MORE_FILTERS.includes(filter as (typeof MORE_FILTERS)[number]) ? 'border-stone-400 bg-white text-stone-900' : 'border-transparent text-stone-700 hover:bg-stone-200/60'}`}
+            >
+              {(close) =>
+                MORE_FILTERS.map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    aria-pressed={filter === f}
+                    className={`${menuItemClass} justify-between aria-pressed:font-semibold`}
+                    onClick={() => {
+                      setFilter(f);
+                      close();
+                    }}
+                  >
+                    <span>{t(`review.filters.${f}`)}</span>
+                    <span className="tabular-nums text-stone-600">{counts[f]}</span>
+                  </button>
+                ))
+              }
+            </Menu>
           </div>
 
           {filter === 'toSend' && <p className="text-sm text-stone-600">{t('review.sent.filterIntro')}</p>}
@@ -208,8 +241,8 @@ export function ReviewScreen() {
               {filter === 'toSend' && toSend.length > 0 && <MarkSentForm bulk draftIds={toSend.map((d) => d.id)} />}
               <Button
                 size="sm"
-                variant="ghost"
-                className="min-h-11 sm:min-h-8"
+                variant="dangerOutline"
+                className="min-h-11 sm:ml-auto sm:min-h-8"
                 onClick={() => void remove(visible.filter((d) => d.status !== 'pending').map((d) => d.id))}
               >
                 {t('review.bulk.remove', { count: visible.filter((d) => d.status !== 'pending').length })}
@@ -238,6 +271,14 @@ export function ReviewScreen() {
               ))}
             </div>
           )}
+        </div>
+        {/* 1280 px and wider: the selected draft's contact, beside it. */}
+        {active && (
+          <div className="sticky top-4 hidden max-h-[calc(100vh-7rem)] overflow-y-auto xl:block">
+            <ContactPanel draft={active} contact={contacts.get(active.contactId)} drafts={drafts} templates={templateMap} />
+          </div>
+        )}
+        </div>
 
           <div className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 py-3 backdrop-blur">
             <div className={`${CONTAINER} flex items-center justify-between gap-3`}>

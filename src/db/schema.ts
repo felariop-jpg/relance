@@ -195,6 +195,13 @@ export interface Settings {
   lastImportAt: string | null;
   /** Optional Contacts table columns the user chose to show. */
   contactColumns: OptionalColumn[];
+  /**
+   * After the tour: show the "Start with your own contacts?" banner on Contacts
+   * (while there are sample contacts or tour examples) until it is dismissed.
+   */
+  startFreshOffer: boolean;
+  /** Example drafts the tour wrote for the user's own contacts, offered for removal with the samples. */
+  tourExampleIds: string[];
 }
 
 /** Contacts table columns that can be shown or hidden (Columns menu). */

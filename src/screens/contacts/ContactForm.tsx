@@ -112,9 +112,10 @@ export function ContactForm({
   const described = (name: string, hasHint: boolean) =>
     errors[name as keyof ContactErrors] ? `${fid(name)}-error` : hasHint ? `${fid(name)}-hint` : undefined;
 
-  const text = (name: 'firstName' | 'lastName' | 'email' | 'phone' | 'company' | 'whereMet', type = 'text') => (
+  const text = (name: 'firstName' | 'lastName' | 'email' | 'phone' | 'company' | 'whereMet', type = 'text', className?: string) => (
     <Field
       id={fid(name)}
+      className={className}
       label={
         <>
           {t(`fields.${name}`)}
@@ -184,7 +185,7 @@ export function ContactForm({
     >
       <form id={fid('form')} ref={formRef} onSubmit={submit} noValidate className="space-y-4">
         {lastAdded && !saveFailed && (
-          <p role="status" className="rounded-md bg-accent-50 px-3 py-2 text-sm text-accent-800">
+          <p role="status" className="rounded-md bg-stone-100 px-3 py-2 text-sm text-stone-800">
             {t('form.addedNext', { name: lastAdded })}
           </p>
         )}
@@ -196,7 +197,19 @@ export function ContactForm({
           {text('lastName')}
           {text('email', 'email')}
           {text('phone', 'tel')}
-          {text('company')}
+          {text('company', 'text', 'sm:col-span-2')}
+
+          {/* Notes matter most (every draft is built from them), so they come right after Company. */}
+          <Field id={fid('notes')} label={t('fields.notes')} hint={t('form.notesHint')} className="sm:col-span-2">
+            <textarea
+              id={fid('notes')}
+              rows={5}
+              className={inputClass}
+              value={draft.notes}
+              onChange={(e) => set('notes', e.target.value)}
+              aria-describedby={described('notes', true)}
+            />
+          </Field>
 
           <Field id={fid('country')} label={t('fields.country')}>
             <select
@@ -304,17 +317,6 @@ export function ContactForm({
             onChange={(e) => set('openThread', e.target.value)}
             aria-describedby={described('openThread', true)}
             autoComplete="off"
-          />
-        </Field>
-
-        <Field id={fid('notes')} label={t('fields.notes')} hint={t('form.notesHint')}>
-          <textarea
-            id={fid('notes')}
-            rows={5}
-            className={inputClass}
-            value={draft.notes}
-            onChange={(e) => set('notes', e.target.value)}
-            aria-describedby={described('notes', true)}
           />
         </Field>
 

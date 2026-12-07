@@ -4,17 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../components/Button';
 import { db } from '../db/db';
 import { loadSampleContacts } from '../lib/sample';
-import { showToast } from '../lib/toast';
 import { href } from '../nav';
 import {
   backward,
-  clearTourLeftovers,
   endTour,
   forward,
   goTo,
   hasShowableDrafts,
   rememberExamples,
-  tourLeftovers,
+  stepPosition,
   useTour,
   writeExampleDrafts,
 } from './tourState';
@@ -36,6 +34,30 @@ function targetRect(selectors: string[], union: boolean): DOMRect | null {
   return new DOMRect(left, top, Math.max(...rects.map((r) => r.right)) - left, Math.max(...rects.map((r) => r.bottom)) - top);
 }
 
+function avoidRects(selectors: string[] | undefined): DOMRect[] {
+  return (selectors ?? []).flatMap((s) => {
+    const el = [...document.querySelectorAll(s)].find(visible);
+    const r = el?.getBoundingClientRect();
+    // Only what is on screen matters.
+    return r && r.bottom > 0 && r.top < window.innerHeight ? [r] : [];
+  });
+}
+
+/**
+ * The highlight ring: 6 px around the target, kept inside the window (with room
+ * for the ring itself), so a button at the screen's edge is outlined evenly
+ * instead of being clipped on one side. No animation: it never lags behind.
+ */
+function ringBox(rect: DOMRect): CSSProperties {
+  const pad = 6;
+  const edge = 8; // ring-4 + ring-offset-2, plus a little air
+  const left = Math.max(edge, rect.left - pad);
+  const top = Math.max(edge, rect.top - pad);
+  const right = Math.min(window.innerWidth - edge, rect.right + pad);
+  const bottom = Math.min(window.innerHeight - edge, rect.bottom + pad);
+  return { left, top, width: Math.max(0, right - left), height: Math.max(0, bottom - top) };
+}
+
 function dialogOrPopoverOpen(): boolean {
   if (document.querySelector('dialog[open]')) return true;
   try {
@@ -53,16 +75,15 @@ export function Tour() {
   const { t } = useTranslation();
   const tour = useTour();
   const drafts = useLiveQuery(() => db.drafts.toArray(), []);
-  const contacts = useLiveQuery(() => db.contacts.toArray(), []);
-  // Set when the tour is ending and there are sample contacts or example drafts to offer clearing.
-  const [closing, setClosing] = useState<null | 'skipped' | 'finished'>(null);
-  const leftovers = tourLeftovers(contacts ?? [], drafts ?? [], tour.exampleIds);
-  const hasLeftovers = leftovers.samples.length > 0 || leftovers.examples.length > 0;
   const step = tour.active ? tour.steps[tour.index] : undefined;
   const part = step?.parts?.[tour.part];
   const targets = part?.targets ?? step?.targets;
+  const avoidSelectors = part?.avoid ?? step?.avoid;
   const last = tour.index === tour.steps.length - 1 && (!step?.parts || tour.part === step.parts.length - 1);
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const [avoid, setAvoid] = useState<DOMRect[]>([]);
+  // Phones: a sheet at the bottom, or at the top when the target is in the lower half (the export bar).
+  const [sheetTop, setSheetTop] = useState(false);
   const [place, setPlace] = useState<CSSProperties | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -75,7 +96,6 @@ export function Tour() {
 
   // Focus goes back where it was when the tour ends.
   useEffect(() => {
-    setClosing(null);
     if (tour.active) {
       returnFocus.current = document.activeElement;
     } else if (returnFocus.current instanceof HTMLElement && document.contains(returnFocus.current)) {
@@ -93,18 +113,22 @@ export function Tour() {
       const el = targets.map((s) => [...document.querySelectorAll(s)].find(visible)).find(Boolean);
       if (el || ++tries > 30) {
         clearInterval(find);
-        el?.scrollIntoView?.({ block: 'center' });
+        const scrollEl = step.scrollTo ? [...document.querySelectorAll(step.scrollTo)].find(visible) : el;
+        (scrollEl ?? el)?.scrollIntoView?.({ block: 'center', behavior: 'instant' as ScrollBehavior });
         setRect(targetRect(targets, union));
+        setAvoid(avoidRects(avoidSelectors));
         requestAnimationFrame(() => heading.current?.focus());
       }
     }, 100);
     return () => clearInterval(find);
-  }, [step, targets, union]);
+  }, [step, targets, union, avoidSelectors]);
 
   // Follow the target as the page scrolls, resizes or its content changes.
   const measure = useCallback(() => {
-    if (targets) setRect(targetRect(targets, union));
-  }, [targets, union]);
+    if (!targets) return;
+    setRect(targetRect(targets, union));
+    setAvoid(avoidRects(avoidSelectors));
+  }, [targets, union, avoidSelectors]);
   useEffect(() => {
     if (!step) return;
     let frame = 0;
@@ -127,36 +151,20 @@ export function Tour() {
   useLayoutEffect(() => {
     const el = card.current;
     if (!el || !step) return;
-    if (window.innerWidth < 640) return setPlace(null);
+    if (window.innerWidth < 640) {
+      setSheetTop(!!rect && rect.top + rect.height / 2 > window.innerHeight / 2);
+      return setPlace(null);
+    }
     const viewport = { width: window.innerWidth, height: window.innerHeight };
     const size = { width: el.offsetWidth, height: el.offsetHeight };
-    setPlace(placeCard(rect, size, viewport));
-  }, [rect, step, busy, failed, needsExamples, t]);
+    setPlace(placeCard(rect, size, viewport, avoid));
+  }, [rect, avoid, step, busy, failed, needsExamples, t]);
 
-  // Ending, by Skip or Finish: first offer to clear the examples, so Relance isn't left full of made-up people.
-  const end = useCallback(
-    (how: 'skipped' | 'finished') => (hasLeftovers ? setClosing(how) : void endTour(how)),
-    [hasLeftovers],
-  );
+  // Ending, by Skip or Finish. Clearing the samples is offered afterwards by a banner on Contacts.
+  const end = useCallback((how: 'skipped' | 'finished') => void endTour(how), []);
   const skip = useCallback(() => end(last ? 'finished' : 'skipped'), [end, last]);
 
-  async function startFresh() {
-    if (!closing) return;
-    setBusy(true);
-    try {
-      const undo = await clearTourLeftovers(tour.exampleIds);
-      window.location.hash = href('contacts');
-      showToast({ tone: 'success', message: t('tour.end.cleared'), undo });
-    } finally {
-      setBusy(false);
-      void endTour(closing);
-    }
-  }
-  const keep = () => closing && void endTour(closing);
 
-  useEffect(() => {
-    if (closing) requestAnimationFrame(() => heading.current?.focus());
-  }, [closing]);
 
   const primary = useCallback(async () => {
     if (!step || busy) return;
@@ -195,15 +203,7 @@ export function Tour() {
       if (e.key === 'Escape') {
         if (dialogOrPopoverOpen()) return;
         e.preventDefault();
-        if (closing) keep();
-        else skip();
-        return;
-      }
-      if (closing) {
-        if (e.key === 'Enter' && (document.activeElement === heading.current || document.activeElement === document.body)) {
-          e.preventDefault();
-          void startFresh();
-        }
+        skip();
         return;
       }
       const active = document.activeElement;
@@ -220,37 +220,9 @@ export function Tour() {
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [step, skip, primary, tour.index, tour.part, busy, closing]);
+  }, [step, skip, primary, tour.index, tour.part, busy]);
 
   if (!step) return null;
-
-  if (closing) {
-    return (
-      <div
-        ref={card}
-        role="dialog"
-        aria-modal="false"
-        aria-labelledby="tour-title"
-        aria-describedby="tour-body"
-        className="fixed right-4 bottom-4 left-4 z-30 rounded-xl border border-stone-200 bg-white p-4 shadow-xl sm:left-auto sm:w-[24rem]"
-      >
-        <h2 id="tour-title" ref={heading} tabIndex={-1} className="font-semibold focus:outline-none">
-          {t(leftovers.samples.length > 0 ? 'tour.end.title' : 'tour.end.titleExamples')}
-        </h2>
-        <p id="tour-body" className="mt-1 text-sm text-stone-700">
-          {t(leftovers.samples.length > 0 ? 'tour.end.body' : 'tour.end.bodyExamples')}
-        </p>
-        <div className="mt-3 flex flex-wrap items-center justify-end gap-2">
-          <Button size="sm" variant="ghost" disabled={busy} onClick={keep}>
-            {t('tour.end.keep')}
-          </Button>
-          <Button size="sm" variant="primary" disabled={busy} onClick={() => void startFresh()}>
-            {t(leftovers.samples.length > 0 ? 'tour.end.startFresh' : 'tour.end.removeExamples')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
 
   const title = t(`tour.${step.id}.title`);
   const body = part
@@ -270,8 +242,8 @@ export function Tour() {
       {rect && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-30 rounded-lg ring-4 ring-accent-600 ring-offset-2 ring-offset-white transition-all"
-          style={{ top: rect.top - 6, left: rect.left - 6, width: rect.width + 12, height: rect.height + 12 }}
+          className="pointer-events-none fixed z-30 rounded-lg ring-4 ring-accent-600 ring-offset-2 ring-offset-white"
+          style={ringBox(rect)}
         />
       )}
       <div
@@ -280,11 +252,11 @@ export function Tour() {
         aria-modal="false"
         aria-labelledby="tour-title"
         aria-describedby="tour-body"
-        className={`fixed z-30 rounded-xl border border-stone-200 bg-white p-4 shadow-xl ${place ? 'w-[22rem] max-w-[calc(100vw-1rem)]' : 'inset-x-2 bottom-2'}`}
+        className={`fixed z-30 rounded-xl border border-stone-200 bg-white p-4 shadow-xl ${place ? 'w-[22rem] max-w-[calc(100vw-1rem)]' : sheetTop ? 'inset-x-2 top-2' : 'inset-x-2 bottom-2'}`}
         style={place ?? undefined}
       >
         <p className="text-xs font-medium text-stone-600">
-          {t('tour.stepOf', { n: tour.index + 1, total: tour.steps.length })}
+          {t('tour.stepOf', stepPosition(tour.steps, tour.index, tour.part))}
         </p>
         <h2 id="tour-title" ref={heading} tabIndex={-1} className="mt-1 font-semibold focus:outline-none">
           {title}

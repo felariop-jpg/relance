@@ -1,12 +1,16 @@
 import type { ButtonHTMLAttributes } from 'react';
 
-type Variant = 'primary' | 'secondary' | 'danger' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'done' | 'danger' | 'dangerOutline' | 'ghost';
 type Size = 'sm' | 'md';
 
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-accent-700 text-white hover:bg-accent-800 border border-accent-700',
   secondary: 'bg-white text-stone-800 hover:bg-stone-100 border border-stone-300',
   danger: 'bg-red-700 text-white hover:bg-red-800 border border-red-700',
+  /** A toggle that is on ("Approved"): green, quieter than the primary action. */
+  done: 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-300',
+  /** A destructive action that isn't the main one: red outline, not a red block. */
+  dangerOutline: 'bg-white text-red-700 hover:bg-red-50 border border-red-300',
   ghost: 'bg-transparent text-stone-700 hover:bg-stone-200/60 border border-transparent',
 };
 

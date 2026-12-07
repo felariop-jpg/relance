@@ -117,7 +117,7 @@ export function CreateDraftsDialog({
                 return (
                   <label
                     key={f.family}
-                    className={`flex items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-accent-600 has-[:checked]:bg-accent-50 ${unavailable ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
+                    className={`flex items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-stone-700 has-[:checked]:bg-stone-50 has-[:checked]:ring-1 has-[:checked]:ring-stone-700 ${unavailable ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}`}
                   >
                     <input
                       type="radio"

@@ -43,7 +43,7 @@ describe('Tour', () => {
     expect(card.getAttribute('aria-modal')).toBe('false');
     expect(document.getElementById(card.getAttribute('aria-labelledby')!)?.textContent).toBe('Your starting page');
     expect(card.textContent).toContain('Skip tour');
-    expect(card.textContent).toContain('Step 1 of 6');
+    expect(card.textContent).toContain('Step 1 of 7'); // the review step's two parts count as two
     unmount();
   });
 
@@ -83,7 +83,23 @@ describe('Tour', () => {
     unmount();
   });
 
-  it('ends by offering to clear the sample contacts, and does it on Enter', async () => {
+  it('numbers each part of the review step separately', async () => {
+    const unmount = await mount();
+    const counter = () => document.querySelector('[role=dialog] p')?.textContent;
+    const review = tourSnapshot().steps.findIndex((s) => s.id === 'review');
+    act(() => goTo(review));
+    await settle();
+    expect(counter()).toBe('Step 5 of 7');
+    await key('ArrowRight');
+    await settle();
+    expect(counter()).toBe('Step 6 of 7');
+    await key('ArrowRight');
+    await settle();
+    expect(counter()).toBe('Step 7 of 7');
+    unmount();
+  });
+
+  it('ends without a pop-up, and leaves the "start with your own contacts" offer for the Contacts banner', async () => {
     await ensureTemplatesSeeded();
     await loadSampleContacts(new Date(2026, 8, 28));
     const unmount = await mount();
@@ -92,29 +108,20 @@ describe('Tour', () => {
     const finish = [...document.querySelectorAll('[role=dialog] button')].find((b) => b.textContent === 'Finish') as HTMLButtonElement;
     act(() => finish.click());
     await settle();
-    expect(document.getElementById('tour-title')?.textContent).toBe('Start with your own contacts?');
-    expect(tourSnapshot().active).toBe(true);
-    (document.getElementById('tour-title') as HTMLElement).focus();
-    await key('Enter');
-    await settle();
     expect(tourSnapshot().active).toBe(false);
-    expect((await db.contacts.toArray()).map((c) => c.firstName)).toEqual(['Ann']);
-    expect(window.location.hash).toBe('#/contacts');
-    expect((await getSettings()).tourState).toBe('finished');
+    expect(document.querySelector('[role=dialog]')).toBeNull();
+    const settings = await getSettings();
+    expect(settings).toMatchObject({ tourState: 'finished', startFreshOffer: true });
+    expect(await db.contacts.count()).toBe(13); // nothing removed without asking
     unmount();
   });
 
-  it('keeps the samples when the user says so (Escape at the end)', async () => {
-    await loadSampleContacts(new Date(2026, 8, 28));
+  it('makes no offer when the tour leaves nothing made-up behind', async () => {
     const unmount = await mount();
     await key('Escape');
     await settle();
-    expect(document.getElementById('tour-title')?.textContent).toBe('Start with your own contacts?');
-    await key('Escape');
-    await settle();
     expect(tourSnapshot().active).toBe(false);
-    expect(await db.contacts.count()).toBe(13);
-    expect((await getSettings()).tourState).toBe('skipped');
+    expect((await getSettings())).toMatchObject({ tourState: 'skipped', startFreshOffer: false });
     unmount();
   });
 });

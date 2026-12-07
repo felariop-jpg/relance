@@ -67,11 +67,11 @@ export function App() {
                   <a
                     href={href(r)}
                     aria-current={route === r ? 'page' : undefined}
-                    className="block rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-stone-600 outline-none hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:bg-accent-50 aria-[current=page]:text-accent-800"
+                    className="block rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap text-stone-600 outline-none hover:bg-stone-100 hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:bg-stone-200/70 aria-[current=page]:text-stone-900"
                   >
                     {t(`nav.${r}`)}
                     {counts[r] > 0 && (
-                      <span className="ml-1.5 rounded-full bg-accent-700 px-1.5 py-0.5 text-xs font-semibold text-white">
+                      <span className="ml-1.5 rounded-full bg-white px-1.5 py-0.5 text-xs font-semibold text-stone-800 ring-1 ring-stone-300">
                         <span className="sr-only">{' '}</span>
                         {counts[r]}
                       </span>
@@ -86,10 +86,10 @@ export function App() {
             href={href('settings', { section: 'ai' })}
             title={hasKey ? t('header.connectedHint') : t('header.demoHint')}
             className={`hidden items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-accent-600 sm:inline-flex ${
-              hasKey ? 'border-accent-100 bg-accent-50 text-accent-800' : 'border-amber-300 bg-amber-50 text-amber-900'
+              hasKey ? 'border-stone-200 bg-white text-stone-700' : 'border-amber-300 bg-amber-50 text-amber-900'
             }`}
           >
-            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${hasKey ? 'bg-accent-600' : 'bg-amber-500'}`} />
+            <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${hasKey ? 'bg-emerald-600' : 'bg-amber-500'}`} />
             {hasKey ? t('header.connected') : t('header.demo')}
           </a>
           <div

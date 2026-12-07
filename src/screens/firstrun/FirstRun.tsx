@@ -38,7 +38,8 @@ export function FirstRun() {
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-stone-50" role="dialog" aria-modal="true" aria-labelledby="firstrun-title">
-      <div className="mx-auto flex min-h-full max-w-xl flex-col justify-center px-4 py-8">
+      {/* Pinned a fixed distance from the top, so the card doesn't jump as steps change height. */}
+      <div className="mx-auto flex min-h-full max-w-xl flex-col px-4 pt-8 pb-8 sm:pt-24">
         <div className="mb-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <img src="./favicon.svg" alt="" className="h-8 w-8" />
@@ -94,7 +95,7 @@ export function FirstRun() {
                 href={docUrl('api-key', i18n.language as Lang)}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-block font-medium text-accent-700 underline underline-offset-4"
+                className="mt-3 inline-block font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800"
               >
                 {t('firstRun.key.guide')}
               </a>

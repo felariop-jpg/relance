@@ -4,7 +4,7 @@ import { newDraft } from '../db/drafts';
 import { BUILT_IN_TEMPLATES } from '../db/seed';
 import { defaultSettings } from '../db/settings-defaults';
 import type { Contact } from '../db/schema';
-import { anyScheduledThisMonth, daysSince, dueGroups, isDue, nextBatch, upcoming } from './schedule';
+import { anyScheduledThisMonth, comingUpWithout, daysSince, dueGroups, isDue, nextBatch, upcoming } from './schedule';
 import { applyMapping, parseCsvText, suggestMapping } from './csv';
 import { sampleContactsCsv } from './sample';
 
@@ -138,4 +138,16 @@ describe('Due now across the year (sample contacts, built-in templates)', () => 
       }
     });
   }
+});
+
+describe('Coming up beside the "Next" headline', () => {
+  it('leaves out the headline’s batch so it isn’t shown twice', () => {
+    const today = new Date(2026, 11, 7);
+    const list = upcoming([contact('a', { contactType: 'prospect', openThread: 'Waiting on their budget' })], BUILT_IN_TEMPLATES, defaultSettings('en'), today);
+    const headline = nextBatch(list)!;
+    const rest = comingUpWithout(list, headline);
+    expect(rest).toHaveLength(list.length - 1);
+    expect(rest.some((u) => u.family.family === headline.family.family)).toBe(false);
+    expect(comingUpWithout(list, undefined)).toEqual(list);
+  });
 });

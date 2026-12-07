@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
-import { CheckIcon, DownloadIcon, MailIcon, PlusIcon, UploadIcon } from '../../components/icons';
+import { CheckIcon, ChevronIcon, DownloadIcon, MailIcon, PlusIcon, UploadIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { useTemplates } from '../../db/hooks';
 import { CONTACT_TYPES } from '../../db/schema';
@@ -15,7 +15,7 @@ import { loadSampleContacts } from '../../lib/sample';
 import { showToast } from '../../lib/toast';
 import { href } from '../../nav';
 import { ruleText } from '../due/ruleText';
-import { overviewData, SETUP_ITEMS, type SetupItem } from './overview';
+import { overviewData, overviewPrimary, SETUP_ITEMS, type SetupItem } from './overview';
 
 const SETUP_LINKS: Record<SetupItem, string> = {
   apiKey: href('settings', { section: 'ai' }),
@@ -77,6 +77,8 @@ export function OverviewScreen() {
   }
 
   const done = SETUP_ITEMS.filter((item) => data.setup[item]).length;
+  // One solid button per screen: drafts waiting come first, else people due.
+  const primary = overviewPrimary(data);
   const { counts } = data;
   const never = t('overview.activity.never');
 
@@ -90,7 +92,7 @@ export function OverviewScreen() {
       </div>
 
       {contacts.length === 0 && (
-        <section className="rounded-xl border border-accent-100 bg-accent-50 px-5 py-6">
+        <section className="rounded-xl border border-stone-200 bg-white px-5 py-6">
           <h2 className="text-lg font-semibold">{t('overview.empty.title')}</h2>
           <p className="mt-1 max-w-2xl text-stone-700">{t('overview.empty.body')}</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -113,7 +115,7 @@ export function OverviewScreen() {
         <Card title={t('overview.setup.title')}>
           <p className="mb-2 text-sm text-stone-600">{t('overview.setup.progress', { done, total: SETUP_ITEMS.length })}</p>
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-            <div className="h-full rounded-full bg-accent-600" style={{ width: `${(done / SETUP_ITEMS.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-stone-600" style={{ width: `${(done / SETUP_ITEMS.length) * 100}%` }} />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {SETUP_ITEMS.map((item) => {
@@ -121,7 +123,7 @@ export function OverviewScreen() {
               return (
                 <li key={item} className="flex items-start gap-3 rounded-lg border border-stone-100 px-3 py-2">
                   <span
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${ok ? 'border-accent-600 bg-accent-600 text-white' : 'border-stone-400'}`}
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${ok ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-stone-400'}`}
                   >
                     {ok && <CheckIcon className="text-xs" />}
                   </span>
@@ -132,7 +134,7 @@ export function OverviewScreen() {
                         <span className="sr-only"> ({t('overview.setup.done')})</span>
                       </span>
                     ) : (
-                      <a href={SETUP_LINKS[item]} className="block font-medium text-accent-700 underline underline-offset-4">
+                      <a href={SETUP_LINKS[item]} className="block font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
                         {t(`overview.setup.${item}`)}
                       </a>
                     )}
@@ -161,7 +163,8 @@ export function OverviewScreen() {
             <Tile
               label={t('overview.tiles.noNotes')}
               value={counts.noNotes}
-              hint={t('overview.tiles.noNotesHint')}
+              hint={counts.noNotes > 0 ? t('overview.tiles.noNotesHint') : t('overview.tiles.allHaveNotes')}
+              action={counts.noNotes > 0 ? t('overview.tiles.addNotes', { count: counts.noNotes }) : undefined}
               warn={counts.noNotes > 0}
               to={href('contacts', { notes: 'missing' })}
             />
@@ -195,7 +198,7 @@ export function OverviewScreen() {
                   </span>
                 </p>
               )}
-              <a href={href('due')} className={`${data.due.people > 0 ? primaryLink : secondaryLink} mt-4`}>
+              <a href={href('due')} className={`${primary === 'due' ? primaryLink : secondaryLink} mt-4`}>
                 <MailIcon />
                 {t('overview.writeEmails')}
               </a>
@@ -212,7 +215,7 @@ export function OverviewScreen() {
                   <dd className="text-3xl font-semibold tabular-nums">{data.drafts.approvedNotExported}</dd>
                 </div>
               </dl>
-              <a href={href('review')} className={`${data.drafts.toReview + data.drafts.approvedNotExported > 0 ? primaryLink : secondaryLink} mt-4`}>
+              <a href={href('review')} className={`${primary === 'review' ? primaryLink : secondaryLink} mt-4`}>
                 {t('overview.drafts.open')}
               </a>
             </Card>
@@ -269,6 +272,7 @@ function Tile({
   to,
   share,
   hint,
+  action,
   warn = false,
 }: {
   label: string;
@@ -277,22 +281,30 @@ function Tile({
   /** 0–1: drawn as a thin bar under the number. */
   share?: number;
   hint?: string;
+  /** A call to action at the bottom of the tile ("Add notes for 3 people"). */
+  action?: string;
   warn?: boolean;
 }) {
   return (
     <li>
       <a
         href={to}
-        className={`block h-full rounded-xl border bg-white p-4 hover:border-accent-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 ${warn ? 'border-amber-300' : 'border-stone-200'}`}
+        className={`block h-full rounded-xl border bg-white p-4 hover:border-stone-500 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 ${warn ? 'border-amber-300' : 'border-stone-200'}`}
       >
         <span className="block text-sm text-stone-600">{label}</span>
         <span className="block text-3xl font-semibold tabular-nums">{value}</span>
         {share !== undefined && (
           <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-            <span className="block h-full rounded-full bg-accent-600" style={{ width: `${Math.round(share * 100)}%` }} />
+            <span className="block h-full rounded-full bg-stone-500" style={{ width: `${Math.round(share * 100)}%` }} />
           </span>
         )}
         {hint && <span className="mt-1 block text-xs text-stone-600">{hint}</span>}
+        {action && (
+          <span className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-amber-900 underline decoration-amber-400 underline-offset-4">
+            {action}
+            <ChevronIcon aria-hidden="true" />
+          </span>
+        )}
       </a>
     </li>
   );

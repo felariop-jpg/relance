@@ -380,8 +380,11 @@ README notes that swapping models is a one-line change.
   non-modal card (`role="dialog"`, `aria-modal="false"`); the page underneath stays
   fully usable. Steps follow the workflow: [sample contacts, only if there are none] →
   contacts (notes) → Due now (schedule + Coming up) → generating → the review card →
-  export: six steps (Overview first), seven with the sample offer. The review step shows its two parts
-  in turn (the "Used" line, then the payload panel), under one step number.
+  export: seven numbered steps (Overview first), eight with the sample offer. The review
+  step shows its two parts in turn (the "Used" line, then the payload panel), and each
+  part has its own number (`stepPosition`), so "Step n of total" never repeats.
+  - Example drafts use the template due this month, else the next batch Due now
+    headlines (`pickTourExamples`), so a December tour doesn't write spring check-ins.
   - Starts once by itself after the welcome is **completed**; "Skip the introduction"
     doesn't queue it. `settings.tourState` remembers skipped/finished, so it never
     auto-starts again. "Show me around" in the header's ? menu always restarts it.
@@ -389,12 +392,14 @@ README notes that swapping models is a one-line change.
     writer, forced even when an API key is set (`forceDemo`), so the tour never spends
     or sends anything. Sample contacts are used first. They are ordinary drafts
     labelled Example.
-  - **The tour ends on an empty start.** When it ends (Finish, Skip or Escape) and
-    there are sample contacts (recognised by the bundled addresses, whoever loaded
-    them) or example drafts, a closing card offers "Start with my own contacts"
-    (default, Enter) or "Keep them for now" (Escape). Starting fresh deletes the
-    samples with all their drafts and the tour's other examples, opens the empty
-    Contacts page, and shows an Undo toast. It bypasses Recently deleted (made-up
+  - **The tour ends on an empty start, offered by a banner.** When it ends (Finish,
+    Skip or Escape) and there are sample contacts (recognised by the bundled
+    addresses, whoever loaded them) or example drafts, `settings.startFreshOffer` is
+    set and Contacts shows a dismissible banner: "Start with my own contacts" or
+    "Keep them for now" (✕ does the same). It used to be a card that popped up the
+    moment the tour ended, over the export bar. Starting fresh deletes the samples
+    with all their drafts and the tour's other examples (`settings.tourExampleIds`)
+    and shows an Undo toast. It bypasses Recently deleted (made-up
     data; a new user shouldn't meet "Recently deleted (12)"); the undo re-adds only
     what is missing. The user's own contacts and drafts are never touched.
   - Keys: Escape skips (unless a dialog or popover is open, which gets it first);
@@ -568,10 +573,10 @@ README notes that swapping models is a one-line change.
   under 640 px where the demo banner says it), EN/FR, and a "?" Help menu (Show me
   around, Getting started guide, Privacy). `Menu` is a disclosure (not an ARIA menu):
   Escape/outside click/tabbing away close it and focus returns to its button.
-  Selected tab = soft teal background; focus ring only on `:focus-visible`.
+  Selected tab = neutral grey background; focus ring only on `:focus-visible`.
 - **One content width** (`CONTAINER` in `src/components/layout.ts`) for header,
   banners, screens, bottom bars and footer. Screens no longer centre a narrower
-  column; Review cards are `max-w-4xl`, left-aligned.
+  column; Review cards are `max-w-4xl`, left-aligned, below 1280 px (see Walkthrough fixes).
 - **Contacts**: Type is a coloured badge and Language a short "EN/FR" badge ("auto"
   marked); click turns either into a drop-down (`BadgeSelect`), Escape/blur puts it
   back. Notes take the spare width, clamped to two lines (title on hover, full text
@@ -590,7 +595,37 @@ README notes that swapping models is a one-line change.
   its last four characters (`maskApiKey`) until Show.
 - **Tour placement** (`placeCard`): beside targets up to 60 % of the screen wide
   (so it sits next to a table column, not on it), else below/above, else a corner
-  that doesn't overlap. Tested.
+  that doesn't overlap. Steps can name `avoid` areas the card must also keep clear
+  (the first contact row, the draft card, its buttons); failing that, the spot
+  covering least of the target wins. The ring snaps (no animation) and stays inside
+  the window. On phones the sheet moves to the top when the target is in the lower
+  half (the export bar). Tested, and checked at 1280, 1366, 1440 and 390 px.
 - **Contrast**: secondary grey text is `stone-600` (not 400/500), placeholders
   `stone-500`.
+
+### Walkthrough fixes (owner walkthrough of the live site)
+- **Solid teal is for the one primary action per screen** (Review: Export; Overview:
+  Open Review when drafts wait, else Write emails, `overviewPrimary`; Due now:
+  Generate, or Choose contacts yourself when idle). Selected tabs, nav, sort headers
+  and chosen options are neutral grey; links are dark grey with a grey underline;
+  bars are grey; "Approved" is a green toggle (`done` button variant); destructive
+  secondary actions use `dangerOutline` (red outline). Focus rings, the tour ring and
+  checkboxes stay teal.
+- **Review from 1280 px**: the cards take the free width and a sticky side panel
+  shows the selected draft's contact (type, country, last contacted, notes, where
+  met, left open, work done, earlier drafts). Below 1280 px, one column as before.
+- **Review filters**: To review, Approved, Exported not sent up front; Skipped and
+  All in a "More" menu, counts kept (`filterCounts`). They are toggle buttons
+  (`aria-pressed`), no longer ARIA tabs (a menu inside a tablist isn't valid).
+- **Settings** is centred (max 63rem with its side menu); the side menu marks the
+  section being read (`activeSection`, `aria-current`). The "AI" group label is
+  hidden next to the side menu (duplicate); the interface language is set only by
+  the header's EN/FR switch.
+- **Export**: "Mark … as contacted today" sits behind "More options".
+- **Contact form**: Notes come right after Company (full width).
+- **Due now, nobody due**: the "Next" headline has its own "Write these N emails"
+  button and is not repeated in Coming up (`comingUpWithout`).
+- **Overview**: "Without notes" ends with "Add notes for N people". A filter link
+  opened while Contacts is already showing replaces the filters (`linkFilterKey`).
+- **First run**: the card sits a fixed distance from the top, so steps don't jump.
 

@@ -264,7 +264,8 @@
       "approved": "Approved",
       "toSend": "Exported, not sent",
       "skipped": "Skipped",
-      "all": "All"
+      "all": "All",
+      "more": "More"
     },
     "empty": {
       "title": "No drafts yet",
@@ -377,6 +378,14 @@
       "notExportedAgain": "Sent on {{date}}. It won't be exported again.",
       "cardHint": "Sent this email from your own email program? Mark it as sent so Relance knows when you last wrote to this person.",
       "filterIntro": "These emails were exported but not marked as sent yet. Once you have sent them from your email program, mark them as sent. Relance then updates “Last contacted” and knows when each person is due again."
+    },
+    "panel": {
+      "title": "About this contact",
+      "none": "Not set",
+      "noNotes": "No notes yet: this draft can’t mention anything specific.",
+      "past": "Earlier drafts",
+      "noPast": "None yet.",
+      "unknownTemplate": "Deleted template"
     }
   },
   "export": {
@@ -400,7 +409,8 @@
     "failed": "The export didn't work. Please try again.",
     "txt": "Plain text files (.txt files in a .zip)",
     "txtHint": "One file per email, named after the contact, with the address and subject at the top. Use this if the email files don't open properly in your email program.",
-    "doneTxt": "Find the .zip file in your Downloads folder and double-click it to open it. Open each text file, then copy the address, subject and text into a new email in your usual email program."
+    "doneTxt": "Find the .zip file in your Downloads folder and double-click it to open it. Open each text file, then copy the address, subject and text into a new email in your usual email program.",
+    "moreOptions": "More options"
   },
   "settings": {
     "title": "Settings",
@@ -463,7 +473,6 @@
       "calendly": "Booking link (optional)",
       "calendlyHint": "For example a Calendly link. Templates that mention it leave the line out when this is empty.",
       "calendlyInvalid": "This doesn't look like a web address. It should start with https://",
-      "uiLanguage": "Language of Relance itself",
       "calendlyPlaceholder": "https://calendly.com/your-name",
       "gender": "In French emails, words about you agree as",
       "genderHint": "French adjectives change with the writer (« ravi » or « ravie »). This only affects French emails. With neutral wording, Relance writes sentences that need no agreement.",
@@ -503,7 +512,7 @@
         "serviceHistory": "Work done together",
         "notes": "Notes",
         "whereMet": "Where you met",
-        "openThread": "Left open"
+        "openThread": "Left open (an unanswered question, a decision you’re waiting on)"
       }
     },
     "voice": {
@@ -771,7 +780,7 @@
     "finish": "Finish",
     "sample": {
       "title": "Let’s use real contacts",
-      "body": "The tour is clearer with people in it. Load 12 made-up sample contacts to follow along? At the end, Relance offers to remove them so you can start with your own.",
+      "body": "The tour is clearer with people in it. Load 12 made-up sample contacts to follow along? Afterwards, the Contacts page offers to remove them so you can start with your own.",
       "load": "Load sample contacts",
       "loading": "Loading…"
     },
@@ -793,7 +802,7 @@
     },
     "review": {
       "title": "Check every draft",
-      "body": "Each draft is a card you can edit. This coloured line shows which details from your notes the draft used, so you can check nothing was made up.",
+      "body": "Each draft is a card you can edit. This line shows which details from your notes the draft used, so you can check nothing was made up.",
       "payload": "The panel at the bottom of every card shows exactly what leaves this computer for this email, and nothing else: no surname, email address or phone number. Click it to open it."
     },
     "export": {
@@ -840,7 +849,10 @@
       "prospect": "Prospects",
       "lead": "Leads",
       "noNotes": "Without notes",
-      "noNotesHint": "Drafts for them can't be personal."
+      "noNotesHint": "Drafts for them can't be personal.",
+      "addNotes_one": "Add notes for {{count}} person",
+      "addNotes_other": "Add notes for {{count}} people",
+      "allHaveNotes": "Everyone has notes."
     },
     "due": {
       "title": "Due this month",

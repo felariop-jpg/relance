@@ -11,7 +11,7 @@ import { useTemplates } from '../../db/hooks';
 import { useSettings } from '../../db/settings';
 import { formatSince, monthName } from '../../lib/dates';
 import { formatEur } from '../../lib/money';
-import { anyScheduledThisMonth, dueGroups, nextBatch, upcoming, type DueGroup } from '../../lib/schedule';
+import { anyScheduledThisMonth, comingUpWithout, dueGroups, nextBatch, upcoming, type DueGroup } from '../../lib/schedule';
 import { href } from '../../nav';
 import { CreateDraftsDialog } from '../review/CreateDraftsDialog';
 import { matchesQuery } from '../contacts/sorting';
@@ -64,6 +64,7 @@ export function DueNowScreen() {
   // Nobody due: lead with the next batch, then Coming up, then choosing contacts by hand.
   const idle = groups.length === 0;
   const headline = idle ? nextBatch(next) : undefined;
+  const comingUp = comingUpWithout(next, headline);
 
   const selectable = (g: DueGroup) => g.entries.filter((e) => !e.hasOpenDraft);
   const count = groups.reduce(
@@ -116,7 +117,7 @@ export function DueNowScreen() {
       {contacts.length === 0 ? (
         <div className="rounded-xl border border-dashed border-stone-300 px-6 py-10 text-center">
           <p className="text-stone-700">{t('due.noContacts')}</p>
-          <a href={href('contacts')} className="mt-3 inline-block font-medium text-accent-700 underline underline-offset-4">
+          <a href={href('contacts')} className="mt-3 inline-block font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
             {t('nav.contacts')}
           </a>
         </div>
@@ -134,7 +135,7 @@ export function DueNowScreen() {
           )}
 
           {idle && headline && (
-            <section data-tour="due" className="rounded-xl border border-accent-100 bg-accent-50 px-5 py-4">
+            <section data-tour="due" className="rounded-xl border border-stone-200 bg-white px-5 py-4">
               <h2 className="text-lg font-semibold">
                 {t('due.nextTitle', { name: headline.family.name, month: monthName(headline.month, locale) })}
               </h2>
@@ -142,6 +143,12 @@ export function DueNowScreen() {
                 {t('due.nextCount', { count: headline.count })}{' '}
                 <span className="text-stone-600">{ruleText(headline.rule, headline.appliesTo, locale, t)}</span>
               </p>
+              {headline.count > 0 && (
+                <Button className="mt-3" onClick={() => setWritingUpcoming(headline)}>
+                  <MailIcon />
+                  {t('due.writeThese', { count: headline.count })}
+                </Button>
+              )}
             </section>
           )}
 
@@ -287,13 +294,13 @@ export function DueNowScreen() {
           </section>
         </div>
 
-          {next.length > 0 && (
+          {comingUp.length > 0 && (
             <aside data-tour="upcoming" aria-labelledby="due-upcoming" className="space-y-2">
               <h2 id="due-upcoming" className="text-sm font-semibold tracking-wide text-stone-600 uppercase">
                 {t('due.upcoming')}
               </h2>
               <ul className="space-y-2">
-                {next.map((u) => (
+                {comingUp.map((u) => (
                   <li key={u.family.family} className="rounded-xl border border-stone-200 bg-white px-4 py-3">
                     <div className="flex items-baseline justify-between gap-3">
                       <h3 className="font-medium">{u.family.name}</h3>

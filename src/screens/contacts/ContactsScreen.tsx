@@ -9,12 +9,13 @@ import { Menu } from '../../components/Menu';
 import { Checkbox } from '../../components/Checkbox';
 import { useTemplates } from '../../db/hooks';
 import { dueGroups } from '../../lib/schedule';
-import { href, routeParams } from '../../nav';
+import { href, routeParams, useHash } from '../../nav';
 import { db } from '../../db/db';
 import { CONTACT_TYPES, LANGUAGES, OPTIONAL_COLUMNS, type Contact, type ContactInput, type ContactType, type Lang } from '../../db/schema';
 import { deleteContacts, restoreContacts } from '../../db/contacts';
 import { showToast } from '../../lib/toast';
 import { BackupReminder } from '../settings/BackupReminder';
+import { StartFreshBanner } from './StartFreshBanner';
 import { CreateDraftsDialog } from '../review/CreateDraftsDialog';
 import { MailIcon } from '../../components/icons';
 import { useTrash } from '../../db/trash';
@@ -31,6 +32,7 @@ import {
   countriesInUse,
   filterContacts,
   filtersFromParams,
+  linkFilterKey,
   hasFilters,
   NO_FILTERS,
   sortContacts,
@@ -52,6 +54,12 @@ export function ContactsScreen() {
   // Links from the Overview can pre-set a filter (#/contacts?notes=missing) or open a dialog (?action=import).
   const [filters, setFilters] = useState<ContactFilters>(() => filtersFromParams(routeParams()));
   const setFilter = <K extends keyof ContactFilters>(key: K, value: ContactFilters[K]) => setFilters((f) => ({ ...f, [key]: value }));
+  // A new filter link while Contacts is already open (an Overview tile, then another) replaces the filters.
+  const hash = useHash();
+  const filterLink = linkFilterKey(routeParams(hash));
+  useEffect(() => {
+    if (filterLink) setFilters(filtersFromParams(routeParams()));
+  }, [filterLink]);
   const query = filters.query;
   const [sort, setSort] = useState<Sort>({ key: 'firstName', dir: 'asc' });
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -206,6 +214,7 @@ export function ContactsScreen() {
         </Banner>
       )}
 
+      <StartFreshBanner />
       {contacts && <BackupReminder contactCount={total} />}
 
       {!contacts && <p className="py-10 text-center text-stone-600">{t('common.loading')}</p>}

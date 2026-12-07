@@ -54,7 +54,7 @@ export function AiSection() {
                 href={docUrl('api-key', i18n.language as Lang)}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-accent-700 underline underline-offset-4"
+                className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800"
               >
                 {t('settings.ai.guide')}
               </a>
@@ -131,7 +131,7 @@ export function CostSection() {
       </div>
       <p className="mt-3 text-sm text-stone-600">
         {t('settings.cost.estimateNote', { rate: EUR_PER_USD.toLocaleString(i18n.language) })}{' '}
-        <a href={PRICING_URL} target="_blank" rel="noreferrer" className="font-medium text-accent-700 underline underline-offset-4">
+        <a href={PRICING_URL} target="_blank" rel="noreferrer" className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
           {t('settings.cost.pricing')}
         </a>
       </p>

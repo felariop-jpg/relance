@@ -29,7 +29,7 @@ export function PrivacySection() {
       description={
         <p>
           {t('settings.privacy.summary')}{' '}
-          <a href={privacyUrl} target="_blank" rel="noreferrer" className="font-medium text-accent-700 underline underline-offset-4">
+          <a href={privacyUrl} target="_blank" rel="noreferrer" className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
             {t('settings.privacy.readMore')}
           </a>
         </p>

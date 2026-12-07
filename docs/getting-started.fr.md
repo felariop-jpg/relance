@@ -108,7 +108,7 @@ Pour récupérer vos contacts, cliquez sur **Exporter les contacts (CSV)** dans 
 
    ![Un brouillon à relire](screenshots/fr-review.jpg)
 
-2. Regardez la ligne colorée au-dessus de l'objet. Elle indique quel détail de vos notes l'e-mail utilise. Une ligne **jaune** signifie que l'e-mail n'a pas pu être personnalisé, en général parce que le contact n'a pas de notes.
+2. Regardez la ligne au-dessus de l'objet, à côté du signe ⓘ. Elle indique quel détail de vos notes l'e-mail utilise. Une ligne **jaune** signifie que l'e-mail n'a pas pu être personnalisé, en général parce que le contact n'a pas de notes.
 3. Cliquez dans l'objet ou le texte pour modifier ce que vous voulez. Vos modifications sont enregistrées au fur et à mesure.
 4. Pour obtenir une autre version, cliquez sur **Réécrire**. Pour l'orienter, cliquez sur **Réécrire avec une consigne** et tapez par exemple « plus court » ou « mentionner l'atelier ».
 5. Quand l'e-mail vous convient, cliquez sur **Valider**. Si vous ne voulez pas l'envoyer, cliquez sur **Écarter**.

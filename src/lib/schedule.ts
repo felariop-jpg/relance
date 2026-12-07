@@ -148,3 +148,12 @@ export function anyScheduledThisMonth(templates: Template[], settings: Settings,
   const current = today.getMonth() + 1;
   return groupFamilies(templates, settings.uiLanguage).some((f) => familyRule(f).rule?.month === current);
 }
+
+/**
+ * The "Coming up" list beside a "Next: …" headline: the headline's own batch is
+ * left out, so the same template and month aren't shown twice.
+ */
+export function comingUpWithout(next: Upcoming[], headline: Upcoming | undefined): Upcoming[] {
+  if (!headline) return next;
+  return next.filter((u) => !(u.family.family === headline.family.family && u.month === headline.month));
+}

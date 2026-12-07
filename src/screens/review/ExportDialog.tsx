@@ -4,6 +4,7 @@ import { Banner } from '../../components/Banner';
 import { HelpTip } from '../../components/HelpTip';
 import { Button } from '../../components/Button';
 import { Checkbox } from '../../components/Checkbox';
+import { ChevronIcon } from '../../components/icons';
 import { Modal } from '../../components/Modal';
 import { markExported } from '../../db/drafts';
 import { buildBrevoCsv, buildEmlZip, buildTxtZip, type ExportItem } from '../../export/bundle';
@@ -49,7 +50,7 @@ export function ExportDialog({ items, onClose }: { items: ExportItem[]; onClose:
   }
 
   const option = (value: Format, label: string, hint: string) => (
-    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-accent-600 has-[:checked]:bg-accent-50">
+    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-stone-700 has-[:checked]:bg-stone-50 has-[:checked]:ring-1 has-[:checked]:ring-stone-700">
       <input
         type="radio"
         name="format"
@@ -100,7 +101,13 @@ export function ExportDialog({ items, onClose }: { items: ExportItem[]; onClose:
             {option('brevo', t('export.brevo'), t('export.brevoHint'))}
           </fieldset>
           {missingEmail > 0 && <Banner tone="warning">{t('export.noEmail', { count: missingEmail })}</Banner>}
-          <div className="flex items-start gap-2">
+          {/* Rarely needed now that "Mark as sent" exists, so it sits behind a disclosure. */}
+          <details className="group rounded-lg border border-stone-200">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-sm font-medium text-stone-800 [&::-webkit-details-marker]:hidden">
+              <ChevronIcon className="transition-transform group-open:rotate-90" />
+              {t('export.moreOptions')}
+            </summary>
+          <div className="flex items-start gap-2 border-t border-stone-100 px-3 py-3">
             <label className="flex flex-1 items-start gap-3">
               <Checkbox
                 className="mt-0.5"
@@ -114,6 +121,7 @@ export function ExportDialog({ items, onClose }: { items: ExportItem[]; onClose:
             </label>
             <HelpTip topic={t('export.markContacted', { count })}>{t('help.markContacted')}</HelpTip>
           </div>
+          </details>
         </div>
       )}
     </Modal>

@@ -93,10 +93,11 @@ export const DraftCard = forwardRef<
       ref={ref}
       tabIndex={-1}
       data-draft-id={draft.id}
+      data-tour="draft-card"
       aria-labelledby={`${id}-name`}
       onFocusCapture={onActivate}
       onMouseDown={onActivate}
-      className={`scroll-mt-24 scroll-mb-24 rounded-xl border bg-white shadow-sm outline-none ${active ? 'ring-2 ring-accent-600/60' : ''} ${approved ? 'border-emerald-300' : skipped ? 'border-stone-200 opacity-70' : 'border-stone-200'}`}
+      className={`scroll-mt-24 scroll-mb-24 rounded-xl border bg-white shadow-sm outline-none ${active ? 'ring-2 ring-stone-400' : ''} ${approved ? 'border-emerald-300' : skipped ? 'border-stone-200 opacity-70' : 'border-stone-200'}`}
     >
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-stone-100 px-4 py-3">
         <div className="min-w-0">
@@ -140,7 +141,7 @@ export const DraftCard = forwardRef<
           <Banner
             tone="error"
             actions={
-              <Button size="sm" variant="primary" className="min-h-11 sm:min-h-8" onClick={() => enqueueDrafts([draft.id])}>
+              <Button size="sm" className="min-h-11 sm:min-h-8" onClick={() => enqueueDrafts([draft.id])}>
                 <RefreshIcon />
                 {t('review.retry')}
               </Button>
@@ -215,9 +216,9 @@ export const DraftCard = forwardRef<
         </div>
       )}
 
-      <footer className="flex flex-wrap items-center gap-2 border-t border-stone-100 px-4 py-3">
+      <footer data-tour="draft-actions" className="flex flex-wrap items-center gap-2 border-t border-stone-100 px-4 py-3">
         <Button
-          variant={approved ? 'primary' : 'secondary'}
+          variant={approved ? 'done' : 'secondary'}
           aria-pressed={approved}
           disabled={busy || (blocked && !approved)}
           title={blocked ? t('review.needsInputShort') : undefined}
@@ -316,7 +317,7 @@ function Personalization({ draft }: { draft: Draft }) {
   }
   if (!draft.personalizationUsed) return null;
   return draft.notesAvailable ? (
-    <p data-tour="draft-used" className="flex items-start gap-2 rounded-md bg-accent-50 px-3 py-2 text-sm text-accent-800">
+    <p data-tour="draft-used" className="flex items-start gap-2 rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-800">
       <InfoIcon className="mt-0.5 shrink-0" />
       {draft.personalizationUsed}
     </p>
