@@ -550,5 +550,12 @@ Fresh first run, sample contacts, English, laptop width. Decisions in CLAUDE.md
 - Colour: solid teal only for each screen's primary action; neutral selected tabs,
   options and bars, quieter links, green "Approved" toggle.
 
+**Follow-ups before merging**: the selected Review card has a dark border and left
+bar; the "used" line has a light blue tint and a "From your notes:" label (none on
+"No source:" lines); nav counts are filled dark grey; at 390 px the third tab reads
+"Not sent", the tab row stays on one line, and Approve all / Remove all share a row;
+the Contacts tour card goes above the table (over the toolbar), so no notes are
+covered.
+
 **Checked** at 1440 and 390 px in EN and FR, plus the tour at 1280×720 and
 1366×768 (production build on its own port). Tests added for every logic change.

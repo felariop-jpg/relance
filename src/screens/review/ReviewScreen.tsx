@@ -177,17 +177,26 @@ export function ReviewScreen() {
         <>
         <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start xl:gap-6">
         <div className="max-w-4xl min-w-0 space-y-4 xl:max-w-none">
-          <div role="group" aria-label={t('review.filters.label')} className="flex flex-wrap items-center gap-2">
-            <div className="flex gap-1 overflow-x-auto rounded-lg bg-stone-200/60 p-1">
+          <div role="group" aria-label={t('review.filters.label')} className="flex items-center gap-1 sm:gap-2">
+            <div className="flex gap-1 rounded-lg bg-stone-200/60 p-1">
               {MAIN_FILTERS.map((f) => (
                 <button
                   key={f}
                   type="button"
                   aria-pressed={filter === f}
                   onClick={() => setFilter(f)}
-                  className="min-h-9 rounded-md px-3 text-sm font-medium whitespace-nowrap text-stone-700 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 aria-pressed:bg-white aria-pressed:text-stone-900 aria-pressed:shadow-sm"
+                  className="min-h-9 rounded-md px-2 text-sm font-medium whitespace-nowrap text-stone-700 sm:px-3 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-accent-600 aria-pressed:bg-white aria-pressed:text-stone-900 aria-pressed:shadow-sm"
                 >
-                  {t(`review.filters.${f}`)} <span className="tabular-nums text-stone-600">{counts[f]}</span>
+                  {f === 'toSend' ? (
+                    // Phones: "Not sent", so the row stays on one line.
+                    <>
+                      <span className="sm:hidden">{t('review.filters.toSendShort')}</span>
+                      <span className="hidden sm:inline">{t('review.filters.toSend')}</span>
+                    </>
+                  ) : (
+                    t(`review.filters.${f}`)
+                  )}{' '}
+                  <span className="tabular-nums text-stone-600">{counts[f]}</span>
                 </button>
               ))}
             </div>
@@ -201,7 +210,7 @@ export function ReviewScreen() {
                   <ChevronDownIcon />
                 </>
               }
-              buttonClassName={`inline-flex min-h-9 items-center gap-1 rounded-md border px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-accent-600 ${MORE_FILTERS.includes(filter as (typeof MORE_FILTERS)[number]) ? 'border-stone-400 bg-white text-stone-900' : 'border-transparent text-stone-700 hover:bg-stone-200/60'}`}
+              buttonClassName={`inline-flex min-h-9 items-center gap-1 rounded-md border px-2 text-sm sm:px-3 font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-accent-600 ${MORE_FILTERS.includes(filter as (typeof MORE_FILTERS)[number]) ? 'border-stone-400 bg-white text-stone-900' : 'border-transparent text-stone-700 hover:bg-stone-200/60'}`}
             >
               {(close) =>
                 MORE_FILTERS.map((f) => (
@@ -227,7 +236,8 @@ export function ReviewScreen() {
 
           {visible.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-stone-600">{t('review.bulk.label')}</span>
+              {/* Hidden on phones (still read out) so Approve all and Remove all share one row. */}
+              <span className="sr-only text-stone-600 sm:not-sr-only">{t('review.bulk.label')}</span>
               {approvable.length > 0 && (
                 <Button size="sm" className="min-h-11 sm:min-h-8" onClick={approveAll}>
                   {t('review.bulk.approve', { count: approvable.length })}
@@ -242,7 +252,7 @@ export function ReviewScreen() {
               <Button
                 size="sm"
                 variant="dangerOutline"
-                className="min-h-11 sm:ml-auto sm:min-h-8"
+                className="ml-auto min-h-11 sm:min-h-8"
                 onClick={() => void remove(visible.filter((d) => d.status !== 'pending').map((d) => d.id))}
               >
                 {t('review.bulk.remove', { count: visible.filter((d) => d.status !== 'pending').length })}

@@ -596,7 +596,8 @@ README notes that swapping models is a one-line change.
 - **Tour placement** (`placeCard`): beside targets up to 60 % of the screen wide
   (so it sits next to a table column, not on it), else below/above, else a corner
   that doesn't overlap. Steps can name `avoid` areas the card must also keep clear
-  (the first contact row, the draft card, its buttons); failing that, the spot
+  (the first contact row, the draft card, its buttons) and `prefer: 'above'` (Contacts:
+  the card goes over the toolbar so no notes are hidden); failing that, the spot
   covering least of the target wins. The ring snaps (no animation) and stays inside
   the window. On phones the sheet moves to the top when the target is in the lower
   half (the export bar). Tested, and checked at 1280, 1366, 1440 and 390 px.
@@ -610,7 +611,9 @@ README notes that swapping models is a one-line change.
   and chosen options are neutral grey; links are dark grey with a grey underline;
   bars are grey; "Approved" is a green toggle (`done` button variant); destructive
   secondary actions use `dangerOutline` (red outline). Focus rings, the tour ring and
-  checkboxes stay teal.
+  checkboxes stay teal. The "used" line is light blue with a "From your notes:" label
+  (omitted on "No source:"); the selected Review card has a dark border and left bar;
+  nav counts are filled dark grey.
 - **Review from 1280 px**: the cards take the free width and a sticky side panel
   shows the selected draft's contact (type, country, last contacted, notes, where
   met, left open, work done, earlier drafts). Below 1280 px, one column as before.

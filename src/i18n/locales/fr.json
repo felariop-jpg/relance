@@ -284,6 +284,7 @@
       "toReview": "À relire",
       "approved": "Validés",
       "toSend": "Exportés, pas envoyés",
+      "toSendShort": "Pas envoyés",
       "skipped": "Écartés",
       "all": "Tous",
       "more": "Plus"
@@ -412,7 +413,8 @@
       "past": "Brouillons précédents",
       "noPast": "Aucun pour l'instant.",
       "unknownTemplate": "Modèle supprimé"
-    }
+    },
+    "fromNotes": "D'après vos notes :"
   },
   "export": {
     "title": "Exporter les brouillons validés",

@@ -157,7 +157,7 @@ export function Tour() {
     }
     const viewport = { width: window.innerWidth, height: window.innerHeight };
     const size = { width: el.offsetWidth, height: el.offsetHeight };
-    setPlace(placeCard(rect, size, viewport, avoid));
+    setPlace(placeCard(rect, size, viewport, avoid, step.prefer));
   }, [rect, avoid, step, busy, failed, needsExamples, t]);
 
   // Ending, by Skip or Finish. Clearing the samples is offered afterwards by a banner on Contacts.

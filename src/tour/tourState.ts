@@ -19,6 +19,8 @@ export interface TourStep {
   union?: boolean;
   /** What the card must also keep clear of (first visible match of each): what the step talks about. */
   avoid?: string[];
+  /** Where to try the card first; see placeCard. */
+  prefer?: 'above';
   /** Scrolled into view instead of the target (for a target fixed on screen, like the export bar). */
   scrollTo?: string;
   /**
@@ -34,13 +36,15 @@ export const STEPS: TourStep[] = [
   // The starting page; the card also says the tour can be restarted from the ? menu.
   { id: 'overview', route: 'overview', targets: ['[data-tour="overview"]'] },
   // Desktop: the Notes header and the first note. Phones: the contact list.
-  // The card keeps the first row clear too: "each row is one person".
+  // The card keeps the first row clear too ("each row is one person"), and goes above
+  // the table, over the toolbar, so no row's notes are hidden.
   {
     id: 'contacts',
     route: 'contacts',
     targets: ['[data-tour="notes"]', '[data-tour="notes-cell"]', '[data-tour="contacts"]'],
     union: true,
     avoid: ['[data-tour="contact-row"]'],
+    prefer: 'above',
   },
   { id: 'due', route: 'due', targets: ['[data-tour="due"]', '[data-tour="upcoming"]'], union: true },
   { id: 'generate', route: 'due', targets: ['[data-tour="generate"]'] },

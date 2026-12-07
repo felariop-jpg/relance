@@ -263,6 +263,7 @@
       "toReview": "To review",
       "approved": "Approved",
       "toSend": "Exported, not sent",
+      "toSendShort": "Not sent",
       "skipped": "Skipped",
       "all": "All",
       "more": "More"
@@ -386,7 +387,8 @@
       "past": "Earlier drafts",
       "noPast": "None yet.",
       "unknownTemplate": "Deleted template"
-    }
+    },
+    "fromNotes": "From your notes:"
   },
   "export": {
     "title": "Export approved drafts",

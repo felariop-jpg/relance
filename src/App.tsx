@@ -71,7 +71,7 @@ export function App() {
                   >
                     {t(`nav.${r}`)}
                     {counts[r] > 0 && (
-                      <span className="ml-1.5 rounded-full bg-white px-1.5 py-0.5 text-xs font-semibold text-stone-800 ring-1 ring-stone-300">
+                      <span className="ml-1.5 rounded-full bg-stone-700 px-1.5 py-0.5 text-xs font-semibold text-white">
                         <span className="sr-only">{' '}</span>
                         {counts[r]}
                       </span>

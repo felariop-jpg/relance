@@ -24,6 +24,8 @@ export function placeCard(
   size: { width: number; height: number },
   viewport: { width: number; height: number },
   avoid: Box[] = [],
+  /** 'above': try above the target first (the Contacts step: over the toolbar, so every note stays readable). */
+  prefer?: 'above',
 ): { top?: number; left?: number; right?: number; bottom?: number } {
   const { width: w, height: h } = size;
   if (!rect) return { right: 16, bottom: 16 };
@@ -51,7 +53,11 @@ export function placeCard(
     { top: 16, left: viewport.width - w - 16 },
     { top: 16, left: 16 },
   ];
-  const candidates = [...around(rect), ...avoid.flatMap(around), ...corners];
+  const above = [
+    { top: rect.top - GAP - h, left: clampLeft(rect.right - w) },
+    { top: rect.top - GAP - h, left: clampLeft(rect.left) },
+  ];
+  const candidates = [...(prefer === 'above' ? above : []), ...around(rect), ...avoid.flatMap(around), ...corners];
 
   const inside = (p: { top: number; left: number }) =>
     p.left >= MARGIN && p.top >= MARGIN && p.left + w <= viewport.width - MARGIN && p.top + h <= viewport.height - MARGIN;

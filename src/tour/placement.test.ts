@@ -70,4 +70,17 @@ describe('placeCard', () => {
     const place = placeCard(target, size, small, [everything]);
     expect(overlaps(place, target)).toBe(false);
   });
+
+  it('goes above the table on the Contacts step, so no row of notes is covered', () => {
+    const notes = rect(980, 250, 410, 100);
+    const firstRow = rect(16, 294, 1408, 56);
+    const place = placeCard(notes, { width: 352, height: 180 }, viewport, [firstRow], 'above');
+    expect(place.top! + 180).toBeLessThanOrEqual(notes.top);
+  });
+
+  it('falls back to the usual spots when there is no room above', () => {
+    const notes = rect(980, 60, 410, 100);
+    const place = placeCard(notes, size, viewport, [], 'above');
+    expect(overlaps(place, notes)).toBe(false);
+  });
 });

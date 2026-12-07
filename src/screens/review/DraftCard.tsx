@@ -97,7 +97,7 @@ export const DraftCard = forwardRef<
       aria-labelledby={`${id}-name`}
       onFocusCapture={onActivate}
       onMouseDown={onActivate}
-      className={`scroll-mt-24 scroll-mb-24 rounded-xl border bg-white shadow-sm outline-none ${active ? 'ring-2 ring-stone-400' : ''} ${approved ? 'border-emerald-300' : skipped ? 'border-stone-200 opacity-70' : 'border-stone-200'}`}
+      className={`scroll-mt-24 scroll-mb-24 rounded-xl border bg-white shadow-sm outline-none ${active ? 'shadow-[inset_5px_0_0_0_var(--color-stone-800)] ring-2 ring-stone-800' : ''} ${approved ? 'border-emerald-300' : skipped ? 'border-stone-200 opacity-70' : 'border-stone-200'}`}
     >
       <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-b border-stone-100 px-4 py-3">
         <div className="min-w-0">
@@ -317,9 +317,15 @@ function Personalization({ draft }: { draft: Draft }) {
   }
   if (!draft.personalizationUsed) return null;
   return draft.notesAvailable ? (
-    <p data-tour="draft-used" className="flex items-start gap-2 rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-800">
+    <p data-tour="draft-used" className="flex items-start gap-2 rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-950">
       <InfoIcon className="mt-0.5 shrink-0" />
-      {draft.personalizationUsed}
+      <span>
+        {/* No label when the model says it used nothing from the notes ("No source: …"). */}
+        {!/^(No source|Aucune source)\s*:/i.test(draft.personalizationUsed) && (
+          <span className="font-semibold">{t('review.fromNotes')} </span>
+        )}
+        {draft.personalizationUsed}
+      </span>
     </p>
   ) : (
     <p data-tour="draft-used" className="flex items-start gap-2 rounded-md bg-amber-100 px-3 py-2 text-sm font-medium text-amber-950">
