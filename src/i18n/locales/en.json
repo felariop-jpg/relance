@@ -262,6 +262,7 @@
       "label": "Show",
       "toReview": "To review",
       "approved": "Approved",
+      "toSend": "Exported, not sent",
       "skipped": "Skipped",
       "all": "All"
     },
@@ -361,7 +362,20 @@
     "needsInput": "Needs your input",
     "needsInputTitle": "Fill in the missing details before approving",
     "needsInputBody": "Relance didn't know {{list}}, so it left a placeholder instead of guessing. Replace it with the real detail. Until then, this email can't be approved or exported.",
-    "needsInputShort": "Fill in the parts in [SQUARE BRACKETS] first."
+    "needsInputShort": "Fill in the parts in [SQUARE BRACKETS] first.",
+    "sent": {
+      "dateLabel": "Sent on",
+      "mark": "Mark as sent",
+      "markAll_one": "Mark {{count}} as sent",
+      "markAll_other": "Mark all {{count}} as sent",
+      "badDate": "Choose the day you sent it. It can't be in the future.",
+      "done_one": "Marked as sent on {{date}}. “Last contacted” is updated.",
+      "done_other": "Marked {{count}} emails as sent on {{date}}. “Last contacted” is updated.",
+      "failed": "That didn't work. Please try again.",
+      "sentOn": "Sent {{date}}",
+      "cardHint": "Sent this email from your own email program? Mark it as sent so Relance knows when you last wrote to this person.",
+      "filterIntro": "These emails were exported but not marked as sent yet. Once you have sent them from your email program, mark them as sent. Relance then updates “Last contacted” and knows when each person is due again."
+    }
   },
   "export": {
     "title": "Export approved drafts",
@@ -374,12 +388,13 @@
     "noEmail_other": "{{count}} drafts have no email address. Add them in your email program before sending.",
     "markContacted_one": "Mark this contact as contacted today",
     "markContacted_other": "Mark these {{count}} contacts as contacted today",
-    "markContactedHint": "Tick this only if you are sending these emails today. Relance uses this date to decide who is due next, so a wrong date quietly hides people from Due now.",
+    "markContactedHint": "Better: leave this unticked. Once you have sent the emails, choose “Mark as sent” in Review, under “Exported, not sent”, and pick the day you sent them.",
     "submit": "Download",
     "doneTitle": "Your file is downloading",
     "fileName": "File: {{name}}",
     "doneEml": "Find the .zip file in your Downloads folder and double-click it to open it. Then open each email file: Outlook shows it as a new message. Read it, then press Send.",
     "doneBrevo": "In Brevo, import this file as contacts. The SUBJECT and BODY columns become contact attributes that you can use in a campaign.",
+    "doneNext": "When you have sent them, come back to Review, open “Exported, not sent” and choose “Mark as sent”.",
     "failed": "The export didn't work. Please try again.",
     "txt": "Plain text files (.txt files in a .zip)",
     "txtHint": "One file per email, named after the contact, with the address and subject at the top. Use this if the email files don't open properly in your email program.",
@@ -591,6 +606,7 @@
     "ruleNoGap": "Sent in {{month}} to {{audience}}.",
     "selectGroup": "Select everyone in {{name}}",
     "alreadyDrafted": "Already has a draft in Review",
+    "waitingToSend": "Exported, waiting to be sent",
     "never": "Never contacted",
     "lastContact": "Last contact {{when}}",
     "nothingNoneScheduled": "Nobody is due in {{month}}: no template is scheduled this month.",
@@ -742,7 +758,7 @@
     "leftOpen": "Write the one thing still unresolved between you, such as a question they asked or a decision they were weighing. The re-engagement email is built around it, so it can pick up the conversation where it stopped.",
     "whatAiSees": "For each draft, the AI receives only the ticked fields, for that one contact. Surnames, email addresses and phone numbers never leave this computer, whatever you tick.",
     "languageAuto": "“(auto)” means Relance chose the language from the contact’s country: French for France and Monaco, otherwise your choice in Settings → Email languages. Pick a language in this column to set it yourself.",
-    "markContacted": "Relance counts from this date to decide when someone is due again. If you send later, leave this unticked and change “Last contacted” on the Contacts page on the day you send."
+    "markContacted": "Relance counts from this date to decide when someone is due again. “Mark as sent” in Review does the same on the day you actually send, so you rarely need this box."
   },
   "tour": {
     "nav": "Show me around",

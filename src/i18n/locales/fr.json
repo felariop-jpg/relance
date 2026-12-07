@@ -283,6 +283,7 @@
       "label": "Afficher",
       "toReview": "À relire",
       "approved": "Validés",
+      "toSend": "Exportés, pas envoyés",
       "skipped": "Écartés",
       "all": "Tous"
     },
@@ -385,7 +386,22 @@
     "needsInput": "À compléter",
     "needsInputTitle": "Complétez les informations manquantes avant de valider",
     "needsInputBody": "Relance ne connaissait pas {{list}} : il a laissé un emplacement au lieu de deviner. Remplacez-le par la vraie information. D'ici là, cet e-mail ne peut être ni validé ni exporté.",
-    "needsInputShort": "Complétez d'abord les parties entre [CROCHETS]."
+    "needsInputShort": "Complétez d'abord les parties entre [CROCHETS].",
+    "sent": {
+      "dateLabel": "Envoyé le",
+      "mark": "Indiquer comme envoyé",
+      "markAll_one": "Indiquer {{count}} comme envoyé",
+      "markAll_many": "Indiquer les {{count}} comme envoyés",
+      "markAll_other": "Indiquer les {{count}} comme envoyés",
+      "badDate": "Choisissez le jour de l'envoi. Il ne peut pas être dans le futur.",
+      "done_one": "Indiqué comme envoyé le {{date}}. « Dernier contact » est mis à jour.",
+      "done_many": "{{count}} e-mails indiqués comme envoyés le {{date}}. « Dernier contact » est mis à jour.",
+      "done_other": "{{count}} e-mails indiqués comme envoyés le {{date}}. « Dernier contact » est mis à jour.",
+      "failed": "Cela n'a pas fonctionné. Veuillez réessayer.",
+      "sentOn": "Envoyé le {{date}}",
+      "cardHint": "Vous avez envoyé cet e-mail depuis votre messagerie ? Indiquez-le comme envoyé pour que Relance sache quand vous avez écrit à cette personne pour la dernière fois.",
+      "filterIntro": "Ces e-mails ont été exportés mais pas encore indiqués comme envoyés. Une fois envoyés depuis votre messagerie, indiquez-les comme envoyés. Relance met alors à jour « Dernier contact » et sait quand relancer chaque personne."
+    }
   },
   "export": {
     "title": "Exporter les brouillons validés",
@@ -400,12 +416,13 @@
     "markContacted_one": "Indiquer ce contact comme contacté aujourd'hui",
     "markContacted_many": "Indiquer ces {{count}} contacts comme contactés aujourd'hui",
     "markContacted_other": "Indiquer ces {{count}} contacts comme contactés aujourd'hui",
-    "markContactedHint": "Cochez seulement si vous envoyez ces e-mails aujourd'hui. Relance utilise cette date pour savoir qui relancer ensuite : une date fausse fait disparaître des personnes de la page À relancer sans le signaler.",
+    "markContactedHint": "Mieux : laissez la case vide. Une fois les e-mails envoyés, choisissez « Indiquer comme envoyé » dans Relecture, sous « Exportés, pas envoyés », avec le jour de l'envoi.",
     "submit": "Télécharger",
     "doneTitle": "Votre fichier est en cours de téléchargement",
     "fileName": "Fichier : {{name}}",
     "doneEml": "Retrouvez le fichier .zip dans votre dossier Téléchargements et double-cliquez dessus pour l'ouvrir. Ouvrez ensuite chaque fichier e-mail : Outlook l'affiche comme un nouveau message. Relisez-le, puis cliquez sur Envoyer.",
     "doneBrevo": "Dans Brevo, importez ce fichier comme des contacts. Les colonnes SUBJECT et BODY deviennent des attributs de contact utilisables dans une campagne.",
+    "doneNext": "Une fois envoyés, revenez dans Relecture, ouvrez « Exportés, pas envoyés » et choisissez « Indiquer comme envoyé ».",
     "failed": "L'export n'a pas fonctionné. Veuillez réessayer.",
     "txt": "Fichiers texte (fichiers .txt dans un .zip)",
     "txtHint": "Un fichier par e-mail, au nom du contact, avec l'adresse et l'objet en haut. À utiliser si les fichiers e-mail ne s'ouvrent pas correctement dans votre messagerie.",
@@ -620,6 +637,7 @@
     "ruleNoGap": "Envoyé en {{month}} aux {{audience}}.",
     "selectGroup": "Sélectionner tout le monde dans {{name}}",
     "alreadyDrafted": "A déjà un brouillon en relecture",
+    "waitingToSend": "Exporté, en attente d'envoi",
     "never": "Jamais contacté",
     "lastContact": "Dernier contact {{when}}",
     "nothingNoneScheduled": "Personne à relancer en {{month}} : aucun modèle n'est prévu ce mois-ci.",
@@ -781,7 +799,7 @@
     "leftOpen": "Notez la seule chose restée en suspens entre vous, par exemple une question posée ou une décision en cours. L'e-mail « Reprendre contact » est construit autour, pour reprendre la conversation là où elle s'est arrêtée.",
     "whatAiSees": "Pour chaque brouillon, l'IA ne reçoit que les champs cochés, pour ce seul contact. Les noms de famille, adresses e-mail et numéros de téléphone ne quittent jamais cet ordinateur, quoi que vous cochiez.",
     "languageAuto": "« (auto) » signifie que Relance a choisi la langue d'après le pays du contact : français pour la France et Monaco, sinon votre choix dans Réglages → Langue des e-mails. Choisissez une langue dans cette colonne pour la fixer vous-même.",
-    "markContacted": "Relance compte à partir de cette date pour savoir quand relancer quelqu'un. Si vous envoyez plus tard, laissez la case vide et changez « Dernier contact » sur la page Contacts le jour de l'envoi."
+    "markContacted": "Relance compte à partir de cette date pour savoir quand relancer quelqu'un. « Indiquer comme envoyé » dans Relecture fait la même chose avec le jour réel de l'envoi : cette case sert rarement."
   },
   "tour": {
     "nav": "Visite guidée",

@@ -26,6 +26,8 @@ describe('ExportDialog', () => {
     act(() => root.render(createElement(ExportDialog, { items: [{ draft, contact }], onClose: () => {} })));
     const box = document.querySelector<HTMLInputElement>('dialog input[type=checkbox]');
     expect(box?.checked).toBe(false);
+    // The help text points to "Mark as sent" as the better way.
+    expect(document.querySelector('dialog')?.textContent).toContain('Mark as sent');
     act(() => root.unmount());
     host.remove();
   });

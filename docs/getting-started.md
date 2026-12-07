@@ -132,7 +132,7 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
    ![Exporting](screenshots/export.jpg)
 
 2. Leave **Email files for Outlook** selected. (**Plain text files** is there as a fallback if the email files don't open properly.)
-3. Tick **Mark these contacts as contacted today** only if you will send the emails today. If you send them another day, leave it unticked and set the date afterwards in the **Last contacted** column on the Contacts page.
+3. Leave **Mark these contacts as contacted today** unticked. You will tell Relance the day you actually sent the emails in step 10.
 4. Click **Download**. Your browser saves a .zip file, usually in your **Downloads** folder.
 5. Open your **Downloads** folder.
 6. Open the .zip file:
@@ -150,6 +150,9 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
 
 8. Read it one last time, then click **Send**.
 9. Repeat for each email file.
+10. Back in Relance, click **Review**, then **Exported, not sent**. It lists the emails you exported but haven't marked as sent yet. Check the **Sent on** date (it starts at today; change it if you sent them on another day), then click **Mark all … as sent**, or **Mark as sent** on a single email. Relance updates **Last contacted** for those people, so it knows when they are due again. If you clicked by mistake, click **Undo** in the message that appears.
+
+   Until an email is marked as sent, **Due now** shows that person as **Exported, waiting to be sent**, so nobody gets a second email by accident.
 
 ## Part 8: Keep a backup
 

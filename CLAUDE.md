@@ -440,6 +440,18 @@ README notes that swapping models is a one-line change.
   checklist and what to change in `buildEml` for each failure. Users are told
   to "Extract All" on Windows before opening.
 
+### Mark as sent (after deploy)
+- **"Last contacted" moves when the user marks a draft as sent** (Review → "Exported,
+  not sent"), with a date that defaults to today. The export checkbox remains but
+  its help points to Mark as sent.
+- **A later last-contacted date is kept** (marking as sent never moves it back);
+  `sentAt` is still recorded.
+- **An exported draft blocks a second one until it is marked as sent or skipped.**
+  Skipping still frees it. Drafts exported before v8 start as "not sent", so they
+  show up in the new tab once; Mark as sent or Skip clears them.
+- **Undo is field-level**: it restores `sentAt` and the previous date only where
+  they still hold the value Mark as sent wrote.
+
 ### Snapshot decision (after deploy)
 - `fixtures/drafts-snapshot.md` is **committed** and generated only from the
   fictional `fixtures/contacts.json`; the script refuses fixtures with emails

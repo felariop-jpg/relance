@@ -58,9 +58,28 @@ describe('dueGroups', () => {
     const drafts = [newDraft({ contactId: 'client-old', templateId: 'builtin-planning-en', language: 'en' })];
     const [group] = dueGroups(contacts, BUILT_IN_TEMPLATES, drafts, settings, aug);
     expect(group.entries.find((e) => e.contact.id === 'client-old')?.hasOpenDraft).toBe(true);
-    const exported = [{ ...drafts[0], exportedAt: '2026-08-02T10:00:00Z' }];
-    const [again] = dueGroups(contacts, BUILT_IN_TEMPLATES, exported, settings, aug);
+    expect(group.entries.find((e) => e.contact.id === 'client-old')?.openDraft).toBe('inReview');
+    const sent = [{ ...drafts[0], exportedAt: '2026-08-02T10:00:00Z', sentAt: '2026-08-03' }];
+    const [again] = dueGroups(contacts, BUILT_IN_TEMPLATES, sent, settings, aug);
     expect(again.entries.find((e) => e.contact.id === 'client-old')?.hasOpenDraft).toBe(false);
+    expect(again.entries.find((e) => e.contact.id === 'client-old')?.openDraft).toBeNull();
+  });
+
+  it('keeps a contact with an exported but unsent draft unselectable, as "waiting to be sent"', () => {
+    const base = newDraft({ contactId: 'client-old', templateId: 'builtin-planning-fr', language: 'fr' });
+    const exported = [{ ...base, status: 'approved' as const, exportedAt: '2026-08-02T10:00:00Z' }];
+    const [group] = dueGroups(contacts, BUILT_IN_TEMPLATES, exported, settings, aug);
+    const entry = group.entries.find((e) => e.contact.id === 'client-old');
+    expect(entry?.hasOpenDraft).toBe(true);
+    expect(entry?.openDraft).toBe('waitingToSend');
+    // Skipping it after export frees the contact, like any skipped draft.
+    const skipped = [{ ...exported[0], status: 'skipped' as const }];
+    const [freed] = dueGroups(contacts, BUILT_IN_TEMPLATES, skipped, settings, aug);
+    expect(freed.entries.find((e) => e.contact.id === 'client-old')?.hasOpenDraft).toBe(false);
+    // A draft still in Review wins over an exported one for the same family.
+    const both = [...exported, newDraft({ contactId: 'client-old', templateId: 'builtin-planning-en', language: 'en' })];
+    const [mixed] = dueGroups(contacts, BUILT_IN_TEMPLATES, both, settings, aug);
+    expect(mixed.entries.find((e) => e.contact.id === 'client-old')?.openDraft).toBe('inReview');
   });
 
   it('shows the holiday greeting to everyone in November', () => {

@@ -13,6 +13,36 @@ beforeEach(async () => {
 });
 
 describe('backup', () => {
+  it('keeps the sent date through backup and restore', async () => {
+    const id = await addContact({ ...emptyContact(), firstName: 'Anne' });
+    await db.drafts.bulkAdd([
+      newDraft({ id: 'sent', contactId: id, templateId: 't', language: 'en', exportedAt: '2026-12-01T09:00:00Z', sentAt: '2026-12-02' }),
+      newDraft({ id: 'unsent', contactId: id, templateId: 't', language: 'en', exportedAt: '2026-12-01T09:00:00Z' }),
+    ]);
+    const text = JSON.stringify(await createBackup());
+    await db.drafts.clear();
+    const parsed = parseBackup(text);
+    if (!parsed.ok) throw new Error(parsed.error);
+    await restoreBackup(parsed.backup, 'replace');
+    expect((await db.drafts.get('sent'))?.sentAt).toBe('2026-12-02');
+    expect((await db.drafts.get('unsent'))?.sentAt).toBeNull();
+  });
+
+  it('reads backups made before "Mark as sent" as not sent, and rejects nonsense sent dates', async () => {
+    const id = await addContact({ ...emptyContact(), firstName: 'Anne' });
+    await db.drafts.add(newDraft({ id: 'old', contactId: id, templateId: 't', language: 'en' }));
+    const backup = JSON.parse(JSON.stringify(await createBackup()));
+    delete backup.drafts[0].sentAt;
+    const parsed = parseBackup(JSON.stringify(backup));
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(parsed.backup.drafts[0].sentAt).toBeNull();
+
+    backup.drafts[0].sentAt = 'yesterday';
+    const odd = parseBackup(JSON.stringify(backup));
+    if (!odd.ok) throw new Error(odd.error);
+    expect(odd.backup.drafts[0].sentAt).toBeNull();
+  });
+
   it('never includes the API key', async () => {
     await updateSettings({ apiKey: 'sk-ant-secret-value', senderName: 'Sam' });
     const text = JSON.stringify(await createBackup());

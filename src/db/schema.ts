@@ -95,6 +95,8 @@ export interface Draft {
   /** Last extra instruction given when regenerating ("shorter", "plus formel"). */
   instruction: string;
   exportedAt: string | null;
+  /** Day (YYYY-MM-DD) the user says they sent it from their own email program. */
+  sentAt: string | null;
   createdAt: string;
   updatedAt: string;
 }

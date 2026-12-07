@@ -1,5 +1,6 @@
 import type { Contact, Draft, ScheduleRule, Settings, Template } from '../db/schema';
 import { canUseTemplate, groupFamilies, pickVersion, type TemplateFamily } from '../db/templates';
+import { isWaitingToSend } from '../db/drafts';
 import { resolveLanguage } from './language';
 
 const DAY = 86_400_000;
@@ -25,14 +26,25 @@ export function isDue(
   return daysSince(contact.lastContacted, today) >= rule.minGapDays;
 }
 
-/** Drafts that are still in play block a second one for the same template family. */
-export function openDraftKeys(drafts: Draft[], templates: Template[]): Set<string> {
+/** Why a contact can't get a second draft from a family: one in Review, or one exported and not yet sent. */
+export type OpenDraftState = 'inReview' | 'waitingToSend';
+
+/**
+ * Drafts that are still in play block a second one for the same template
+ * family: not yet exported, or exported but not yet marked as sent. Skipping
+ * or marking as sent frees it.
+ */
+export function openDraftKeys(drafts: Draft[], templates: Template[]): Map<string, OpenDraftState> {
   const familyOf = new Map(templates.map((t) => [t.id, t.family]));
-  const keys = new Set<string>();
+  const keys = new Map<string, OpenDraftState>();
   for (const d of drafts) {
-    if (d.exportedAt || d.status === 'skipped') continue;
+    if (d.status === 'skipped' || d.sentAt) continue;
     const family = familyOf.get(d.templateId);
-    if (family) keys.add(`${d.contactId}:${family}`);
+    if (!family) continue;
+    const key = `${d.contactId}:${family}`;
+    // A draft still in Review is the more useful thing to point to.
+    if (!d.exportedAt) keys.set(key, 'inReview');
+    else if (isWaitingToSend(d) && !keys.has(key)) keys.set(key, 'waitingToSend');
   }
   return keys;
 }
@@ -43,6 +55,8 @@ export interface DueEntry {
   daysSince: number | null;
   /** Already has an unsent, unskipped draft from this template family. */
   hasOpenDraft: boolean;
+  /** Where that draft is: still in Review, or exported and waiting to be sent. */
+  openDraft: OpenDraftState | null;
 }
 
 export interface DueGroup {
@@ -80,6 +94,7 @@ export function dueGroups(
             template,
             daysSince: contact.lastContacted ? daysSince(contact.lastContacted, today) : null,
             hasOpenDraft: open.has(`${contact.id}:${family.family}`),
+            openDraft: open.get(`${contact.id}:${family.family}`) ?? null,
           },
         ];
       })

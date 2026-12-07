@@ -12,7 +12,7 @@ Ajoutez-la aux favoris du navigateur que vous utilisez tous les jours, et ouvrez
 2. **Voir qui relancer** sur la page **À relancer**. Si personne n'est à relancer ce mois-ci, elle indique le prochain envoi. Vous pouvez aussi cliquer sur **Choisir les contacts vous-même** pour écrire à qui vous voulez.
 3. **Rédiger :** cochez les personnes, cliquez sur **Rédiger les brouillons**, puis confirmez. Chaque e-mail coûte moins d'un centime d'euro.
 4. **Relire et modifier** chaque brouillon sur la page **Relecture**. Changez ce que vous voulez, puis cliquez sur **Valider**. Un brouillon qui contient [DES MOTS ENTRE CROCHETS] attend une information de votre part avant de pouvoir être validé.
-5. **Exporter et envoyer :** cliquez sur **Exporter** en bas de la page Relecture, puis sur **Télécharger**. Ouvrez le fichier .zip dans votre dossier Téléchargements, puis chaque e-mail qu'il contient : Outlook l'affiche comme un nouveau message. Relisez-le et cliquez sur Envoyer. Ne cochez « contacté aujourd'hui » que si vous les envoyez le jour même.
+5. **Exporter et envoyer :** cliquez sur **Exporter** en bas de la page Relecture, puis sur **Télécharger**. Ouvrez le fichier .zip dans votre dossier Téléchargements, puis chaque e-mail qu'il contient : Outlook l'affiche comme un nouveau message. Relisez-le et cliquez sur Envoyer. Ensuite, dans Relecture, ouvrez **Exportés, pas envoyés** et indiquez-les comme envoyés (changez la date si vous les avez envoyés un autre jour).
 
 ## Où sont vos informations
 

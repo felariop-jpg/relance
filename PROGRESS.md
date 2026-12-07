@@ -490,3 +490,22 @@ notice and no way back. Code review found more multi-tab hazards of the
   hand (6 of 9 placeholders in the third run). This is the model correctly refusing
   to invent an unresolved point. Do not "fix" it by letting the model guess; the fix
   is users filling in the field, which the UI and guides now encourage.
+
+## Mark as sent (user feedback)
+"Last contacted" should change when an email is actually sent, not when it is
+exported; the export checkbox starts unticked, so in practice dates never moved.
+- Drafts gain `sentAt` (YYYY-MM-DD or null). Schema v8 sets it to null on existing
+  drafts and on drafts in Recently deleted. Backup/restore carry it (older backups
+  read as not sent).
+- Review has an **Exported, not sent** tab (exported, not sent, not skipped) with a
+  count. Each such card, in any tab, has "Sent on [date] / Mark as sent"; the tab's
+  bulk row has "Mark all N as sent". The date starts at today and can't be in the
+  future.
+- `markSent` sets `sentAt` and moves the contact's last-contacted date to that day,
+  in one transaction, field-scoped. Undo is in the toast (`undoMarkSent`); it only
+  reverts fields still holding the value it set.
+- Due now shows a contact with an exported-but-unsent draft for that template as
+  **Exported, waiting to be sent**, disabled like "Already has a draft in Review".
+- The export checkbox stays; its hint and help now recommend "Mark as sent". The
+  export's done screen says to come back and mark them. Guides and handover updated.
+- Tests: upgrade, transaction, undo, filter, Due now state, backup, multi-tab.

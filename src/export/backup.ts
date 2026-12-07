@@ -73,6 +73,8 @@ const draftSchema = z
       .catch(null),
     instruction: str,
     exportedAt: isoOrNull,
+    // Backups made before "Mark as sent" have no sentAt: not sent.
+    sentAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().catch(null),
     createdAt: str,
     updatedAt: str,
   })

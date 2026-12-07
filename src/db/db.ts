@@ -110,6 +110,24 @@ export class RelanceDB extends Dexie {
             if (typeof c.externalId !== 'string') c.externalId = '';
           }),
       );
+    // v8: "Mark as sent". Existing drafts (and drafts kept in Recently deleted)
+    // start as not sent.
+    this.version(8)
+      .stores({})
+      .upgrade(async (tx) => {
+        await tx
+          .table('drafts')
+          .toCollection()
+          .modify((d) => {
+            if (d.sentAt === undefined) d.sentAt = null;
+          });
+        await tx
+          .table('trash')
+          .toCollection()
+          .modify((entry) => {
+            for (const d of entry.drafts ?? []) if (d.sentAt === undefined) d.sentAt = null;
+          });
+      });
   }
 }
 

@@ -16,6 +16,7 @@ export function ExportDialog({ items, onClose }: { items: ExportItem[]; onClose:
   const { t } = useTranslation();
   const [format, setFormat] = useState<Format>('eml');
   // Off by default: a wrong "last contacted" silently hides people from Due now.
+  // "Mark as sent" in Review is the recommended way to set it.
   const [markContacted, setMarkContacted] = useState(false);
   const [done, setDone] = useState<{ format: Format; fileName: string } | null>(null);
   const [failed, setFailed] = useState(false);
@@ -87,6 +88,7 @@ export function ExportDialog({ items, onClose }: { items: ExportItem[]; onClose:
         <div className="space-y-3 text-stone-700">
           <p className="text-sm text-stone-600">{t('export.fileName', { name: done.fileName })}</p>
           <p>{done.format === 'eml' ? t('export.doneEml') : done.format === 'txt' ? t('export.doneTxt') : t('export.doneBrevo')}</p>
+          <p>{t('export.doneNext')}</p>
         </div>
       ) : (
         <div className="space-y-4">

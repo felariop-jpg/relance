@@ -194,7 +194,9 @@ export function DueNowScreen() {
                             </span>
                           </span>
                           {e.hasOpenDraft ? (
-                            <span className="text-xs">{t('due.alreadyDrafted')}</span>
+                            <span className="text-xs">
+                              {e.openDraft === 'waitingToSend' ? t('due.waitingToSend') : t('due.alreadyDrafted')}
+                            </span>
                           ) : (
                             !e.contact.notes && (
                               <span

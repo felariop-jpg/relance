@@ -120,7 +120,7 @@ Pour récupérer vos contacts, cliquez sur **Exporter les contacts (CSV)** dans 
 
 1. Cliquez sur **Exporter les brouillons validés** en bas de la page Relecture.
 2. Laissez **Fichiers e-mail pour Outlook** sélectionné. (**Fichiers texte** sert de solution de repli si les fichiers e-mail ne s'ouvrent pas correctement.)
-3. Cochez **Indiquer ces contacts comme contactés aujourd'hui** seulement si vous envoyez les e-mails aujourd'hui. Si vous les envoyez un autre jour, laissez la case décochée et indiquez la date ensuite dans la colonne **Dernier contact** de la page Contacts.
+3. Laissez **Indiquer ces contacts comme contactés aujourd'hui** décoché. Vous indiquerez à Relance le jour réel de l'envoi à l'étape 10.
 4. Cliquez sur **Télécharger**. Votre navigateur enregistre un fichier .zip, en général dans le dossier **Téléchargements**.
 5. Ouvrez votre dossier **Téléchargements**.
 6. Ouvrez le fichier .zip :
@@ -138,6 +138,9 @@ Pour récupérer vos contacts, cliquez sur **Exporter les contacts (CSV)** dans 
 
 8. Relisez une dernière fois, puis cliquez sur **Envoyer**.
 9. Recommencez pour chaque fichier e-mail.
+10. De retour dans Relance, cliquez sur **Relecture**, puis sur **Exportés, pas envoyés**. Vous y voyez les e-mails exportés qui ne sont pas encore indiqués comme envoyés. Vérifiez la date **Envoyé le** (elle commence à aujourd'hui ; changez-la si vous les avez envoyés un autre jour), puis cliquez sur **Indiquer les … comme envoyés**, ou sur **Indiquer comme envoyé** pour un seul e-mail. Relance met à jour **Dernier contact** pour ces personnes, et sait ainsi quand les relancer. En cas d'erreur, cliquez sur **Annuler** dans le message qui s'affiche.
+
+   Tant qu'un e-mail n'est pas indiqué comme envoyé, **À relancer** affiche la personne comme **Exporté, en attente d'envoi**, pour que personne ne reçoive un deuxième e-mail par erreur.
 
 ## Partie 8 : Faire une sauvegarde
 

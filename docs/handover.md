@@ -12,7 +12,7 @@ Bookmark it in the browser you use every day, and always open Relance from that 
 2. **See who's due** on **Due now**. If nobody is due this month, it shows the next batch. You can also click **Choose contacts yourself** to write to anyone.
 3. **Generate:** tick the people, click **Generate drafts**, then confirm. Each email costs less than one euro cent.
 4. **Review and edit** each draft on **Review**. Change anything you like, then click **Approve**. A draft with [WORDS IN SQUARE BRACKETS] needs a detail from you before you can approve it.
-5. **Export and send:** click **Export** at the bottom of Review, then **Download**. Open the .zip file in your Downloads folder, then each email in it: Outlook shows it as a new message. Read it and press Send. Tick "contacted today" only if you send them today.
+5. **Export and send:** click **Export** at the bottom of Review, then **Download**. Open the .zip file in your Downloads folder, then each email in it: Outlook shows it as a new message. Read it and press Send. Then, in Review, open **Exported, not sent** and click **Mark all … as sent** (change the date if you sent them another day).
 
 ## Where your information lives
 

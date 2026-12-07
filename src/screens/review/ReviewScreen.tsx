@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
 import { DownloadIcon, KeyboardIcon } from '../../components/icons';
 import { db } from '../../db/db';
-import { deleteDrafts, restoreDrafts, setDraftStatus } from '../../db/drafts';
+import { deleteDrafts, isWaitingToSend, restoreDrafts, setDraftStatus } from '../../db/drafts';
+import { MarkSentForm } from './MarkSent';
+import { FILTERS, inFilter, type Filter } from './filters';
 import { enqueueDrafts } from '../../ai/batch';
 import { rewriteDraft } from '../../ai/rewrite';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -20,14 +22,7 @@ import { DraftCard } from './DraftCard';
 import { ExportDialog } from './ExportDialog';
 import { BatchBanner } from './BatchBanner';
 
-const FILTERS = ['toReview', 'approved', 'skipped', 'all'] as const;
-type Filter = (typeof FILTERS)[number];
 
-const inFilter = (d: Draft, f: Filter) =>
-  f === 'all' ||
-  (f === 'approved' && d.status === 'approved') ||
-  (f === 'skipped' && d.status === 'skipped') ||
-  (f === 'toReview' && d.status !== 'approved' && d.status !== 'skipped');
 
 export function ReviewScreen() {
   const { t } = useTranslation();
@@ -122,6 +117,7 @@ export function ReviewScreen() {
 
   const approvable = visible.filter((d) => (d.status === 'generated' || d.status === 'edited') && !needsInput(d));
   const failed = visible.filter((d) => d.status === 'failed');
+  const toSend = visible.filter(isWaitingToSend);
 
   async function approveAll() {
     await setDraftStatus(approvable.map((d) => d.id), 'approved');
@@ -200,6 +196,8 @@ export function ReviewScreen() {
             })}
           </div>
 
+          {filter === 'toSend' && <p className="text-sm text-stone-600">{t('review.sent.filterIntro')}</p>}
+
           {visible.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="text-stone-600">{t('review.bulk.label')}</span>
@@ -213,6 +211,7 @@ export function ReviewScreen() {
                   {t('review.bulk.retry', { count: failed.length })}
                 </Button>
               )}
+              {filter === 'toSend' && toSend.length > 0 && <MarkSentForm bulk draftIds={toSend.map((d) => d.id)} />}
               <Button
                 size="sm"
                 variant="ghost"

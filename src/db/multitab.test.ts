@@ -16,7 +16,7 @@ import {
   restoreFromTrash,
   updateContact,
 } from './contacts';
-import { newDraft } from './drafts';
+import { markExported, markSent, newDraft, undoMarkSent } from './drafts';
 import { SETTINGS_ID, type Contact, type ContactInput } from './schema';
 import { ensureSettings, getSettings, modifySettings, updateSettings } from './settings';
 import { createBackup, restoreBackup, undoRestore } from '../export/backup';
@@ -126,6 +126,35 @@ describe('two tabs writing at the same time', () => {
     expect(await db.contacts.count()).toBe(12);
     expect(await db.drafts.count()).toBe(1);
     expect(await db.trash.count()).toBe(0);
+  });
+
+  it('marking as sent keeps text and notes another tab changed meanwhile, and its undo keeps a newer date', async () => {
+    const id = await addContact(person('Ann', { lastContacted: '2026-01-10' }));
+    const draft = newDraft({ contactId: id, templateId: 't', language: 'en', status: 'approved', body: 'v1' });
+    await db.drafts.add(draft);
+    await markExported([draft], { markContacted: false, today: '2026-12-01' });
+
+    await Promise.all([
+      (async () => {
+        await jitter();
+        await markSent([draft.id], '2026-12-02');
+      })(),
+      (async () => {
+        await jitter();
+        await tabB.drafts.update(draft.id, { body: 'edited in B' });
+        await tabB.contacts.update(id, { notes: 'notes from B' });
+      })(),
+    ]);
+    const [d, c] = [await db.drafts.get(draft.id), await db.contacts.get(id)];
+    expect([d?.sentAt, d?.body]).toEqual(['2026-12-02', 'edited in B']);
+    expect([c?.lastContacted, c?.notes]).toEqual(['2026-12-02', 'notes from B']);
+
+    // Tab B sets a newer date by hand; tab A's undo must not wipe it.
+    const change = { date: '2026-12-02', draftIds: [draft.id], contacts: [{ id, before: '2026-01-10' }] };
+    await tabB.contacts.update(id, { lastContacted: '2026-12-04' });
+    await undoMarkSent(change);
+    expect((await db.contacts.get(id))?.lastContacted).toBe('2026-12-04');
+    expect((await db.drafts.get(draft.id))?.sentAt).toBeNull();
   });
 
   it('restoring never overwrites a record that exists again', async () => {

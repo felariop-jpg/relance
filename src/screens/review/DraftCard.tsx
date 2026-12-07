@@ -5,7 +5,8 @@ import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { inputClass } from '../../components/Field';
 import { CheckIcon, InfoIcon, TrashIcon, WarningIcon } from '../../components/icons';
-import { editDraftText, setDraftStatus } from '../../db/drafts';
+import { editDraftText, isWaitingToSend, setDraftStatus } from '../../db/drafts';
+import { MarkSentForm } from './MarkSent';
 import type { Contact, Draft, Template } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
 import { unknownPlaceholders } from '../../lib/placeholders';
@@ -200,6 +201,13 @@ export const DraftCard = forwardRef<
         </div>
       )}
 
+      {isWaitingToSend(draft) && (
+        <div className="border-t border-stone-100 bg-stone-50 px-4 py-3">
+          <p className="mb-2 text-sm text-stone-700">{t('review.sent.cardHint')}</p>
+          <MarkSentForm draftIds={[draft.id]} />
+        </div>
+      )}
+
       <footer className="flex flex-wrap items-center gap-2 border-t border-stone-100 px-4 py-3">
         <Button
           variant={approved ? 'primary' : 'secondary'}
@@ -246,6 +254,7 @@ export const DraftCard = forwardRef<
           {draft.costEur > 0 && t('review.cost', { cost: formatEur(draft.costEur, i18n.language, t) })}
           {draft.costEur > 0 && draft.exportedAt && ' · '}
           {draft.exportedAt && t('review.exported', { date: formatDate(draft.exportedAt.slice(0, 10), i18n.language) })}
+          {draft.sentAt && ` · ${t('review.sent.sentOn', { date: formatDate(draft.sentAt, i18n.language) })}`}
           {draft.exportedAt && saveState !== 'idle' && ' · '}
           {saveState === 'saving' && t('review.saving')}
           {saveState === 'saved' && t('review.saved')}
