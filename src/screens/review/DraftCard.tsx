@@ -201,6 +201,13 @@ export const DraftCard = forwardRef<
         </div>
       )}
 
+      {draft.sentAt && draft.status === 'approved' && (
+        <p className="flex items-center gap-2 border-t border-stone-100 bg-stone-50 px-4 py-2 text-sm text-stone-700">
+          <CheckIcon className="shrink-0" />
+          {t('review.sent.notExportedAgain', { date: formatDate(draft.sentAt, i18n.language) })}
+        </p>
+      )}
+
       {isWaitingToSend(draft) && (
         <div className="border-t border-stone-100 bg-stone-50 px-4 py-3">
           <p className="mb-2 text-sm text-stone-700">{t('review.sent.cardHint')}</p>

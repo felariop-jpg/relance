@@ -344,6 +344,7 @@
     "exportApproved_many": "Exporter {{count}} brouillons validés",
     "exportApproved_other": "Exporter {{count}} brouillons validés",
     "noneApproved": "Validez les brouillons que vous voulez envoyer, puis exportez-les ici.",
+    "allApprovedSent": "Tous les e-mails validés ont été envoyés. Validez de nouveaux brouillons pour les exporter ici.",
     "writing": "Rédaction de cet e-mail…",
     "retry": "Réessayer",
     "cost": "Coût {{cost}}",
@@ -399,6 +400,7 @@
       "done_other": "{{count}} e-mails indiqués comme envoyés le {{date}}. « Dernier contact » est mis à jour.",
       "failed": "Cela n'a pas fonctionné. Veuillez réessayer.",
       "sentOn": "Envoyé le {{date}}",
+      "notExportedAgain": "Envoyé le {{date}}. Il ne sera pas exporté à nouveau.",
       "cardHint": "Vous avez envoyé cet e-mail depuis votre messagerie ? Indiquez-le comme envoyé pour que Relance sache quand vous avez écrit à cette personne pour la dernière fois.",
       "filterIntro": "Ces e-mails ont été exportés mais pas encore indiqués comme envoyés. Une fois envoyés depuis votre messagerie, indiquez-les comme envoyés. Relance met alors à jour « Dernier contact » et sait quand relancer chaque personne."
     }

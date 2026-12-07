@@ -451,6 +451,8 @@ README notes that swapping models is a one-line change.
   show up in the new tab once; Mark as sent or Skip clears them.
 - **Undo is field-level**: it restores `sentAt` and the previous date only where
   they still hold the value Mark as sent wrote.
+- **A sent draft is never exported again** (`exportableItems`); exported but unsent
+  drafts still can be (a lost file). Undoing Mark as sent makes it exportable again.
 
 ### Snapshot decision (after deploy)
 - `fixtures/drafts-snapshot.md` is **committed** and generated only from the

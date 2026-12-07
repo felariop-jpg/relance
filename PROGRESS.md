@@ -508,4 +508,9 @@ exported; the export checkbox starts unticked, so in practice dates never moved.
   **Exported, waiting to be sent**, disabled like "Already has a draft in Review".
 - The export checkbox stays; its hint and help now recommend "Mark as sent". The
   export's done screen says to come back and mark them. Guides and handover updated.
-- Tests: upgrade, transaction, undo, filter, Due now state, backup, multi-tab.
+- **Sent drafts are never exported again.** "Export approved drafts" takes approved
+  drafts with `sentAt` null (`exportableItems`), and its count follows. A sent,
+  approved card says "Sent on … It won't be exported again"; when everything
+  approved is sent, the bottom bar says so instead of "Approve the drafts…".
+- Tests: upgrade, transaction, undo, filter, Due now state, backup, multi-tab,
+  export selection.

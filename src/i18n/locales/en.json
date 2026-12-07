@@ -321,6 +321,7 @@
     "exportApproved_one": "Export {{count}} approved draft",
     "exportApproved_other": "Export {{count}} approved drafts",
     "noneApproved": "Approve the drafts you want to send, then export them here.",
+    "allApprovedSent": "Every approved email has been sent. Approve new drafts to export them here.",
     "writing": "Writing this email…",
     "retry": "Try again",
     "cost": "Cost {{cost}}",
@@ -373,6 +374,7 @@
       "done_other": "Marked {{count}} emails as sent on {{date}}. “Last contacted” is updated.",
       "failed": "That didn't work. Please try again.",
       "sentOn": "Sent {{date}}",
+      "notExportedAgain": "Sent on {{date}}. It won't be exported again.",
       "cardHint": "Sent this email from your own email program? Mark it as sent so Relance knows when you last wrote to this person.",
       "filterIntro": "These emails were exported but not marked as sent yet. Once you have sent them from your email program, mark them as sent. Relance then updates “Last contacted” and knows when each person is due again."
     }

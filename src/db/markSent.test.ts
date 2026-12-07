@@ -149,3 +149,35 @@ describe('the v8 upgrade', () => {
     await db8.delete();
   });
 });
+
+describe('Export approved drafts', () => {
+  it('leaves out approved drafts already marked as sent, and counts only the rest', async () => {
+    const { exportableItems } = await import('../screens/review/filters');
+    const id = await addContact(person('Ann'));
+    const contacts = new Map([[id, (await db.contacts.get(id))!]]);
+    const fresh = newDraft({ contactId: id, templateId: 't', language: 'en', status: 'approved', body: 'Hello' });
+    const exported = await exportedDraft(id);
+    await db.drafts.add(fresh);
+    // Exported but not sent yet: can still be exported again (e.g. the file was lost).
+    expect(exportableItems(await db.drafts.toArray(), contacts).map((i) => i.draft.id).sort()).toEqual(
+      [exported.id, fresh.id].sort(),
+    );
+    const change = await markSent([exported.id], '2026-12-02');
+    expect(exportableItems(await db.drafts.toArray(), contacts).map((i) => i.draft.id)).toEqual([fresh.id]);
+    // Undoing "Mark as sent" makes it exportable again.
+    await undoMarkSent(change);
+    expect(exportableItems(await db.drafts.toArray(), contacts)).toHaveLength(2);
+  });
+
+  it('still leaves out drafts with a [PLACEHOLDER], unapproved drafts, and drafts without a contact', async () => {
+    const { exportableItems } = await import('../screens/review/filters');
+    const id = await addContact(person('Ann'));
+    const contacts = new Map([[id, (await db.contacts.get(id))!]]);
+    const drafts = [
+      newDraft({ contactId: id, templateId: 't', language: 'en', status: 'approved', body: 'Read [BOOK TITLE].' }),
+      newDraft({ contactId: id, templateId: 't', language: 'en', status: 'edited', body: 'Hi' }),
+      newDraft({ contactId: 'gone', templateId: 't', language: 'en', status: 'approved', body: 'Hi' }),
+    ];
+    expect(exportableItems(drafts, contacts)).toEqual([]);
+  });
+});

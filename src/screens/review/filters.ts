@@ -1,5 +1,7 @@
 import { isWaitingToSend } from '../../db/drafts';
-import type { Draft } from '../../db/schema';
+import type { Contact, Draft } from '../../db/schema';
+import type { ExportItem } from '../../export/bundle';
+import { needsInput } from '../../lib/needsInput';
 
 export const FILTERS = ['toReview', 'approved', 'toSend', 'skipped', 'all'] as const;
 export type Filter = (typeof FILTERS)[number];
@@ -11,3 +13,15 @@ export const inFilter = (d: Draft, f: Filter): boolean =>
   (f === 'toSend' && isWaitingToSend(d)) ||
   (f === 'skipped' && d.status === 'skipped') ||
   (f === 'toReview' && d.status !== 'approved' && d.status !== 'skipped');
+
+/**
+ * What "Export approved drafts" exports: approved, not yet marked as sent, with
+ * a contact, and no [PLACEHOLDER] left. A sent draft is never exported again,
+ * so nobody gets the same email twice.
+ */
+export function exportableItems(drafts: Draft[], contacts: Map<string, Contact> | undefined): ExportItem[] {
+  return drafts.flatMap((draft) => {
+    const contact = contacts?.get(draft.contactId);
+    return draft.status === 'approved' && !draft.sentAt && contact && !needsInput(draft) ? [{ draft, contact }] : [];
+  });
+}

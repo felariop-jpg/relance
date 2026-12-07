@@ -6,7 +6,7 @@ import { DownloadIcon, KeyboardIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { deleteDrafts, isWaitingToSend, restoreDrafts, setDraftStatus } from '../../db/drafts';
 import { MarkSentForm } from './MarkSent';
-import { FILTERS, inFilter, type Filter } from './filters';
+import { exportableItems, FILTERS, inFilter, type Filter } from './filters';
 import { enqueueDrafts } from '../../ai/batch';
 import { rewriteDraft } from '../../ai/rewrite';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -37,15 +37,9 @@ export function ReviewScreen() {
   const cardRefs = useRef(new Map<string, HTMLElement>());
 
   const visible = useMemo(() => (drafts ?? []).filter((d) => inFilter(d, filter)), [drafts, filter]);
-  const exportItems: ExportItem[] = useMemo(
-    () =>
-      (drafts ?? []).flatMap((draft) => {
-        const contact = contacts?.get(draft.contactId);
-        // A draft still containing a [PLACEHOLDER] is never exported.
-        return draft.status === 'approved' && contact && !needsInput(draft) ? [{ draft, contact }] : [];
-      }),
-    [drafts, contacts],
-  );
+  const exportItems: ExportItem[] = useMemo(() => exportableItems(drafts ?? [], contacts), [drafts, contacts]);
+  // Approved drafts already marked as sent: kept, but never exported again.
+  const sentApproved = useMemo(() => (drafts ?? []).filter((d) => d.status === 'approved' && d.sentAt).length, [drafts]);
 
   async function remove(ids: string[]) {
     const removed = await deleteDrafts(ids);
@@ -248,7 +242,7 @@ export function ReviewScreen() {
           <div className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 py-3 backdrop-blur">
             <div className={`${CONTAINER} flex items-center justify-between gap-3`}>
               <p className="text-sm text-stone-600">
-                {exportItems.length === 0 ? t('review.noneApproved') : null}
+                {exportItems.length === 0 ? t(sentApproved > 0 ? 'review.allApprovedSent' : 'review.noneApproved') : null}
               </p>
               <Button data-tour="export" variant="primary" className="min-h-11" disabled={exportItems.length === 0} onClick={() => setExporting(true)}>
                 <DownloadIcon />
