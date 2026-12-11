@@ -1,4 +1,4 @@
-import type { Contact, Lang, Settings, Template } from '../db/schema';
+import { isUiLang, type Contact, type Lang, type Settings, type Template, type UiLang } from '../db/schema';
 import { resolveLanguage } from '../lib/language';
 import { notesAvailable } from './redact';
 import type { DraftOutput } from './schema';
@@ -24,7 +24,9 @@ export function demoOutput(
   template: Template,
   settings: Pick<Settings, 'withheldFields' | 'defaultLanguage' | 'countryLanguageOverrides' | 'uiLanguage'>,
 ): { output: DraftOutput; personal: boolean } {
-  const language = resolveLanguage(contact, settings);
+  // Examples exist in English and French; other languages get the English example.
+  const resolved: Lang = resolveLanguage(contact, settings);
+  const language: UiLang = isUiLang(resolved) ? resolved : 'en';
   const report = settings.uiLanguage;
   const family = data.families[template.family] ?? data.families.other;
   const known = data.openings[contact.email.toLowerCase()];
@@ -62,8 +64,8 @@ export function demoOutput(
  * after the examples were written changes it too. Only fixture text is
  * translated; anything else (an edited or AI-written line) is left as it is.
  */
-export function demoUsedIn(text: string, lang: Lang): string {
-  const pairs: Record<Lang, string>[] = [
+export function demoUsedIn(text: string, lang: UiLang): string {
+  const pairs: Record<UiLang, string>[] = [
     ...Object.values(data.openings).map((o) => ({ en: o.en[1], fr: o.fr[1] })),
     { en: data.generic.en[1], fr: data.generic.fr[1] },
     data.noNotes,

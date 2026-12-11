@@ -1,8 +1,26 @@
-export const LANGUAGES = ['en', 'fr'] as const;
+/** Languages drafts can be written in. */
+export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl'] as const;
 export type Lang = (typeof LANGUAGES)[number];
 
+/** Languages of the app's own screens, its guides and its templates. */
+export const UI_LANGUAGES = ['en', 'fr'] as const;
+export type UiLang = (typeof UI_LANGUAGES)[number];
+
+export const isUiLang = (lang: string): lang is UiLang => (UI_LANGUAGES as readonly string[]).includes(lang);
+
 /** Each language's name in itself, for language pickers (never translated). */
-export const LANGUAGE_ENDONYMS: Record<Lang, string> = { en: 'English', fr: 'Français' };
+export const LANGUAGE_ENDONYMS: Record<Lang, string> = {
+  en: 'English',
+  fr: 'Français',
+  de: 'Deutsch',
+  es: 'Español',
+  it: 'Italiano',
+  pt: 'Português',
+  nl: 'Nederlands',
+};
+
+/** Languages where words about the sender agree with their gender (« ravie », « encantada »). */
+export const GENDERED_LANGUAGES: readonly Lang[] = ['fr', 'es', 'it', 'pt'];
 
 export const CONTACT_TYPES = ['client', 'prospect', 'lead'] as const;
 export type ContactType = (typeof CONTACT_TYPES)[number];
@@ -116,7 +134,8 @@ export interface Template {
   /** Shared by the EN and FR versions of the same template. */
   family: string;
   name: string;
-  language: Lang;
+  /** Templates are written in the app's languages; drafts in other languages use the English version. */
+  language: UiLang;
   subject: string;
   body: string;
   /** The one job of this email, which no other template does. Sent to the model. */
@@ -167,7 +186,7 @@ export interface Settings {
   signature: string;
   calendlyLink: string;
   senderName: string;
-  uiLanguage: Lang;
+  uiLanguage: UiLang;
   /** Last step of language resolution. */
   defaultLanguage: Lang;
   /** ISO-2 country code → language. Empty by default. */

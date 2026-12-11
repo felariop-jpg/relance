@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from './db/db';
-import { LANGUAGES } from './db/schema';
+import { UI_LANGUAGES } from './db/schema';
 import { updateSettings, useSettings, useSettingsLoaded } from './db/settings';
 import { FirstRun } from './screens/firstrun/FirstRun';
 import { entryRoute, href, isSiteRoute, ROUTES, useRoute } from './nav';
@@ -184,7 +184,7 @@ export function App() {
               aria-label={t('header.uiLanguage')}
               className="flex border border-stone-300 p-0.5 font-mono text-xs"
             >
-              {LANGUAGES.map((lang) => (
+              {UI_LANGUAGES.map((lang) => (
                 <button
                   key={lang}
                   type="button"

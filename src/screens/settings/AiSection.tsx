@@ -6,7 +6,7 @@ import { Button } from '../../components/Button';
 import { Field, inputClass } from '../../components/Field';
 import { docUrl } from '../../config';
 import { updateSettings, useSettings } from '../../db/settings';
-import type { Lang } from '../../db/schema';
+import type { UiLang } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
 import { formatEur } from '../../lib/money';
 import { EUR_PER_USD } from '../../ai/model';
@@ -51,7 +51,7 @@ export function AiSection() {
             <>
               {t('settings.ai.keyHint')}{' '}
               <a
-                href={docUrl('api-key', i18n.language as Lang)}
+                href={docUrl('api-key', i18n.language as UiLang)}
                 target="_blank"
                 rel="noreferrer"
                 className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800"

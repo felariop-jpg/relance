@@ -10,7 +10,7 @@ import { enqueueDrafts } from '../../ai/batch';
 import { createPendingDrafts } from '../../ai/generate';
 import { MethodPicker, type Method } from './MethodPicker';
 import { useTemplates } from '../../db/hooks';
-import { LANGUAGES, type Contact, type Lang } from '../../db/schema';
+import { isUiLang, LANGUAGES, type Contact, type Lang, type UiLang } from '../../db/schema';
 import { useSettings } from '../../db/settings';
 import { canUseTemplate, groupFamilies, missingOpenThread, pickVersion } from '../../db/templates';
 import { resolveLanguage } from '../../lib/language';
@@ -38,7 +38,7 @@ export function CreateDraftsDialog({
   const contacts = useMemo(() => picked?.filter((c) => !c.doNotContact), [picked]);
   const stopped = (picked?.length ?? 0) - (contacts?.length ?? 0);
   const families = useMemo(
-    () => groupFamilies(templates ?? [], i18n.language as Lang),
+    () => groupFamilies(templates ?? [], i18n.language as UiLang),
     [templates, i18n.language],
   );
   const [chosen, setChosen] = useState<string | undefined>(initialFamily);
@@ -56,7 +56,7 @@ export function CreateDraftsDialog({
   const family = usable.find((f) => f.family === chosen) ?? usable[0];
 
   const byLanguage = useMemo(() => {
-    const counts: Record<Lang, number> = { en: 0, fr: 0 };
+    const counts = Object.fromEntries(LANGUAGES.map((l) => [l, 0])) as Record<Lang, number>;
     for (const c of contacts ?? []) counts[resolveLanguage(c, settings)]++;
     return counts;
   }, [contacts, settings]);
@@ -136,7 +136,7 @@ export function CreateDraftsDialog({
                       <span className="block text-sm text-stone-600">
                         {unavailable && required.length > 0
                           ? t('create.unavailable', { fields })
-                          : (f.versions[i18n.language as Lang] ?? Object.values(f.versions)[0])?.purpose}
+                          : (f.versions[i18n.language as UiLang] ?? Object.values(f.versions)[0])?.purpose}
                       </span>
                       {required.length > 0 && !unavailable && (
                         <span className="mt-1 inline-block rounded bg-stone-100 px-1.5 py-0.5 text-xs text-stone-600">
@@ -165,12 +165,12 @@ export function CreateDraftsDialog({
         )}
 
         {family &&
-          LANGUAGES.filter((l) => byLanguage[l] > 0 && !family.versions[l]).map((l) => (
+          LANGUAGES.filter((l) => byLanguage[l] > 0 && !(isUiLang(l) && family.versions[l])).map((l) => (
             <Banner key={l} tone="info">
-              {t('create.fallback', {
+              {t(method === 'ai' && !demo && !isUiLang(l) ? 'create.writtenFromEnglish' : 'create.fallback', {
                 count: byLanguage[l],
                 language: t(`languagesInline.${l}`),
-                fallback: t(`languagesInline.${l === 'en' ? 'fr' : 'en'}`),
+                fallback: t(`languagesInline.${pickVersion(family, l)?.language ?? 'en'}`),
               })}
             </Banner>
           ))}

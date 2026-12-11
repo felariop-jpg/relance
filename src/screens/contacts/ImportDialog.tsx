@@ -27,7 +27,7 @@ import { PayloadPanel } from '../review/PayloadPanel';
 import { updateSettings, useSettings } from '../../db/settings';
 import { docUrl } from '../../config';
 import { formatEur } from '../../lib/money';
-import type { Lang } from '../../db/schema';
+import type { UiLang } from '../../db/schema';
 import {
   applySuggestions,
   buildMappingRequest,
@@ -434,7 +434,7 @@ function AiMatchPanel({
           <p>
             {t('import.ai.needsKey')}{' '}
             <a
-              href={docUrl('api-key', locale as Lang)}
+              href={docUrl('api-key', locale as UiLang)}
               target="_blank"
               rel="noreferrer"
               className="font-medium underline underline-offset-4"

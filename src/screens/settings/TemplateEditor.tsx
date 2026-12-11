@@ -7,7 +7,7 @@ import { Checkbox } from '../../components/Checkbox';
 import { Field, inputBase, inputClass } from '../../components/Field';
 import { Modal } from '../../components/Modal';
 import { db } from '../../db/db';
-import { CONTACT_TYPES, GATE_FIELDS, LANGUAGES, type ContactType, type GateField, type Lang, type Template } from '../../db/schema';
+import { CONTACT_TYPES, GATE_FIELDS, UI_LANGUAGES, type ContactType, type GateField, type UiLang, type Template } from '../../db/schema';
 import type { TemplateFamily } from '../../db/templates';
 import { monthName } from '../../lib/dates';
 import { PLACEHOLDERS, unknownPlaceholders } from '../../lib/placeholders';
@@ -32,13 +32,13 @@ export interface EditorState {
   minGapDays: number;
   appliesTo: ContactType[];
   requiresAnyOf: GateField[];
-  versions: Record<Lang, VersionState>;
+  versions: Record<UiLang, VersionState>;
 }
 
 export function editorStateFrom(family: TemplateFamily | null): EditorState {
   const familyId = family?.family ?? `custom-${crypto.randomUUID().slice(0, 8)}`;
   const any = family ? (family.versions.en ?? family.versions.fr) : undefined;
-  const version = (lang: Lang): VersionState => {
+  const version = (lang: UiLang): VersionState => {
     const t = family?.versions[lang];
     return {
       include: family ? Boolean(t) : true,
@@ -78,7 +78,7 @@ export function TemplateEditor({
   const { t, i18n } = useTranslation();
   const id = useId();
   const [state, setState] = useState<EditorState>(initial);
-  const [tab, setTab] = useState<Lang>(i18n.language === 'fr' ? 'fr' : 'en');
+  const [tab, setTab] = useState<UiLang>(i18n.language === 'fr' ? 'fr' : 'en');
   const [invalid, setInvalid] = useState(false);
   const snapshot = useRef(JSON.stringify(baseline));
   const lastField = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
@@ -103,7 +103,7 @@ export function TemplateEditor({
   };
 
   async function save() {
-    const included = LANGUAGES.filter((l) => state.versions[l].include);
+    const included = UI_LANGUAGES.filter((l) => state.versions[l].include);
     const complete = included.filter((l) => state.versions[l].name.trim() && state.versions[l].body.trim());
     if (complete.length === 0 || complete.length !== included.length) {
       setInvalid(true);
@@ -127,7 +127,7 @@ export function TemplateEditor({
         isBuiltIn: ver.isBuiltIn,
       };
     });
-    const removed = LANGUAGES.filter((l) => !state.versions[l].include).map((l) => state.versions[l].id);
+    const removed = UI_LANGUAGES.filter((l) => !state.versions[l].include).map((l) => state.versions[l].id);
     const base = JSON.parse(snapshot.current) as EditorState;
     const ruleChanged =
       base.scheduleOn !== state.scheduleOn ||
@@ -268,7 +268,7 @@ export function TemplateEditor({
 
         <div>
           <div role="tablist" className="flex gap-1 border-b border-stone-200">
-            {LANGUAGES.map((lang) => (
+            {UI_LANGUAGES.map((lang) => (
               <button
                 key={lang}
                 role="tab"

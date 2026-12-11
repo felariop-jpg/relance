@@ -43,7 +43,12 @@
   },
   "languages": {
     "en": "English",
-    "fr": "French"
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "nl": "Dutch"
   },
   "contactTypes": {
     "client": "Client",
@@ -278,7 +283,9 @@
     "willNeedOpenThread_one": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for that contact, so Relance will leave a gap rather than invent what was left open. Fill it in on the contact first for a complete draft.",
     "willNeedOpenThread_other": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for those contacts, so Relance will leave a gap rather than invent what was left open. Fill it in on each contact first for complete drafts.",
     "doNotContact_one": "{{count}} person you chose is marked “Don’t email” and is left out.",
-    "doNotContact_other": "{{count}} people you chose are marked “Don’t email” and are left out."
+    "doNotContact_other": "{{count}} people you chose are marked “Don’t email” and are left out.",
+    "writtenFromEnglish_one": "{{count}} person gets their email in {{language}}. The AI writes it from this template’s {{fallback}} version.",
+    "writtenFromEnglish_other": "{{count}} people get their email in {{language}}. The AI writes it from this template’s {{fallback}} version."
   },
   "review": {
     "title": "Review",
@@ -777,7 +784,12 @@
   },
   "languagesInline": {
     "en": "English",
-    "fr": "French"
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "nl": "Dutch"
   },
   "crash": {
     "title": "Something went wrong on this screen",

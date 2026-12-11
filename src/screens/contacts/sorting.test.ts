@@ -49,7 +49,7 @@ describe('filtersFromParams', () => {
       type: 'prospect',
       notes: 'missing',
     });
-    expect(filtersFromParams(new URLSearchParams('type=partner&language=de&country=france&notes=yes'))).toEqual(NO_FILTERS);
+    expect(filtersFromParams(new URLSearchParams('type=partner&language=pl&country=france&notes=yes'))).toEqual(NO_FILTERS);
     expect(filtersFromParams(new URLSearchParams('country=fr')).country).toBe('FR');
   });
 });

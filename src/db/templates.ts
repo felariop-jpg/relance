@@ -1,5 +1,5 @@
 import { db } from './db';
-import type { GateField, Lang, Template } from './schema';
+import { isUiLang, type GateField, type Lang, type Template, type UiLang } from './schema';
 import { BUILT_IN_TEMPLATES } from './seed';
 import { getSettings, updateSettings } from './settings';
 
@@ -25,10 +25,10 @@ export interface TemplateFamily {
   family: string;
   /** Name in the requested language, falling back to any version. */
   name: string;
-  versions: Partial<Record<Lang, Template>>;
+  versions: Partial<Record<UiLang, Template>>;
 }
 
-export function groupFamilies(templates: Template[], lang: Lang): TemplateFamily[] {
+export function groupFamilies(templates: Template[], lang: UiLang): TemplateFamily[] {
   const map = new Map<string, TemplateFamily>();
   for (const t of templates) {
     const entry = map.get(t.family) ?? { family: t.family, name: t.name, versions: {} };
@@ -46,8 +46,9 @@ export function groupFamilies(templates: Template[], lang: Lang): TemplateFamily
 }
 
 /** The version for a contact's language, or the other language if only one exists. */
+/** The version in the draft's language; for other languages English, else whichever exists. */
 export function pickVersion(family: TemplateFamily, lang: Lang): Template | undefined {
-  return family.versions[lang] ?? Object.values(family.versions)[0];
+  return (isUiLang(lang) ? family.versions[lang] : undefined) ?? family.versions.en ?? Object.values(family.versions)[0];
 }
 
 /**
@@ -66,7 +67,7 @@ export function canUseTemplate(
 
 /** The other families' names and purposes, in `lang` where available, for the prompt. */
 export function otherTemplatesFor(templates: Template[], family: string, lang: Lang): { name: string; purpose: string }[] {
-  return groupFamilies(templates, lang)
+  return groupFamilies(templates, isUiLang(lang) ? lang : 'en')
     .filter((f) => f.family !== family)
     .map((f) => pickVersion(f, lang))
     .filter((t): t is Template => Boolean(t))

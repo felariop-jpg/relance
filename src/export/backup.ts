@@ -9,6 +9,7 @@ import {
   DRAFT_STATUSES,
   GATE_FIELDS,
   LANGUAGES,
+  UI_LANGUAGES,
   OPTIONAL_COLUMNS,
   SENDER_GENDERS,
   TOUR_STATES,
@@ -25,6 +26,7 @@ export const BACKUP_VERSION = 1;
 
 const str = z.string().catch('');
 const lang = z.enum(LANGUAGES);
+const uiLang = z.enum(UI_LANGUAGES);
 const isoOrNull = z.string().nullable().catch(null);
 
 const contactSchema = z
@@ -85,7 +87,7 @@ const templateSchema = z
   id: z.string().min(1),
   family: z.string().min(1),
   name: str,
-  language: lang,
+  language: uiLang,
   subject: str,
   body: str,
   purpose: str,
@@ -110,7 +112,7 @@ const settingsSchema = z
     signature: str,
     calendlyLink: str,
     senderName: str,
-    uiLanguage: lang.catch('en'),
+    uiLanguage: uiLang.catch('en'),
     defaultLanguage: lang.catch('en'),
     countryLanguageOverrides: z.record(z.string(), lang).catch({}),
     withheldFields: z.array(z.enum(API_FIELDS)).catch([]),

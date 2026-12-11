@@ -94,11 +94,13 @@ export function backoffMs(attempt: number, suggested?: number): number {
 }
 
 /**
- * A gendered dual form such as « ravi(e) », « certain·e » or « heureux/se »:
+ * A gendered dual form such as « ravi(e) », « certain·e », « heureux/se » or "encantado/a":
  * reads like a form letter, so the reply counts as malformed.
  */
 export function dualForm(text: string): string | null {
-  return /\p{L}+(?:\((?:e|es|ne|nes|se|ses|le|les|ve|ves|ice|trice)\)|·(?:e|es|ne|se|rice)\b|\/(?:e|se|ve|ne)\b)/iu.exec(text)?.[0] ?? null;
+  return (
+    /\p{L}+(?:\((?:e|es|ne|nes|se|ses|le|les|ve|ves|ice|trice|a|as)\)|·(?:e|es|ne|se|rice)\b|\/(?:e|se|ve|ne|a|as)\b)/iu.exec(text)?.[0] ?? null
+  );
 }
 
 export interface GenerateResult {

@@ -2,7 +2,7 @@ import { importContacts, type ImportResult } from '../db/contacts';
 import { applyMapping, parseCsvText, suggestMapping } from './csv';
 import { todayIso } from './dates';
 import { getSettings } from '../db/settings';
-import type { Lang } from '../db/schema';
+import type { UiLang as Lang } from '../db/schema';
 
 const HEADERS = [
   'First name', 'Last name', 'Email', 'Phone', 'Company', 'Country', 'Language', 'Type',

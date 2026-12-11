@@ -43,7 +43,12 @@
   },
   "languages": {
     "en": "Anglais",
-    "fr": "Français"
+    "fr": "Français",
+    "de": "Allemand",
+    "es": "Espagnol",
+    "it": "Italien",
+    "pt": "Portugais",
+    "nl": "Néerlandais"
   },
   "contactTypes": {
     "client": "Client",
@@ -300,7 +305,10 @@
     "willNeedOpenThread_other": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets.",
     "doNotContact_one": "{{count}} personne choisie est marquée « Ne plus écrire » et n’est pas incluse.",
     "doNotContact_other": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
-    "doNotContact_many": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses."
+    "doNotContact_many": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
+    "writtenFromEnglish_one": "{{count}} personne reçoit son e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "writtenFromEnglish_other": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "writtenFromEnglish_many": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle."
   },
   "review": {
     "title": "Relecture",
@@ -817,7 +825,12 @@
   },
   "languagesInline": {
     "en": "anglais",
-    "fr": "français"
+    "fr": "français",
+    "de": "allemand",
+    "es": "espagnol",
+    "it": "italien",
+    "pt": "portugais",
+    "nl": "néerlandais"
   },
   "crash": {
     "title": "Un problème est survenu sur cet écran",

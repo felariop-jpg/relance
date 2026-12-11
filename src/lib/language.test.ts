@@ -50,7 +50,24 @@ describe('parseLanguage', () => {
 
   it('returns null for blank or unknown values', () => {
     expect(parseLanguage('')).toBeNull();
-    expect(parseLanguage('de')).toBeNull();
-    expect(parseLanguage('Deutsch')).toBeNull();
+    expect(parseLanguage('pl')).toBeNull();
+    expect(parseLanguage('Polski')).toBeNull();
+  });
+});
+
+describe('draft languages beyond English and French', () => {
+  it('reads them from free text, in English, French or the language itself', () => {
+    expect(parseLanguage('Deutsch')).toBe('de');
+    expect(parseLanguage('espagnol')).toBe('es');
+    expect(parseLanguage('it-IT')).toBe('it');
+    expect(parseLanguage('Português')).toBe('pt');
+    expect(parseLanguage('NL')).toBe('nl');
+  });
+
+  it('never picks one by country: only France and Monaco have a built-in default', () => {
+    const settings = { defaultLanguage: 'en' as const, countryLanguageOverrides: {} };
+    expect(resolveLanguage({ language: null, country: 'DE' }, settings)).toBe('en');
+    expect(resolveLanguage({ language: null, country: 'ES' }, { ...settings, countryLanguageOverrides: { ES: 'es' } })).toBe('es');
+    expect(resolveLanguage({ language: 'nl', country: 'BE' }, settings)).toBe('nl');
   });
 });

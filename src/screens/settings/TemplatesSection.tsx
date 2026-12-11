@@ -5,7 +5,7 @@ import { PencilIcon, PlusIcon, TrashIcon } from '../../components/icons';
 import { docUrl } from '../../config';
 import { db } from '../../db/db';
 import { useTemplates } from '../../db/hooks';
-import { LANGUAGES, type Lang } from '../../db/schema';
+import { UI_LANGUAGES, type UiLang } from '../../db/schema';
 import { groupFamilies, restoreBuiltInTemplates, type TemplateFamily } from '../../db/templates';
 import { familyRule } from '../../lib/schedule';
 import { showToast } from '../../lib/toast';
@@ -16,7 +16,7 @@ import { Section } from './Section';
 export function TemplatesSection() {
   const { t, i18n } = useTranslation();
   const templates = useTemplates();
-  const families = groupFamilies(templates ?? [], i18n.language as Lang);
+  const families = groupFamilies(templates ?? [], i18n.language as UiLang);
   const [editing, setEditing] = useState<{ state: EditorState; baseline: EditorState } | null>(null);
   const open = (state: EditorState) => setEditing({ state, baseline: state });
 
@@ -42,7 +42,7 @@ export function TemplatesSection() {
       description={
         <p>
           {t('templates.body')}{' '}
-          <a href={docUrl('templates', i18n.language as Lang)} target="_blank" rel="noreferrer" className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
+          <a href={docUrl('templates', i18n.language as UiLang)} target="_blank" rel="noreferrer" className="font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800">
             {t('templates.guide')}
           </a>
         </p>
@@ -61,7 +61,7 @@ export function TemplatesSection() {
                 </p>
               </div>
               <div className="flex gap-1">
-                {LANGUAGES.filter((l) => f.versions[l]).map((l) => (
+                {UI_LANGUAGES.filter((l) => f.versions[l]).map((l) => (
                   <span key={l} className="rounded bg-stone-100 px-1.5 py-0.5 text-xs font-semibold text-stone-600 uppercase">
                     {l}
                   </span>

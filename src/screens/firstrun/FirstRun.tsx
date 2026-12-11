@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../../components/Banner';
 import { ArrowUpRight, LogoMark } from '../../components/icons';
-import { LANGUAGE_ENDONYMS, LANGUAGES } from '../../db/schema';
+import { LANGUAGE_ENDONYMS, UI_LANGUAGES } from '../../db/schema';
 import { updateSettings, useSettings } from '../../db/settings';
 import { loadSampleContacts } from '../../lib/sample';
 import { href } from '../../nav';
@@ -52,7 +52,7 @@ export function FirstRun() {
             <span className="font-display text-xl font-medium">{t('app.name')}</span>
           </a>
           <div className="flex gap-0.5 bg-stone-100 p-0.5 text-sm">
-            {LANGUAGES.map((lang) => (
+            {UI_LANGUAGES.map((lang) => (
               <button
                 key={lang}
                 type="button"

@@ -1,7 +1,7 @@
-import { SETTINGS_ID, type Lang, type Settings } from './schema';
+import { SETTINGS_ID, type Settings, type UiLang } from './schema';
 import { browserLanguage } from '../lib/language';
 
-export function defaultSettings(uiLanguage: Lang = browserLanguage()): Settings {
+export function defaultSettings(uiLanguage: UiLang = browserLanguage()): Settings {
   return {
     id: SETTINGS_ID,
     apiKey: '',
