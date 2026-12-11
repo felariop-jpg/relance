@@ -16,7 +16,7 @@ import {
 import { countryName } from '../../lib/country';
 import { formatDate, isPlausibleDate, todayIso } from '../../lib/dates';
 import { languageForCountry, resolveLanguage } from '../../lib/language';
-import { BadgeSelect, DueBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
+import { BadgeSelect, DueBadge, HoldBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
 import type { Sort, SortKey } from './sorting';
 
 export function contactName(c: Contact): string {
@@ -149,6 +149,7 @@ export function ContactTable({
                       {c.firstName}
                     </button>
                     {dueIds.has(c.id) && <DueBadge />}
+                    <HoldBadge contact={c} />
                   </span>
                   {!shown.has('email') && c.email && (
                     <span className="block max-w-[14rem] truncate text-xs text-stone-600" title={c.email}>

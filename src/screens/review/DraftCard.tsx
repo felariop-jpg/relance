@@ -5,8 +5,12 @@ import { AutoTextarea } from '../../components/AutoTextarea';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { inputClass } from '../../components/Field';
-import { CheckIcon, InfoIcon, TrashIcon, WarningIcon } from '../../components/icons';
-import { editDraftText, isWaitingToSend, setDraftStatus } from '../../db/drafts';
+import { CheckIcon, InfoIcon, MailIcon, TrashIcon, WarningIcon } from '../../components/icons';
+import { editDraftText, isWaitingToSend, markExported, setDraftStatus } from '../../db/drafts';
+import { Menu, menuItemClass } from '../../components/Menu';
+import { COMPOSE_TARGETS, openCompose, type ComposeTarget } from '../../export/compose';
+import { showToast } from '../../lib/toast';
+import { todayIso } from '../../lib/dates';
 import { MarkSentForm } from './MarkSent';
 import type { Contact, Draft, Template } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
@@ -82,6 +86,14 @@ export const DraftCard = forwardRef<
   const busy = draft.status === 'pending' || draft.status === 'failed';
   const blocked = missing.length > 0;
   const skipped = draft.status === 'skipped';
+
+  const canOpen = approved && !blocked && !draft.sentAt && Boolean(contact);
+  const openIn = async (target: ComposeTarget) => {
+    await flush();
+    openCompose(target, { to: contact?.email ?? '', subject, body });
+    if (!draft.exportedAt) await markExported([draft], { markContacted: false, today: todayIso() });
+    showToast({ tone: 'success', message: t('review.open.done') });
+  };
 
   const rewrite = (text: string) => {
     setAsking(false);
@@ -229,6 +241,37 @@ export const DraftCard = forwardRef<
           <CheckIcon key={approved ? 'on' : 'off'} className={approved ? 'pop' : undefined} />
           {approved ? t('review.approved') : t('review.approve')}
         </Button>
+        {canOpen && (
+          <Menu
+            align="left"
+            buttonClassName="press inline-flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 sm:min-h-8"
+            button={
+              <>
+                <MailIcon />
+                {t('review.open.button')}
+              </>
+            }
+          >
+            {(close) => (
+              <>
+                <p className="px-3 pt-2 pb-1 text-xs text-stone-600">{t('review.open.hint')}</p>
+                {COMPOSE_TARGETS.map((target) => (
+                  <button
+                    key={target}
+                    type="button"
+                    className={menuItemClass}
+                    onClick={() => {
+                      close();
+                      void openIn(target);
+                    }}
+                  >
+                    {t(`review.open.${target}`)}
+                  </button>
+                ))}
+              </>
+            )}
+          </Menu>
+        )}
         <Button
           aria-pressed={skipped}
           disabled={busy}

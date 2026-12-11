@@ -19,6 +19,8 @@ export function emptyContact(): ContactInput {
     openThread: '',
     lastContacted: null,
     externalId: '',
+    pausedUntil: null,
+    doNotContact: false,
   };
 }
 
@@ -43,6 +45,8 @@ export function normalizeContact(input: ContactInput): ContactInput {
     openThread: (input.openThread ?? '').trim(),
     lastContacted: input.lastContacted || null,
     externalId: (input.externalId ?? '').trim(),
+    pausedUntil: input.pausedUntil || null,
+    doNotContact: Boolean(input.doNotContact),
   };
 }
 

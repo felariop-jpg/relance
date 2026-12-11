@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WarningIcon } from '../../components/icons';
 import type { ContactType, Lang } from '../../db/schema';
+import { formatDate, todayIso } from '../../lib/dates';
 
 /** One colour per type, dark enough text for contrast on the light background. */
 export const TYPE_BADGE: Record<ContactType, string> = {
@@ -34,6 +35,20 @@ export function NoNotesBadge() {
     <span title={t('contacts.noNotesHint')} className={`${badge} bg-amber-100 text-amber-900 ring-amber-200`}>
       <WarningIcon />
       {t('contacts.noNotes')}
+    </span>
+  );
+}
+
+/** "Don't email", or "Paused until …" while the pause lasts. */
+export function HoldBadge({ contact }: { contact: { doNotContact?: boolean; pausedUntil?: string | null } }) {
+  const { t, i18n } = useTranslation();
+  if (contact.doNotContact) {
+    return <span className={`${badge} bg-red-50 text-red-800 ring-red-200`}>{t('contacts.doNotContact')}</span>;
+  }
+  if (!contact.pausedUntil || contact.pausedUntil <= todayIso()) return null;
+  return (
+    <span className={`${badge} bg-stone-100 text-stone-700 ring-stone-300`}>
+      {t('contacts.paused', { date: formatDate(contact.pausedUntil, i18n.language) })}
     </span>
   );
 }

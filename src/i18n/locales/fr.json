@@ -65,7 +65,9 @@
     "lastContacted": "Dernier contact",
     "whereMet": "Lieu de rencontre",
     "openThread": "Resté en suspens",
-    "externalId": "Identifiant du contact"
+    "externalId": "Identifiant du contact",
+    "pausedUntil": "Ne pas proposer avant le",
+    "doNotContact": "Ne plus écrire"
   },
   "contacts": {
     "title": "Contacts",
@@ -125,7 +127,9 @@
     "filterNoNotes": "Sans notes",
     "clearNoNotes": "Afficher aussi les contacts avec des notes",
     "columns": "Colonnes",
-    "columnsHint": "Afficher ces colonnes"
+    "columnsHint": "Afficher ces colonnes",
+    "paused": "En pause jusqu’au {{date}}",
+    "doNotContact": "Ne plus écrire"
   },
   "form": {
     "addTitle": "Ajouter un contact",
@@ -148,7 +152,13 @@
     "openThreadPlaceholder": "ex. : en attente de leur décision budgétaire ; doivent revenir vers nous au printemps",
     "saveAndAddAnother": "Enregistrer et en ajouter un autre",
     "addedNext": "Contact enregistré : {{name}}. Ajoutez le suivant, ou fermez quand vous avez terminé.",
-    "externalIdHint": "Le numéro ou code de cette personne dans votre propre liste de contacts, si vous en tenez une. Quand vous importez à nouveau un fichier, le contact avec le même identifiant est mis à jour."
+    "externalIdHint": "Le numéro ou code de cette personne dans votre propre liste de contacts, si vous en tenez une. Quand vous importez à nouveau un fichier, le contact avec le même identifiant est mis à jour.",
+    "hold": {
+      "title": "Mettre en pause ou arrêter",
+      "hint": "Pour quelqu’un qui a demandé une pause, ou qui ne doit plus recevoir ces e-mails.",
+      "pausedHint": "La liste « À relancer » ne les propose pas avant ce jour.",
+      "stopHint": "Jamais proposé, et laissé de côté quand vous écrivez à plusieurs personnes."
+    }
   },
   "import": {
     "title": "Importer des contacts depuis un tableur",
@@ -279,7 +289,10 @@
     "quoted": "« {{name}} »",
     "willNeedOpenThread_one": "{{count}} de ces brouillons devra être complété à la main : « Resté en suspens » est vide pour ce contact, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur le contact pour un brouillon complet.",
     "willNeedOpenThread_many": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets.",
-    "willNeedOpenThread_other": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets."
+    "willNeedOpenThread_other": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets.",
+    "doNotContact_one": "{{count}} personne choisie est marquée « Ne plus écrire » et n’est pas incluse.",
+    "doNotContact_other": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
+    "doNotContact_many": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses."
   },
   "review": {
     "title": "Relecture",
@@ -418,7 +431,16 @@
       "noPast": "Aucun pour l'instant.",
       "unknownTemplate": "Modèle supprimé"
     },
-    "fromNotes": "D'après vos notes :"
+    "fromNotes": "D'après vos notes :",
+    "open": {
+      "button": "Ouvrir dans ma messagerie",
+      "hint": "Ouvre cet e-mail, prêt à envoyer, dans votre propre messagerie. Relance n’envoie rien.",
+      "app": "Mon logiciel de messagerie (Outlook, Mail…)",
+      "gmail": "Gmail",
+      "outlook": "Outlook.com",
+      "outlookWork": "Outlook (compte professionnel ou scolaire)",
+      "done": "Ouvert dans votre messagerie. Une fois envoyé là-bas, marquez-le comme envoyé ici."
+    }
   },
   "export": {
     "title": "Exporter les brouillons validés",
@@ -694,7 +716,17 @@
     "upcomingNobody": "Personne, à ce jour.",
     "writeThese_one": "Écrire cet e-mail",
     "writeThese_many": "Écrire ces {{count}} e-mails",
-    "writeThese_other": "Écrire ces {{count}} e-mails"
+    "writeThese_other": "Écrire ces {{count}} e-mails",
+    "calendar": {
+      "button": "Ajouter ces dates à mon agenda",
+      "hint": "Télécharge un fichier d’agenda avec un rappel le 1er de chaque mois où un envoi est prévu. Ouvrez-le pour ajouter les dates à Outlook, Google ou Apple Calendar.",
+      "summary_one": "Relance : {{name}} ({{count}} personne)",
+      "summary_other": "Relance : {{name}} ({{count}} personnes)",
+      "summaryNobody": "Relance : {{name}}",
+      "description": "C’est le moment d’écrire ces relances. Ouvrez Relance dans votre navigateur habituel : {{link}}",
+      "fileName": "relance-rappels.ics",
+      "summary_many": "Relance : {{name}} ({{count}} personnes)"
+    }
   },
   "contactTypesPlural": {
     "client": "clients",

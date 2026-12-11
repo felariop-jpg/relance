@@ -5,12 +5,14 @@ import { estimateCostEur } from '../../ai/model';
 import { Button } from '../../components/Button';
 import { Checkbox } from '../../components/Checkbox';
 import { inputClass } from '../../components/Field';
-import { MailIcon, SearchIcon, WarningIcon } from '../../components/icons';
+import { CalendarIcon, MailIcon, SearchIcon, WarningIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { useTemplates } from '../../db/hooks';
 import { useSettings } from '../../db/settings';
 import { formatSince, monthName } from '../../lib/dates';
 import { formatEur } from '../../lib/money';
+import { buildCalendar } from '../../lib/ics';
+import { downloadFile } from '../../lib/download';
 import { anyScheduledThisMonth, comingUpWithout, dueGroups, nextBatch, upcoming, type DueGroup } from '../../lib/schedule';
 import { href } from '../../nav';
 import { CreateDraftsDialog } from '../review/CreateDraftsDialog';
@@ -65,6 +67,25 @@ export function DueNowScreen() {
   const idle = groups.length === 0;
   const headline = idle ? nextBatch(next) : undefined;
   const comingUp = comingUpWithout(next, headline);
+
+  /** One all-day reminder on the 1st of each scheduled month, for the person's own calendar. */
+  const downloadReminders = () => {
+    const now = new Date();
+    const current = now.getMonth() + 1;
+    const link = `${window.location.origin}${window.location.pathname}#/due`;
+    const events = next.map((u) => {
+      const year = now.getFullYear() + (u.month < current ? 1 : 0);
+      const date = `${year}-${String(u.month).padStart(2, '0')}-01`;
+      return {
+        uid: `${u.family.family}-${year}-${u.month}@relance`,
+        date,
+        summary: u.count > 0 ? t('due.calendar.summary', { name: u.family.name, count: u.count }) : t('due.calendar.summaryNobody', { name: u.family.name }),
+        description: t('due.calendar.description', { link }),
+        url: link,
+      };
+    });
+    downloadFile(buildCalendar(events), t('due.calendar.fileName'), 'text/calendar;charset=utf-8');
+  };
 
   const selectable = (g: DueGroup) => g.entries.filter((e) => !e.hasOpenDraft);
   const count = groups.reduce(
@@ -320,6 +341,13 @@ export function DueNowScreen() {
                   </li>
                 ))}
               </ul>
+              <div className="pt-2">
+                <Button size="sm" variant="ghost" onClick={downloadReminders}>
+                  <CalendarIcon />
+                  {t('due.calendar.button')}
+                </Button>
+                <p className="mt-1 text-xs text-stone-600">{t('due.calendar.hint')}</p>
+              </div>
             </aside>
           )}
         </div>

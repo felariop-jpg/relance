@@ -29,11 +29,14 @@ export function CreateDraftsDialog({
   const { t, i18n } = useTranslation();
   const settings = useSettings();
   const templates = useTemplates();
-  const contacts = useLiveQuery(
+  const picked = useLiveQuery(
     async () =>
       (await db.contacts.bulkGet(contactIds)).filter((c): c is Contact => Boolean(c)),
     [contactIds],
   );
+  // People marked "Don't email" are never written to, even when picked by hand.
+  const contacts = useMemo(() => picked?.filter((c) => !c.doNotContact), [picked]);
+  const stopped = (picked?.length ?? 0) - (contacts?.length ?? 0);
   const families = useMemo(
     () => groupFamilies(templates ?? [], i18n.language as Lang),
     [templates, i18n.language],
@@ -103,6 +106,7 @@ export function CreateDraftsDialog({
       <div className="space-y-5">
         {failed && <Banner tone="error">{t('create.failed')}</Banner>}
         <p className="text-sm text-stone-600">{t('create.for', { count })}</p>
+        {stopped > 0 && <Banner tone="info">{t('create.doNotContact', { count: stopped })}</Banner>}
 
         {families.length === 0 ? (
           <Banner tone="warning">{t('create.noTemplates')}</Banner>

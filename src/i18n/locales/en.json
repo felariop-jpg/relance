@@ -65,7 +65,9 @@
     "lastContacted": "Last contacted",
     "whereMet": "Where you met",
     "openThread": "Left open",
-    "externalId": "Contact ID"
+    "externalId": "Contact ID",
+    "pausedUntil": "Don’t suggest before",
+    "doNotContact": "Don’t email"
   },
   "contacts": {
     "title": "Contacts",
@@ -121,7 +123,9 @@
     "filterNoNotes": "Without notes",
     "clearNoNotes": "Show contacts with notes too",
     "columns": "Columns",
-    "columnsHint": "Show these columns"
+    "columnsHint": "Show these columns",
+    "paused": "Paused until {{date}}",
+    "doNotContact": "Don’t email"
   },
   "form": {
     "addTitle": "Add a contact",
@@ -144,7 +148,13 @@
     "openThreadPlaceholder": "e.g. waiting on their budget decision; said they'd come back to us in the spring",
     "saveAndAddAnother": "Save and add another",
     "addedNext": "{{name}} is saved. Add the next contact, or close when you are done.",
-    "externalIdHint": "The number or code this person has in your own contact list, if you keep one. When you import a file again, the contact with the same ID is updated."
+    "externalIdHint": "The number or code this person has in your own contact list, if you keep one. When you import a file again, the contact with the same ID is updated.",
+    "hold": {
+      "title": "Pause or stop",
+      "hint": "For someone who asked for a break, or who shouldn’t get these emails at all.",
+      "pausedHint": "Due now leaves them out until this day.",
+      "stopHint": "Never suggested, and left out when you write to several people."
+    }
   },
   "import": {
     "title": "Import contacts from a spreadsheet",
@@ -258,7 +268,9 @@
     "needsFields": "Needs {{fields}}",
     "quoted": "“{{name}}”",
     "willNeedOpenThread_one": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for that contact, so Relance will leave a gap rather than invent what was left open. Fill it in on the contact first for a complete draft.",
-    "willNeedOpenThread_other": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for those contacts, so Relance will leave a gap rather than invent what was left open. Fill it in on each contact first for complete drafts."
+    "willNeedOpenThread_other": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for those contacts, so Relance will leave a gap rather than invent what was left open. Fill it in on each contact first for complete drafts.",
+    "doNotContact_one": "{{count}} person you chose is marked “Don’t email” and is left out.",
+    "doNotContact_other": "{{count}} people you chose are marked “Don’t email” and are left out."
   },
   "review": {
     "title": "Review",
@@ -392,7 +404,16 @@
       "noPast": "None yet.",
       "unknownTemplate": "Deleted template"
     },
-    "fromNotes": "From your notes:"
+    "fromNotes": "From your notes:",
+    "open": {
+      "button": "Open in email",
+      "hint": "Opens this email, ready to send, in your own email. Relance sends nothing.",
+      "app": "My email program (Outlook, Apple Mail…)",
+      "gmail": "Gmail",
+      "outlook": "Outlook.com",
+      "outlookWork": "Outlook (work or school account)",
+      "done": "Opened in your email. Once you’ve pressed Send there, mark it as sent here."
+    }
   },
   "export": {
     "title": "Export approved drafts",
@@ -657,7 +678,16 @@
     "manualTitle": "Write to someone else",
     "upcomingNobody": "Nobody, as things stand.",
     "writeThese_one": "Write this email",
-    "writeThese_other": "Write these {{count}} emails"
+    "writeThese_other": "Write these {{count}} emails",
+    "calendar": {
+      "button": "Add these dates to my calendar",
+      "hint": "Downloads a calendar file with a reminder on the 1st of each month a batch is due. Open it to add the dates to Outlook, Google or Apple Calendar.",
+      "summary_one": "Relance: {{name}} ({{count}} person)",
+      "summary_other": "Relance: {{name}} ({{count}} people)",
+      "summaryNobody": "Relance: {{name}}",
+      "description": "Time to write these follow-ups. Open Relance in the browser you always use: {{link}}",
+      "fileName": "relance-reminders.ics"
+    }
   },
   "contactTypesPlural": {
     "client": "clients",

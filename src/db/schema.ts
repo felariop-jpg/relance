@@ -34,6 +34,10 @@ export interface Contact {
    * updates the contact with the same ID. Never sent to the AI.
    */
   externalId: string;
+  /** YYYY-MM-DD: not suggested in Due now before this day. null = not paused. Never sent to the AI. */
+  pausedUntil: string | null;
+  /** Never suggested, and left out when writing to several people. Never sent to the AI. */
+  doNotContact: boolean;
   createdAt: string;
   updatedAt: string;
 }

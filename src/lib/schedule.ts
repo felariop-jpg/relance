@@ -13,14 +13,24 @@ export function daysSince(iso: string, today: Date): number {
   );
 }
 
+/** YYYY-MM-DD of a local date. */
+const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+/** Never email, or paused until a later day: left out of Due now and Coming up. */
+export function isOnHold(contact: Partial<Pick<Contact, 'doNotContact' | 'pausedUntil'>>, today: Date): boolean {
+  if (contact.doNotContact) return true;
+  return Boolean(contact.pausedUntil && contact.pausedUntil > isoDay(today));
+}
+
 /** A template's rule applies this month, to this type of contact, after the gap. */
 export function isDue(
-  contact: Pick<Contact, 'contactType' | 'lastContacted'>,
+  contact: Pick<Contact, 'contactType' | 'lastContacted'> & Partial<Pick<Contact, 'doNotContact' | 'pausedUntil'>>,
   rule: ScheduleRule,
   appliesTo: Template['appliesTo'],
   today: Date,
 ): boolean {
   if (rule.month !== today.getMonth() + 1) return false;
+  if (isOnHold(contact, today)) return false;
   if (appliesTo.length > 0 && !appliesTo.includes(contact.contactType)) return false;
   if (!contact.lastContacted) return true;
   return daysSince(contact.lastContacted, today) >= rule.minGapDays;

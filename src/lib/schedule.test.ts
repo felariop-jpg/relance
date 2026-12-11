@@ -4,7 +4,7 @@ import { newDraft } from '../db/drafts';
 import { BUILT_IN_TEMPLATES } from '../db/seed';
 import { defaultSettings } from '../db/settings-defaults';
 import type { Contact } from '../db/schema';
-import { anyScheduledThisMonth, comingUpWithout, daysSince, dueGroups, isDue, nextBatch, upcoming } from './schedule';
+import { anyScheduledThisMonth, comingUpWithout, daysSince, dueGroups, isDue, nextBatch, upcoming, isOnHold } from './schedule';
 import { applyMapping, parseCsvText, suggestMapping } from './csv';
 import { sampleContactsCsv } from './sample';
 
@@ -149,5 +149,27 @@ describe('Coming up beside the "Next" headline', () => {
     expect(rest).toHaveLength(list.length - 1);
     expect(rest.some((u) => u.family.family === headline.family.family)).toBe(false);
     expect(comingUpWithout(list, undefined)).toEqual(list);
+  });
+});
+
+describe('pause and "don’t email"', () => {
+  const rule = { month: 4, minGapDays: 90 };
+  const april = new Date(2027, 3, 10);
+  const base = { contactType: 'client' as const, lastContacted: null };
+
+  it('never suggests someone marked "don’t email"', () => {
+    expect(isDue({ ...base, doNotContact: true }, rule, [], april)).toBe(false);
+    expect(isOnHold({ doNotContact: true }, april)).toBe(true);
+  });
+
+  it('leaves a paused contact out until the day the pause ends, then suggests them again', () => {
+    expect(isDue({ ...base, pausedUntil: '2027-04-11' }, rule, [], april)).toBe(false);
+    expect(isDue({ ...base, pausedUntil: '2027-04-10' }, rule, [], april)).toBe(true);
+    expect(isDue({ ...base, pausedUntil: '2027-01-01' }, rule, [], april)).toBe(true);
+  });
+
+  it('treats contacts saved before these fields existed as neither', () => {
+    expect(isOnHold({}, april)).toBe(false);
+    expect(isDue(base, rule, [], april)).toBe(true);
   });
 });

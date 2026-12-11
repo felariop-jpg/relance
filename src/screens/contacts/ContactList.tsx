@@ -5,7 +5,7 @@ import { countryName } from '../../lib/country';
 import { formatDate } from '../../lib/dates';
 import { resolveLanguage } from '../../lib/language';
 import { contactName } from './ContactTable';
-import { DueBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
+import { DueBadge, HoldBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
 
 /** Small-screen fallback for the contacts table: one tappable row per contact. */
 export function ContactList({
@@ -48,6 +48,7 @@ export function ContactList({
               </span>
               <span className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                 {dueIds.has(c.id) && <DueBadge />}
+                    <HoldBadge contact={c} />
                 <TypeBadge type={c.contactType} />
                 <LanguageBadge language={resolveLanguage(c, settings)} auto={c.language === null} />
                 <span className="text-stone-600">
