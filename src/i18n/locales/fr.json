@@ -247,6 +247,14 @@
         "billing": "Votre compte Anthropic n'a plus de crédit. Ajoutez du crédit sur le site d'Anthropic.",
         "unknown": "Un problème est survenu pendant l'association des colonnes."
       }
+    },
+    "knownSources": "Les exports de LinkedIn (vos relations), de Google Contacts et d’Outlook, ainsi que les fiches de contact (.vcf) de votre téléphone ou Mac, sont reconnus tels quels.",
+    "recognisedSource": "Reconnu : {{source}}. Les colonnes utiles sont remplies ; les autres sont laissées de côté.",
+    "sources": {
+      "linkedin": "export des relations LinkedIn",
+      "google": "export Google Contacts",
+      "outlook": "export des contacts Outlook",
+      "vcard": "fiches de contact (.vcf)"
     }
   },
   "storage": {

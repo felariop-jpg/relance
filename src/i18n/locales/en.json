@@ -232,6 +232,14 @@
         "billing": "Your Anthropic account has run out of credit. Add credit on the Anthropic website.",
         "unknown": "Something went wrong while matching the columns."
       }
+    },
+    "knownSources": "Exports from LinkedIn (your connections), Google Contacts and Outlook, and contact cards (.vcf) from your phone or Mac, are recognised as they are.",
+    "recognisedSource": "Recognised: {{source}}. The useful columns are filled in; the others are left out.",
+    "sources": {
+      "linkedin": "LinkedIn connections export",
+      "google": "Google Contacts export",
+      "outlook": "Outlook contacts export",
+      "vcard": "contact cards (.vcf)"
     }
   },
   "storage": {
