@@ -20,7 +20,7 @@ export function Toaster() {
         <div
           key={toast.id}
           role={toast.tone === 'error' ? 'alert' : 'status'}
-          className={`pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-lg px-4 py-3 text-sm shadow-lg ${TONES[toast.tone]}`}
+          className={`toast-in pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-lg px-4 py-3 text-sm shadow-lg ${TONES[toast.tone]}`}
         >
           <span className="flex-1">{toast.message}</span>
           {toast.undo && (

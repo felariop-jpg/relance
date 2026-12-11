@@ -686,3 +686,38 @@ README notes that swapping models is a one-line change.
   fixed to an April morning so Due now has people in it; the key check was answered
   locally, so no key was used.
 
+### More motion, cursor, 80% website (owner request, Dec 2026)
+- **Live art** (`src/site/LiveArt.tsx`): the hero and closing pictures are a soft glow
+  image (`public/art/<name>-glow.jpg`) plus the characters drawn on two canvases from
+  `src/site/art/<name>-grid.json`, both made by the render script (`hero_live.py`, from
+  the original hero script). The characters decode into place, the letter types itself
+  out with a cursor, the field shimmers with lookalike characters of the same weight and
+  the odd spark flares. The grid is bundled (dynamic import), never fetched: the guard
+  test forbids `fetch`. Pauses off screen; reduced motion draws the finished frame; if
+  anything fails the old still image (`hero.jpg`, `cta.jpg`) is shown. On screens under
+  640 px the letter is centred so its words aren't cut. The hero drifts with the mouse.
+- **The three steps are a film** (`src/site/Film.tsx`): Due → Draft → Review play by
+  themselves when in view, each panel drawn from one clock (seconds into the step), with
+  a progress line under the tab and a Play/Pause button. Reduced motion: no autoplay,
+  each panel's finished frame. It reuses existing strings (welcome preview, review
+  labels) so only Play/Pause are new.
+- **Website reveals work in every browser**: `.reveal` (whole section) and `.stagger`
+  (children one after another) get `.shown` from an IntersectionObserver in `Site.tsx`;
+  the hidden start state only applies under `.js-reveal`, set by that same effect, so
+  nothing stays invisible without it. Bars inside grow once shown. Metric numbers decode
+  (`Decode.tsx`, real text for screen readers). Small cards lift on hover (`LIFT`,
+  using `translate`, which doesn't fight the `transform` keyframes).
+- **App motion** stays calm and never moves an ancestor of a fixed element: the tab
+  underline slides between tabs (`useNavIndicator` in App.tsx, measured from the link),
+  count badges bump when they change, dialogs and toasts ease in, lists fade in one after
+  another (`fade-list`; opacity only where the tour measures rows and cards, `rise-list`
+  for Overview tiles), Overview numbers count up (`CountUp` rewrites only its own text
+  node, so tests and screen readers see the real value), drafts being written shimmer,
+  and a finished draft fades in. All under `prefers-reduced-motion: no-preference`.
+- **Hand cursor**: Tailwind v4 dropped `cursor: pointer` on buttons; a base rule in
+  index.css restores it for buttons, summaries, selects, checkboxes, radios and their
+  labels (disabled ones keep the arrow).
+- **The website is drawn at 80% from 1024 px up** (`.site-zoom`, CSS `zoom`), the way
+  the owner preferred it with browser zoom at 80%. Viewport heights inside it divide by
+  `--site-z` so the hero still fills the screen. Phones and the app are unchanged.
+

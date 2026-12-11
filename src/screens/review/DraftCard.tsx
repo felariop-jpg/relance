@@ -133,9 +133,9 @@ export const DraftCard = forwardRef<
             <span className="h-3 w-3 animate-pulse rounded-full bg-accent-600" />
             {t('review.writing')}
           </p>
-          <div className="h-3 w-2/3 animate-pulse rounded bg-stone-200" />
-          <div className="h-3 w-full animate-pulse rounded bg-stone-200" />
-          <div className="h-3 w-5/6 animate-pulse rounded bg-stone-200" />
+          <div className="shimmer h-3 w-2/3 rounded bg-stone-200" />
+          <div className="shimmer h-3 w-full rounded bg-stone-200" />
+          <div className="shimmer h-3 w-5/6 rounded bg-stone-200" />
         </div>
       ) : draft.status === 'failed' ? (
         <div className="px-4 py-4">
@@ -155,7 +155,7 @@ export const DraftCard = forwardRef<
           </Banner>
         </div>
       ) : (
-      <div className="space-y-3 px-4 py-3">
+      <div className="fade-in space-y-3 px-4 py-3">
         <Personalization draft={draft} />
 
         <div>
@@ -226,7 +226,7 @@ export const DraftCard = forwardRef<
           className="min-h-11 sm:min-h-0"
           onClick={() => void setDraftStatus([draft.id], approved ? 'generated' : 'approved')}
         >
-          <CheckIcon />
+          <CheckIcon key={approved ? 'on' : 'off'} className={approved ? 'pop' : undefined} />
           {approved ? t('review.approved') : t('review.approve')}
         </Button>
         <Button

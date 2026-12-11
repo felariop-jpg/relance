@@ -1033,7 +1033,9 @@
         "export1": "Fichiers e-mail (.eml)",
         "export1Hint": "s’ouvrent dans Outlook, Apple Mail ou Thunderbird comme nouveaux e-mails",
         "export2": "CSV pour Brevo",
-        "export3": "Exporter 3 e-mails"
+        "export3": "Exporter 3 e-mails",
+        "play": "Lecture",
+        "pause": "Pause"
       },
       "bento": {
         "title": "Pensé pour tout ce qui rate dans une relance.",

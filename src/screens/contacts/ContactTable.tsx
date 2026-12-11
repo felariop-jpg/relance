@@ -121,7 +121,7 @@ export function ContactTable({
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="fade-list">
           {contacts.map((c) => {
             const name = contactName(c);
             const isSelected = selected.has(c.id);

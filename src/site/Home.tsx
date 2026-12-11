@@ -1,22 +1,25 @@
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { href } from '../nav';
-import { artUrl, DRAFT_ROWS, DUE_ROWS, TEMPLATE_IDS, TOOLS } from './mock';
-import { Bullets, ButtonLink, CARD, Chip, FreeLine, GREEN, ORANGE, ROW, SectionTitle, SiteHeader, Window, WRAP } from './parts';
+import { Decode } from './Decode';
+import { StepsFilm } from './Film';
+import { LiveArt } from './LiveArt';
+import { DUE_ROWS, TEMPLATE_IDS, TOOLS } from './mock';
+import { ButtonLink, CARD, Chip, LIFT, FreeLine, GREEN, ORANGE, SectionTitle, SiteHeader, Window, WRAP } from './parts';
 
-const STATUS_DOT = { new: ORANGE, approved: GREEN, exported: '#999', notPersonal: '#fff' } as const;
+const HERO_POS: [number, number] = [62, 12];
+const CTA_POS: [number, number] = [50, 50];
+
 
 export function Home() {
   const { t } = useTranslation();
   return (
     <>
       {/* Hero: one screen, the ASCII letter settling behind the headline. */}
-      <div className="relative h-svh max-h-[1000px] min-h-[640px] overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="settle absolute inset-0 bg-cover bg-[position:62%_12%]"
-          style={{ backgroundImage: `url(${artUrl('hero.jpg')})` }}
-        />
+      <div className="relative h-[calc(100svh/var(--site-z))] max-h-[1250px] min-h-[640px] overflow-hidden">
+        <div className="settle absolute inset-0">
+          <LiveArt name="hero" position={HERO_POS} parallax fallback="hero.jpg" />
+        </div>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.76)_0%,rgba(0,0,0,0)_93.785%)]" />
         <SiteHeader overlay />
         <div className="seq absolute inset-x-6 bottom-[120px] z-[2] sm:inset-x-14">
@@ -36,7 +39,7 @@ export function Home() {
       </div>
 
       <DueSection />
-      <StepsSection />
+      <StepsFilm />
       <BentoSection />
       <SheetSection />
       <Metrics
@@ -50,11 +53,9 @@ export function Home() {
 
       {/* Closing: the same art, settling as it scrolls in. */}
       <div className="relative h-[640px] overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="settle-on-scroll absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${artUrl('cta.jpg')})` }}
-        />
+        <div className="settle-on-scroll absolute inset-0">
+          <LiveArt name="cta" position={CTA_POS} startWhenVisible fallback="cta.jpg" />
+        </div>
         <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.76)_0%,rgba(0,0,0,0)_93.785%)]" />
         <div className="reveal absolute inset-x-6 bottom-[110px] sm:inset-x-14">
           <h2 className="max-w-[700px] font-display text-[32px] leading-none font-medium tracking-[-1px] text-[#fff] sm:text-[60px]">
@@ -121,7 +122,7 @@ function DueSection() {
                       <th className="w-20 pb-3.5 text-right font-normal uppercase">{t('site.home.due.days')}</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="stagger">
                     {DUE_ROWS.map((row) => (
                       <tr key={row.handle} className={`h-9 border-t border-[#fff]/[0.08] ${row.focus ? 'bg-[#ff6b45]/[0.07]' : ''}`}>
                         <td className="text-[#fff]">{row.handle}</td>
@@ -154,117 +155,6 @@ function DueSection() {
   );
 }
 
-type Step = 'due' | 'draft' | 'review';
-
-function StepsSection() {
-  const { t } = useTranslation();
-  const [step, setStep] = useState<Step>('draft');
-  const steps: Step[] = ['due', 'draft', 'review'];
-  return (
-    <section className="py-30">
-      <div className={`${WRAP} reveal flex flex-col items-center`}>
-        <SectionTitle center>{t('site.home.steps.title')}</SectionTitle>
-        <p className="mt-5 max-w-[620px] text-center text-lg leading-[27px] text-[#999]">{t('site.home.steps.sub')}</p>
-        <div role="group" aria-label={t('site.home.steps.tabs')} className="mt-10 flex gap-0.5 rounded bg-[#1f1f1f] p-[3px] font-display text-[15px]">
-          {steps.map((s) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={step === s}
-              onClick={() => setStep(s)}
-              className="rounded-[3px] px-6 py-2 text-[#999] transition-colors hover:text-[#fff] aria-pressed:bg-[#000] aria-pressed:text-[#fff] aria-pressed:shadow-[0_0_0_1px_rgba(255,255,255,0.145)]"
-            >
-              {t(`site.home.steps.${s}.tab`)}
-            </button>
-          ))}
-        </div>
-        <div className={`${CARD} mt-12 flex w-full flex-wrap overflow-hidden`}>
-          <div key={step} className="seq flex min-w-0 flex-[1_1_340px] flex-col justify-center border-[#fff]/10 p-12 md:border-r">
-            <h3 className="text-xl leading-[30px] font-medium text-[#fff]">{t(`site.home.steps.${step}.title`)}</h3>
-            <p className="mt-2.5 text-sm leading-[21px] text-[#999]">{t(`site.home.steps.${step}.text`)}</p>
-            <Bullets items={[t(`site.home.steps.${step}.b1`), t(`site.home.steps.${step}.b2`), t(`site.home.steps.${step}.b3`)]} />
-          </div>
-          <div className="min-w-0 flex-[2_1_520px] overflow-x-auto p-6">
-            {step === 'draft' && <DraftTable />}
-            {step === 'due' && <DueRule />}
-            {step === 'review' && <ExportOptions />}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DraftTable() {
-  const { t } = useTranslation();
-  return (
-    <table className="w-full min-w-[520px] border-collapse font-mono text-[13px]">
-      <thead>
-        <tr className="border-b border-[#fff]/10 text-xs text-[#999]">
-          <th className="w-36 py-2.5 pb-4 text-left font-normal uppercase">{t('site.home.steps.col.contact')}</th>
-          <th className="py-2.5 pb-4 text-left font-normal uppercase">{t('site.home.steps.col.notes')}</th>
-          <th className="w-14 py-2.5 pb-4 text-left font-normal uppercase">{t('site.home.steps.col.lang')}</th>
-          <th className="w-32 py-2.5 pb-4 text-right font-normal uppercase">{t('site.home.steps.col.status')}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {DRAFT_ROWS.map((row) => (
-          <tr key={row.handle} className="h-[54px] border-b border-[#fff]/[0.08] transition-colors hover:bg-[#fff]/[0.035]">
-            <td className="text-[#999]">{row.handle}</td>
-            <td className={row.note ? 'text-[#fff]' : 'text-[#666]'}>{row.note ? t(`site.home.steps.${row.note}`) : t('site.home.steps.noNotes')}</td>
-            <td className="text-[#999]">{row.lang}</td>
-            <td className="text-right">
-              <Chip mono dot={STATUS_DOT[row.status]}>
-                {t(`site.home.steps.s.${row.status}`)}
-              </Chip>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-function DueRule() {
-  const { t } = useTranslation();
-  return (
-    <div className="font-mono text-[13px]">
-      <p className="border-b border-[#fff]/10 py-2.5 pb-4 text-xs text-[#999]">{t('site.home.steps.rule')}</p>
-      {DUE_ROWS.slice(0, 6).map((row) => (
-        <div key={row.handle} className={`${ROW} h-[54px] gap-4`}>
-          <span className="w-40 text-[#fff]">{row.handle}</span>
-          <span className="flex-1 text-[#999]">{row.lang}</span>
-          <span className="text-[#ededed]">{row.days === null ? t('site.home.due.never') : t('site.home.due.daysValue', { n: row.days })}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function ExportOptions() {
-  const { t } = useTranslation();
-  const option = (title: string, hint: string, on: boolean) => (
-    <div className={`flex items-start gap-3.5 p-4 ${on ? 'bg-[#161616] shadow-[0_0_0_1px_rgba(255,255,255,0.2)]' : 'shadow-[0_0_0_1px_rgba(255,255,255,0.08)]'}`}>
-      <span aria-hidden="true" className={`mt-1 flex h-3.5 w-3.5 shrink-0 items-center justify-center ${on ? 'shadow-[inset_0_0_0_1px_#fff]' : 'shadow-[inset_0_0_0_1px_#555]'}`}>
-        {on && <span className="h-1.5 w-1.5 bg-[#fff]" />}
-      </span>
-      <div>
-        <p className="text-[15px] text-[#fff]">{title}</p>
-        <p className="mt-1 font-mono text-xs text-[#999]">{hint}</p>
-      </div>
-    </div>
-  );
-  return (
-    <div className="flex flex-col gap-2.5 p-2">
-      {option(t('site.home.steps.export1'), t('site.home.steps.export1Hint'), true)}
-      {option(t('site.home.steps.export2'), t('site.how.s4.brevoHint'), false)}
-      <div className="mt-3 flex justify-end">
-        <span className="bg-[#fff] px-4 py-2.5 font-display text-[15px] text-[#121212]">{t('site.home.steps.export3')}</span>
-      </div>
-    </div>
-  );
-}
-
 function BentoSection() {
   const { t } = useTranslation();
   const inner = 'rounded-lg bg-[#161616] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] font-mono text-xs';
@@ -281,7 +171,7 @@ function BentoSection() {
     [t('site.home.bento.c2.mixed'), '0', 0, '#999'],
   ];
   const card = (title: string, text: string, visual: ReactNode) => (
-    <div className={`${CARD} min-w-0 flex-[1_1_320px] p-6 pb-10`}>
+    <div className={`${CARD} ${LIFT} min-w-0 flex-[1_1_320px] p-6 pb-10`}>
       {visual}
       <h3 className="mt-7 text-lg font-medium text-[#fff]">{title}</h3>
       <p className="mt-2.5 text-[15px] leading-[21px] text-[#999]">{text}</p>
@@ -293,7 +183,7 @@ function BentoSection() {
         <div className="mx-auto max-w-[820px]">
           <SectionTitle center>{t('site.home.bento.title')}</SectionTitle>
         </div>
-        <div className="mt-16 flex flex-wrap gap-[22px]">
+        <div className="stagger mt-16 flex flex-wrap gap-[22px]">
           {card(
             t('site.home.bento.c1.title'),
             t('site.home.bento.c1.text'),
@@ -418,7 +308,7 @@ function SheetSection() {
             <div className="border-l-2 border-[#ff6b45] bg-[#ff6b45]/[0.06] px-[30px] text-[#ededed]">{t('site.home.sheet.comment')}</div>
           </div>
         </div>
-        <div className="mt-8 flex max-w-[820px] flex-wrap justify-center gap-2 font-display text-[13px] text-[#999]">
+        <div className="stagger mt-8 flex max-w-[820px] flex-wrap justify-center gap-2 font-display text-[13px] text-[#999]">
           {TOOLS.map((tool) => (
             <span key={tool} className="rounded-full bg-[#1f1f1f] px-3 py-1.5">
               {tool}
@@ -434,11 +324,11 @@ export function Metrics({ cells }: { cells: [string, string, string][] }) {
   return (
     <section className="py-30">
       <div className={`${WRAP} reveal`}>
-        <div className={`${CARD} flex flex-wrap overflow-hidden`}>
+        <div className={`${CARD} stagger flex flex-wrap overflow-hidden`}>
           {cells.map(([n, unit, label], i) => (
             <div key={label} className={`flex-[1_1_240px] p-12 ${i < cells.length - 1 ? 'shadow-[1px_0_0_rgba(255,255,255,0.1)]' : ''}`}>
               <p className="text-[56px] leading-none tracking-[-3.36px] text-[#ededed]">
-                {n}
+                <Decode text={n} />
                 <span className="ml-1.5 font-mono text-lg tracking-normal text-[#999]">{unit}</span>
               </p>
               <p className="mt-3.5 text-sm leading-[21px] text-[#999]">{label}</p>

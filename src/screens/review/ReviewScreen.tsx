@@ -260,7 +260,7 @@ export function ReviewScreen() {
           {visible.length === 0 ? (
             <p className="py-10 text-center text-stone-600">{t('review.emptyFilter')}</p>
           ) : (
-            <div className="space-y-4">
+            <div className="fade-list space-y-4">
               {visible.map((d) => (
                 <DraftCard
                   key={d.id}

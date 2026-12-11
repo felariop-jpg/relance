@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { href, routeParams, useHash } from '../nav';
 import { Metrics } from './Home';
 import { artUrl, LINKEDIN_URL } from './mock';
-import { Bullets, ButtonLink, CARD, Chip, FinalCta, GREEN, ORANGE, PageHero, pageKeys, ROW, SectionTitle, Window, WRAP } from './parts';
+import { Bullets, ButtonLink, CARD, Chip, FinalCta, GREEN, LIFT, ORANGE, PageHero, pageKeys, ROW, SectionTitle, Window, WRAP } from './parts';
 
 const MUTED = 'text-[17px] leading-[26px] text-[#999]';
 
@@ -73,7 +73,7 @@ export function HowItWorks() {
                 <th className={`${HEAD} text-right`}>{k('s1.status')}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="stagger">
               {maps.map(([col, field, found]) => (
                 <tr key={col} className="h-11 border-b border-[#fff]/[0.08]">
                   <td className="text-[#fff]">{col}</td>
@@ -105,7 +105,7 @@ export function HowItWorks() {
                   <th className={`${HEAD} text-right`}>{k('s2.due')}</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="stagger">
                 {schedules.map(([name, month, who, gap, due, hl]) => (
                   <tr key={name} className={`h-11 border-b border-[#fff]/[0.08] ${hl ? 'bg-[#ff6b45]/[0.07]' : ''}`}>
                     <td className="text-[#fff]">{name}</td>
@@ -235,9 +235,9 @@ export function Privacy() {
     <>
       <PageHeroFrom page="privacy" />
       <section className="pb-28">
-        <div className={`${WRAP} flex flex-wrap gap-[22px]`}>
+        <div className={`${WRAP} stagger flex flex-wrap gap-[22px]`}>
           {(['p1', 'p2', 'p3'] as const).map((p, i) => (
-            <div key={p} className={`${CARD} reveal min-w-0 flex-[1_1_300px] p-8`}>
+            <div key={p} className={`${CARD} ${LIFT} min-w-0 flex-[1_1_300px] p-8`}>
               <p className="font-mono text-[13px] text-[#ff6b45]">{`0${i + 1}`}</p>
               <h3 className="mt-7 text-xl leading-[26px] font-medium text-[#fff]">{k(`${p}.title`)}</h3>
               <p className="mt-2.5 text-[15px] leading-[22px] text-[#999]">{k(`${p}.text`)}</p>
@@ -261,7 +261,7 @@ export function Privacy() {
                   <th className={`${HEAD} w-32 text-right`}>{k('col.off')}</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="stagger">
                 {fields.map(([f, sent]) => (
                   <tr key={f} className="h-12 border-b border-[#fff]/[0.08] last:border-0">
                     <td className={sent ? 'text-[#fff]' : 'text-[#ededed]'}>{k(`f.${f}`)}</td>
@@ -340,7 +340,7 @@ export function Guide() {
     contacts: (
       <>
         <P>{k('contacts.p')}</P>
-        <div className={`${CARD} mt-5 px-5 py-1.5 font-mono text-[13px]`}>
+        <div className={`${CARD} stagger mt-5 px-5 py-1.5 font-mono text-[13px]`}>
           {['t1', 't2', 't3', 't4'].map((tip, i) => (
             <div key={tip} className={`flex gap-3.5 py-2.5 ${i < 3 ? 'border-b border-[#fff]/[0.08]' : ''}`}>
               <span aria-hidden="true" className="text-[#62c073]">
@@ -375,7 +375,7 @@ export function Guide() {
                 <th className={`${HEAD} text-right`}>{k('templates.col.gap')}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody className="stagger">
               {templates.map(([name, month, who, gap]) => (
                 <tr key={name} className="h-11 border-b border-[#fff]/[0.08] last:border-0">
                   <td className="text-[#fff]">{name}</td>
@@ -393,7 +393,7 @@ export function Guide() {
     export: <P>{k('export.p')}</P>,
     backup: <P>{k('backup.p')}</P>,
     faq: (
-      <div className={`${CARD} mt-5 px-6 py-1`}>
+      <div className={`${CARD} stagger mt-5 px-6 py-1`}>
         {[1, 2, 3, 4, 5].map((n) => (
           <div key={n} className={`py-[18px] ${n < 5 ? 'border-b border-[#fff]/[0.08]' : ''}`}>
             <p className="font-medium text-[#fff]">{k(`faq.q${n}`)}</p>
@@ -485,7 +485,7 @@ export function About() {
             <SectionTitle size="md">{k('timeline.title')}</SectionTitle>
             <p className={`mt-4 ${MUTED}`}>{k('timeline.sub')}</p>
           </div>
-          <ol className={`${CARD} min-w-0 flex-[1.5_1_520px] px-7 py-2 font-mono text-[13px]`}>
+          <ol className={`${CARD} stagger min-w-0 flex-[1.5_1_520px] px-7 py-2 font-mono text-[13px]`}>
             {[1, 2, 3, 4, 5].map((n) => (
               <li key={n} className={`${ROW} min-h-14 gap-6 ${n === 5 ? 'border-0' : ''}`}>
                 <span className={`w-28 shrink-0 ${n === 5 ? 'text-[#ff6b45]' : 'text-[#999]'}`}>{k(`timeline.d${n}`)}</span>

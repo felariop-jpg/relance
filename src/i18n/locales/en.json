@@ -990,7 +990,9 @@
         "export1": "Email files (.eml)",
         "export1Hint": "open in Outlook, Apple Mail or Thunderbird as new emails",
         "export2": "CSV for Brevo",
-        "export3": "Export 3 emails"
+        "export3": "Export 3 emails",
+        "play": "Play",
+        "pause": "Pause"
       },
       "bento": {
         "title": "Built for the ways follow‑ups go wrong.",

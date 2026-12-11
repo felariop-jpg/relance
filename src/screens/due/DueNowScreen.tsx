@@ -171,7 +171,7 @@ export function DueNowScreen() {
                     <p className="text-sm text-stone-600">{ruleText(g.rule, g.appliesTo, locale, t)}</p>
                   </div>
                 </header>
-                <ul className="divide-y divide-stone-100">
+                <ul className="fade-list divide-y divide-stone-100">
                   {g.entries.map((e) => {
                     const key = keyOf(e.contact.id, g.family.family);
                     const name = contactName(e.contact);
@@ -299,7 +299,7 @@ export function DueNowScreen() {
               <h2 id="due-upcoming" className="text-sm font-semibold tracking-wide text-stone-600 uppercase">
                 {t('due.upcoming')}
               </h2>
-              <ul className="space-y-2">
+              <ul className="rise-list space-y-2">
                 {comingUp.map((u) => (
                   <li key={u.family.family} className="rounded-xl border border-stone-200 bg-white px-4 py-3">
                     <div className="flex items-baseline justify-between gap-3">
