@@ -24,13 +24,13 @@ Relance se connecte à **un seul** service : l'IA Claude, de l'entreprise Anthro
 - son **entreprise**
 - son **pays**
 - la **langue** de l'e-mail
-- le **type** de contact (client, prospect ou piste)
+- le **groupe** du contact (par exemple client, prospect ou piste, ou le nom que vous avez donné au groupe dans les Réglages)
 - le **travail réalisé ensemble**
 - vos **notes** sur la personne
 - le **lieu de rencontre**, s'il est renseigné (l'e-mail « Suite à une rencontre » en parle)
 - ce qui est **resté en suspens**, s'il est renseigné (l'e-mail « Reprendre contact » en parle)
 
-Sont aussi envoyés : pour les brouillons en français uniquement, l'accord grammatical choisi pour vous (Réglages → Vos informations ; « neutre » par défaut) ; le but et le texte du modèle, les e-mails d'exemple collés dans « Votre style d'écriture » (s'il y en a), et la consigne que vous tapez quand vous réécrivez un brouillon.
+Sont aussi envoyés : pour les brouillons en français, espagnol, italien et portugais uniquement, l'accord grammatical choisi pour vous (Réglages → Vos informations ; « neutre » par défaut) ; le but et le texte du modèle, les e-mails d'exemple collés dans « Votre style d'écriture » (s'il y en a), et la consigne que vous tapez quand vous réécrivez un brouillon.
 
 **Jamais envoyé à l'IA :**
 
@@ -54,6 +54,14 @@ Quand vous importez un tableur dont Relance ne reconnaît pas les colonnes, il p
 Avant que vous cliquiez, **« Ce qui sera envoyé à l'IA »** montre la demande exacte. La réponse de l'IA remplit seulement les choix de colonnes : vous vérifiez chaque colonne et cliquez vous-même sur **Importer**.
 
 C'est le navigateur lui-même qui garantit cela : Relance lui indique qu'il ne peut se connecter qu'à lui-même et à Anthropic, et le navigateur bloque tout le reste.
+
+### Écrire avec votre propre chat IA (facultatif)
+
+Quand vous choisissez **Les écrire dans mon propre chat IA (gratuit)**, Relance n'envoie rien lui-même. Il vous montre un texte à copier, qui contient les informations listées ci-dessus pour chaque personne, et rien de la liste « Jamais envoyé à l'IA ». Vous le collez dans l'application de chat de votre choix : ce sont alors ses propres conditions qui s'appliquent, pas celles de l'API d'Anthropic. Certaines applications de chat utilisent les conversations pour entraîner leur IA, sauf si vous le désactivez dans leurs réglages.
+
+### Ouvrir un brouillon dans votre messagerie
+
+**Ouvrir dans ma messagerie** place l'adresse du destinataire, l'objet et le texte dans un lien, puis l'ouvre. Avec **Mon logiciel de messagerie**, le lien va vers la messagerie installée sur votre ordinateur. Avec **Gmail** ou **Outlook**, il ouvre leur site dans un nouvel onglet, où vous êtes connecté à votre propre compte. Rien ne part avant votre clic, et l'e-mail n'est envoyé que lorsque vous cliquez sur Envoyer dans votre messagerie.
 
 ## Comment le vérifier vous-même
 
@@ -94,3 +102,4 @@ Si Relance est ouvert dans deux onglets ou fenêtres du même navigateur, les de
 - L'association des colonnes est construite par `buildMappingRequest` (`src/ai/mapColumns.ts`), elle aussi à partir d'une liste autorisée : numéro de colonne, nom de colonne et forme des valeurs calculée localement. Des tests mettent des valeurs témoins dans chaque cellule et vérifient qu'aucune d'elles, ni aucune adresse e-mail, nom ou numéro de téléphone, n'apparaît dans la demande.
 - La version publiée impose une Content-Security-Policy avec `connect-src 'self' https://api.anthropic.com`.
 - Relance ne contient aucun code capable d'envoyer un e-mail, et un test échoue si quelqu'un en ajoute.
+- **Ouvrir dans ma messagerie** construit des liens `mailto:` et des liens de rédaction webmail dans `src/export/compose.ts`, seul fichier autorisé à en contenir. Ce sont des liens sur lesquels l'utilisateur clique, pas des connexions établies par l'application ; un test vérifie que ce fichier ne nomme aucun autre hôte et ne fait aucun appel réseau.

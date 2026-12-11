@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../../components/Banner';
 import { ArrowUpRight, LogoMark } from '../../components/icons';
-import { LANGUAGE_ENDONYMS, LANGUAGES } from '../../db/schema';
+import { LANGUAGE_ENDONYMS, UI_LANGUAGES } from '../../db/schema';
 import { updateSettings, useSettings } from '../../db/settings';
 import { loadSampleContacts } from '../../lib/sample';
+import { USE_CASES } from '../../db/packs';
+import { chooseUseCase } from '../../db/templates';
 import { href } from '../../nav';
 import { rememberExamples, writeExampleDrafts } from '../../tour/tourState';
 import { artUrl, SAMPLE } from '../../site/mock';
@@ -52,7 +54,7 @@ export function FirstRun() {
             <span className="font-display text-xl font-medium">{t('app.name')}</span>
           </a>
           <div className="flex gap-0.5 bg-stone-100 p-0.5 text-sm">
-            {LANGUAGES.map((lang) => (
+            {UI_LANGUAGES.map((lang) => (
               <button
                 key={lang}
                 type="button"
@@ -75,13 +77,32 @@ export function FirstRun() {
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-stone-600">{t('firstRun.lead')}</p>
 
+            <fieldset className="mt-8">
+              <legend className="text-sm font-medium text-stone-900">{t('useCases.question')}</legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {USE_CASES.map((u) => (
+                  <button
+                    key={u}
+                    type="button"
+                    aria-pressed={settings.useCase === u}
+                    disabled={writing}
+                    onClick={() => void chooseUseCase(u, { fresh: true })}
+                    className="press rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm text-stone-700 hover:border-stone-500 hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 aria-pressed:border-stone-900 aria-pressed:bg-stone-900 aria-pressed:text-white"
+                  >
+                    {t(`useCases.${u}.name`)}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-2 text-sm text-stone-600">{t(`useCases.${settings.useCase ?? 'business'}.hint`)}</p>
+            </fieldset>
+
             {sampleError && (
               <div className="mt-5">
                 <Banner tone="error">{t('contacts.sampleError')}</Banner>
               </div>
             )}
 
-            <div className="mt-9 flex flex-col gap-3">
+            <div className="mt-8 flex flex-col gap-3">
               <button
                 type="button"
                 onClick={() => void showMe()}

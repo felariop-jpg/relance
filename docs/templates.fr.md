@@ -33,6 +33,8 @@ Relance propose ces mois :
 | Reprendre contact | février | prospects | 180 jours |
 | Suite à une rencontre | aucun | vous choisissez les contacts | |
 
+Ce sont les modèles de **Clients et prospects**. Si vous avez choisi un autre usage sur l'écran d'accueil ou dans **Réglages → À quoi sert Relance** (Réseau professionnel, Recherche d’emploi, Travail en indépendant ou Une association), Relance ajoute les modèles correspondants, par exemple prendre des nouvelles, remercier après un entretien ou remercier ses soutiens en fin d'année. Leurs mois sont eux aussi un point de départ.
+
 Ils ont été choisis comme valeurs par défaut raisonnables ; ce ne sont pas des recommandations. Le moment où vos contacts préparent leur budget, leurs périodes d'absence et le moment où un message est bienvenu dépendent de votre domaine et de votre pays. **Choisissez vos propres mois :** ouvrez **Réglages → Modèles**, cliquez sur **Modifier** à côté de chaque modèle, et changez **Quand est-il à envoyer ?**
 
 ## Comment le texte est utilisé

@@ -30,10 +30,24 @@ export function looksLikeSpreadsheet(fileName: string): boolean {
   return /\.(xlsx|xlsm|xls|numbers|ods)$/i.test(fileName);
 }
 
+const filled = (row: string[]) => row.filter((cell) => cell.trim() !== '').length;
+
+/**
+ * Some exports start with a few lines of notes before the column names
+ * (LinkedIn's connections file does). When the first rows hold a single cell
+ * and a later one, within the first ten, holds three or more, the table starts
+ * there.
+ */
+function skipPreamble(rows: string[][]): string[][] {
+  if (rows.length < 2 || filled(rows[0]) > 1) return rows;
+  const start = rows.slice(0, 10).findIndex((row) => filled(row) >= 3);
+  return start > 0 && rows.slice(0, start).every((row) => filled(row) <= 1) ? rows.slice(start) : rows;
+}
+
 /** Delimiter is auto-detected (comma, semicolon, tab). */
 export function parseCsvText(text: string, hasHeader: boolean): ParsedCsv {
   const parsed = Papa.parse<string[]>(text, { skipEmptyLines: 'greedy' });
-  const all = parsed.data.filter((row) => row.some((cell) => cell.trim() !== ''));
+  const all = skipPreamble(parsed.data.filter((row) => row.some((cell) => cell.trim() !== '')));
   const width = all.reduce((max, row) => Math.max(max, row.length), 0);
   const pad = (row: string[]) =>
     Array.from({ length: width }, (_, i) => (row[i] ?? '').trim());
@@ -87,8 +101,72 @@ function normalizeHeader(header: string): string {
   return fold(header).replace(/[_\-.:]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Exports from common tools, recognised by headings only they use. Their useful
+ * columns map automatically and every other column is left out, so the column
+ * screen can be skipped (the person can still adjust it).
+ */
+export const KNOWN_SOURCES = ['linkedin', 'google', 'outlook'] as const;
+export type KnownSource = (typeof KNOWN_SOURCES)[number];
+
+const SOURCE_COLUMNS: Record<KnownSource, { signature: string[]; columns: Record<string, ImportTarget> }> = {
+  linkedin: {
+    signature: ['first name', 'last name', 'connected on'],
+    columns: {
+      'first name': 'firstName',
+      'last name': 'lastName',
+      'email address': 'email',
+      company: 'company',
+      position: 'notes',
+    },
+  },
+  google: {
+    signature: ['e mail 1 value'],
+    columns: {
+      'first name': 'firstName',
+      'given name': 'firstName',
+      'last name': 'lastName',
+      'family name': 'lastName',
+      'e mail 1 value': 'email',
+      'phone 1 value': 'phone',
+      'organization name': 'company',
+      'organization 1 name': 'company',
+      notes: 'notes',
+      'address 1 country': 'country',
+    },
+  },
+  outlook: {
+    signature: ['e mail address', 'e mail 2 address'],
+    columns: {
+      'first name': 'firstName',
+      'last name': 'lastName',
+      'e mail address': 'email',
+      'mobile phone': 'phone',
+      company: 'company',
+      notes: 'notes',
+      'business country/region': 'country',
+      'business country region': 'country',
+    },
+  },
+};
+
+export function detectSource(headers: string[]): KnownSource | null {
+  const names = new Set(headers.map(normalizeHeader));
+  return KNOWN_SOURCES.find((source) => SOURCE_COLUMNS[source].signature.every((h) => names.has(h))) ?? null;
+}
+
 /** A starting suggestion only; the user confirms every column. */
 export function suggestMapping(headers: string[]): ColumnMapping {
+  const source = detectSource(headers);
+  if (source) {
+    const used = new Set<ImportTarget>();
+    return headers.map((header) => {
+      const target = SOURCE_COLUMNS[source].columns[normalizeHeader(header)];
+      if (!target || used.has(target)) return null;
+      used.add(target);
+      return target;
+    });
+  }
   const used = new Set<ImportTarget>();
   return headers.map((header) => {
     const h = normalizeHeader(header);
@@ -111,6 +189,7 @@ export function suggestMapping(headers: string[]): ColumnMapping {
  */
 export function isRecognisedFormat(headers: string[]): boolean {
   const mapping = suggestMapping(headers);
+  if (detectSource(headers)) return hasNameColumn(mapping);
   return headers.every((h, i) => !h.trim() || mapping[i] !== null) && hasNameColumn(mapping);
 }
 

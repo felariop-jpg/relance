@@ -1,3 +1,7 @@
+import { useGroupName } from '../../lib/groups';
+
+const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
+import { CountUp } from '../../components/CountUp';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,6 +45,7 @@ function Card({ title, children, className = '' }: { title: string; children: Re
 /** The starting page: what's left to set up, who's due, what's waiting. Local data only. */
 export function OverviewScreen() {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const settings = useSettings();
   const contacts = useLiveQuery(() => db.contacts.toArray(), []);
@@ -115,7 +120,7 @@ export function OverviewScreen() {
         <Card title={t('overview.setup.title')}>
           <p className="mb-2 text-sm text-stone-600">{t('overview.setup.progress', { done, total: SETUP_ITEMS.length })}</p>
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-            <div className="h-full rounded-full bg-stone-600" style={{ width: `${(done / SETUP_ITEMS.length) * 100}%` }} />
+            <div className="grow h-full rounded-full bg-stone-600" style={{ width: `${(done / SETUP_ITEMS.length) * 100}%` }} />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {SETUP_ITEMS.map((item) => {
@@ -149,12 +154,12 @@ export function OverviewScreen() {
 
       {contacts.length > 0 && (
         <>
-          <ul data-tour="overview" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <ul data-tour="overview" className="rise-list grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             <Tile label={t('overview.tiles.total')} value={counts.total} to={href('contacts')} />
             {CONTACT_TYPES.map((type) => (
               <Tile
                 key={type}
-                label={t(`overview.tiles.${type}`)}
+                label={capitalize(groupLabel(type, true))}
                 value={counts[type]}
                 share={counts.total ? counts[type] / counts.total : 0}
                 to={href('contacts', { type })}
@@ -174,7 +179,9 @@ export function OverviewScreen() {
             <Card title={t('overview.due.title')}>
               {data.due.people > 0 ? (
                 <>
-                  <p className="text-3xl font-semibold">{data.due.people}</p>
+                  <p className="text-3xl font-semibold tabular-nums">
+                    <CountUp value={data.due.people} />
+                  </p>
                   <p className="text-sm text-stone-600">{t('overview.due.people', { count: data.due.people })}</p>
                   <ul className="mt-2 space-y-1 text-sm">
                     {data.due.groups.map((g) => (
@@ -194,7 +201,7 @@ export function OverviewScreen() {
                     {t('due.nextTitle', { name: data.next.family.name, month: monthName(data.next.month, locale) })}
                   </span>{' '}
                   <span className="text-stone-600">
-                    {t('due.nextCount', { count: data.next.count })} {ruleText(data.next.rule, data.next.appliesTo, locale, t)}
+                    {t('due.nextCount', { count: data.next.count })} {ruleText(data.next.rule, data.next.appliesTo, locale, t, settings)}
                   </span>
                 </p>
               )}
@@ -208,11 +215,15 @@ export function OverviewScreen() {
               <dl className="grid grid-cols-2 gap-3">
                 <div>
                   <dt className="text-sm text-stone-600">{t('overview.drafts.toReview')}</dt>
-                  <dd className="text-3xl font-semibold tabular-nums">{data.drafts.toReview}</dd>
+                  <dd className="text-3xl font-semibold tabular-nums">
+                    <CountUp value={data.drafts.toReview} />
+                  </dd>
                 </div>
                 <div>
                   <dt className="text-sm text-stone-600">{t('overview.drafts.approved')}</dt>
-                  <dd className="text-3xl font-semibold tabular-nums">{data.drafts.approvedNotExported}</dd>
+                  <dd className="text-3xl font-semibold tabular-nums">
+                    <CountUp value={data.drafts.approvedNotExported} />
+                  </dd>
                 </div>
               </dl>
               <a href={href('review')} className={`${primary === 'review' ? primaryLink : secondaryLink} mt-4`}>
@@ -292,10 +303,10 @@ function Tile({
         className={`block h-full rounded-xl border bg-white p-4 hover:border-stone-500 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 ${warn ? 'border-amber-300' : 'border-stone-200'}`}
       >
         <span className="block text-sm text-stone-600">{label}</span>
-        <span className="block text-3xl font-semibold tabular-nums">{value}</span>
+        <CountUp value={value} className="block text-3xl font-semibold tabular-nums" />
         {share !== undefined && (
           <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-            <span className="block h-full rounded-full bg-stone-500" style={{ width: `${Math.round(share * 100)}%` }} />
+            <span className="grow block h-full rounded-full bg-stone-500" style={{ width: `${Math.round(share * 100)}%` }} />
           </span>
         )}
         {hint && <span className="mt-1 block text-xs text-stone-600">{hint}</span>}

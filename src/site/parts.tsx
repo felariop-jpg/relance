@@ -12,6 +12,8 @@ export const pageKeys = (t: TFunction, prefix: string) => (key: string) => t(`${
 
 export const WRAP = 'mx-auto w-full max-w-[1200px] px-6';
 export const CARD = 'rounded-xl bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,0.145)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.3)]';
+/** Small cards lift a little under the mouse. */
+export const LIFT = 'transition-[box-shadow,translate] duration-300 hover:-translate-y-1';
 export const MONO = 'font-mono';
 export const ROW = 'flex items-center border-b border-[#fff]/[0.08] transition-colors hover:bg-[#fff]/[0.035]';
 

@@ -1,8 +1,26 @@
-export const LANGUAGES = ['en', 'fr'] as const;
+/** Languages drafts can be written in. */
+export const LANGUAGES = ['en', 'fr', 'de', 'es', 'it', 'pt', 'nl'] as const;
 export type Lang = (typeof LANGUAGES)[number];
 
+/** Languages of the app's own screens, its guides and its templates. */
+export const UI_LANGUAGES = ['en', 'fr'] as const;
+export type UiLang = (typeof UI_LANGUAGES)[number];
+
+export const isUiLang = (lang: string): lang is UiLang => (UI_LANGUAGES as readonly string[]).includes(lang);
+
 /** Each language's name in itself, for language pickers (never translated). */
-export const LANGUAGE_ENDONYMS: Record<Lang, string> = { en: 'English', fr: 'Français' };
+export const LANGUAGE_ENDONYMS: Record<Lang, string> = {
+  en: 'English',
+  fr: 'Français',
+  de: 'Deutsch',
+  es: 'Español',
+  it: 'Italiano',
+  pt: 'Português',
+  nl: 'Nederlands',
+};
+
+/** Languages where words about the sender agree with their gender (« ravie », « encantada »). */
+export const GENDERED_LANGUAGES: readonly Lang[] = ['fr', 'es', 'it', 'pt'];
 
 export const CONTACT_TYPES = ['client', 'prospect', 'lead'] as const;
 export type ContactType = (typeof CONTACT_TYPES)[number];
@@ -34,6 +52,10 @@ export interface Contact {
    * updates the contact with the same ID. Never sent to the AI.
    */
   externalId: string;
+  /** YYYY-MM-DD: not suggested in Due now before this day. null = not paused. Never sent to the AI. */
+  pausedUntil: string | null;
+  /** Never suggested, and left out when writing to several people. Never sent to the AI. */
+  doNotContact: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -54,8 +76,8 @@ export const DRAFT_STATUSES = [
 ] as const;
 export type DraftStatus = (typeof DRAFT_STATUSES)[number];
 
-/** ai = written by the model; demo = canned example (no API key); template = template text only. */
-export type DraftSource = 'ai' | 'demo' | 'template';
+/** ai = written by the model; demo = canned example (no API key); template = template text only; chat = written in the person's own AI chat and pasted back. */
+export type DraftSource = 'ai' | 'demo' | 'template' | 'chat';
 
 export const DRAFT_ERROR_CODES = [
   'network',
@@ -112,7 +134,8 @@ export interface Template {
   /** Shared by the EN and FR versions of the same template. */
   family: string;
   name: string;
-  language: Lang;
+  /** Templates are written in the app's languages; drafts in other languages use the English version. */
+  language: UiLang;
   subject: string;
   body: string;
   /** The one job of this email, which no other template does. Sent to the model. */
@@ -163,7 +186,7 @@ export interface Settings {
   signature: string;
   calendlyLink: string;
   senderName: string;
-  uiLanguage: Lang;
+  uiLanguage: UiLang;
   /** Last step of language resolution. */
   defaultLanguage: Lang;
   /** ISO-2 country code → language. Empty by default. */
@@ -204,7 +227,16 @@ export interface Settings {
   tourExampleIds: string[];
   /** The app's colours: dark (the default) or light. Set by the header's switch. The website is always dark. */
   theme: Theme;
+  /** What Relance is used for: names the three contact groups and brings matching templates. */
+  useCase: UseCase;
+  /** The person's own names for the three groups, overriding the use's names. Empty = the use's name. */
+  typeLabels: Partial<Record<ContactType, string>>;
+  /** Uses whose templates have been added, so they are added once (a deleted one stays deleted). */
+  packsSeeded: UseCase[];
 }
+
+import type { UseCase } from './packs';
+export type { UseCase };
 
 export const THEMES = ['dark', 'light'] as const;
 export type Theme = (typeof THEMES)[number];

@@ -145,3 +145,10 @@ export const ArrowUpRight = (p: IconProps) => (
     <path d="M6 14L14 6M7.5 6H14v6.5" />
   </Icon>
 );
+
+export const CalendarIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="4.5" width="13" height="12" rx="1.5" />
+    <path d="M3.5 8.5h13M7 3v3M13 3v3" />
+  </Icon>
+);

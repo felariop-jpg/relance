@@ -1,9 +1,11 @@
+import { useGroupName } from '../../lib/groups';
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HelpTip } from '../../components/HelpTip';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { Field, inputClass } from '../../components/Field';
+import { Checkbox } from '../../components/Checkbox';
 import { TrashIcon } from '../../components/icons';
 import { Modal } from '../../components/Modal';
 import {
@@ -48,6 +50,7 @@ export function ContactForm({
   onDeleteRequest: (contact: Contact) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const id = useId();
   const initial = useMemo(() => (contact ? contactToInput(contact) : emptyContact()), [contact]);
   const [draft, setDraft] = useState<ContactInput>(initialDraft ?? initial);
@@ -256,7 +259,7 @@ export function ContactForm({
             >
               {CONTACT_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {t(`contactTypes.${type}`)}
+                  {groupLabel(type)}
                 </option>
               ))}
             </select>
@@ -334,6 +337,36 @@ export function ContactForm({
             aria-describedby={described('serviceHistory', true)}
           />
         </Field>
+
+        <fieldset className="rounded-lg border border-stone-200 p-4">
+          <legend className="px-1 text-sm font-medium">{t('form.hold.title')}</legend>
+          <p className="mb-3 text-sm text-stone-600">{t('form.hold.hint')}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field id={fid('pausedUntil')} label={t('fields.pausedUntil')} hint={t('form.hold.pausedHint')}>
+              <input
+                id={fid('pausedUntil')}
+                type="date"
+                className={inputClass}
+                min={todayIso()}
+                value={draft.pausedUntil ?? ''}
+                disabled={draft.doNotContact}
+                onChange={(e) => set('pausedUntil', e.target.value || null)}
+                aria-describedby={described('pausedUntil', true)}
+              />
+            </Field>
+            <label className="flex items-start gap-2.5 pt-7 text-sm">
+              <Checkbox
+                className="mt-0.5"
+                checked={draft.doNotContact}
+                onChange={(e) => set('doNotContact', e.target.checked)}
+              />
+              <span>
+                <span className="font-medium">{t('fields.doNotContact')}</span>
+                <span className="block text-stone-600">{t('form.hold.stopHint')}</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
       </form>
     </Modal>
   );

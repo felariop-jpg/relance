@@ -1,8 +1,8 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from './db/db';
-import { LANGUAGES } from './db/schema';
+import { UI_LANGUAGES } from './db/schema';
 import { updateSettings, useSettings, useSettingsLoaded } from './db/settings';
 import { FirstRun } from './screens/firstrun/FirstRun';
 import { entryRoute, href, isSiteRoute, ROUTES, useRoute } from './nav';
@@ -26,6 +26,52 @@ import { applyTheme, otherTheme } from './lib/theme';
 // The website loads on its own, so the app stays as light as before for people who go straight in.
 const Site = lazy(() => import('./site/Site').then((m) => ({ default: m.Site })));
 
+/**
+ * The orange line under the current tab slides to the new tab instead of
+ * jumping. It is measured from the link itself, so it follows count badges,
+ * the language and a wrapped row on phones.
+ */
+function useNavIndicator(key: string) {
+  const navList = useRef<HTMLUListElement>(null);
+  const navBar = useRef<HTMLSpanElement>(null);
+  const placed = useRef(false);
+  useLayoutEffect(() => {
+    const list = navList.current;
+    const bar = navBar.current;
+    if (!list || !bar) {
+      placed.current = false;
+      return;
+    }
+    const motion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    const place = (animate: boolean) => {
+      const link = list.querySelector<HTMLElement>('a[aria-current="page"]');
+      if (!link) {
+        bar.style.opacity = '0';
+        return;
+      }
+      bar.style.transition = animate ? 'left 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), top 0.4s' : 'none';
+      bar.style.left = `${link.offsetLeft}px`;
+      bar.style.width = `${link.offsetWidth}px`;
+      bar.style.top = `${link.offsetTop + link.offsetHeight - 2}px`;
+      bar.style.opacity = '1';
+    };
+    place(placed.current && motion);
+    placed.current = true;
+    if (typeof ResizeObserver === 'undefined') return;
+    let first = true; // a ResizeObserver reports once as soon as it starts
+    const ro = new ResizeObserver(() => {
+      if (first) {
+        first = false;
+        return;
+      }
+      place(false);
+    });
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, [key]);
+  return { navList, navBar };
+}
+
 export function App() {
   const { t, i18n } = useTranslation();
   const settings = useSettings();
@@ -36,6 +82,7 @@ export function App() {
   const contactCount = useLiveQuery(() => db.contacts.count(), []);
   const hasKey = settings.apiKey.trim() !== '';
   const onSite = isSiteRoute(route);
+  const { navList, navBar } = useNavIndicator(`${route}|${i18n.language}|${ROUTES.map((r) => counts[r]).join(',')}|${onSite}`);
 
   // No route yet (a plain visit): anyone who uses Relance goes into the app, a first-time visitor sees the website.
   useEffect(() => {
@@ -89,17 +136,17 @@ export function App() {
             <span className="font-display text-lg font-medium">{t('app.name')}</span>
           </a>
           <nav aria-label={t('nav.label')} className="order-last w-full self-stretch sm:order-none sm:w-auto">
-            <ul className="flex h-full flex-wrap justify-between gap-x-3 sm:justify-start sm:gap-x-7">
+            <ul ref={navList} className="relative flex h-full flex-wrap justify-between gap-x-3 sm:justify-start sm:gap-x-7">
               {ROUTES.map((r) => (
                 <li key={r} className="flex">
                   <a
                     href={href(r)}
                     aria-current={route === r ? 'page' : undefined}
-                    className="flex items-center gap-1.5 py-3 text-[13px] whitespace-nowrap text-stone-600 transition-colors sm:gap-2 sm:text-sm outline-none hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:text-stone-950 aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-signal)]"
+                    className="flex items-center gap-1.5 py-3 text-[13px] whitespace-nowrap text-stone-600 transition-colors sm:gap-2 sm:text-sm outline-none hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:text-stone-950"
                   >
                     {t(`nav.${r}`)}
                     {counts[r] > 0 && (
-                      <span className="rounded-full bg-stone-200 px-1.5 py-px font-mono text-[11px] text-stone-900">
+                      <span key={counts[r]} className="bump rounded-full bg-stone-200 px-1.5 py-px font-mono text-[11px] text-stone-900">
                         <span className="sr-only">{' '}</span>
                         {counts[r]}
                       </span>
@@ -107,6 +154,11 @@ export function App() {
                   </a>
                 </li>
               ))}
+              <span
+                ref={navBar}
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 left-0 h-0.5 w-0 bg-signal opacity-0"
+              />
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-2 py-3">
@@ -132,7 +184,7 @@ export function App() {
               aria-label={t('header.uiLanguage')}
               className="flex border border-stone-300 p-0.5 font-mono text-xs"
             >
-              {LANGUAGES.map((lang) => (
+              {UI_LANGUAGES.map((lang) => (
                 <button
                   key={lang}
                   type="button"

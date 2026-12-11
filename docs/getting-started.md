@@ -7,8 +7,8 @@ This guide takes you from nothing to your first follow-up emails. It takes about
 ## Before you start
 
 - A computer with a recent web browser: Chrome, Edge, Firefox or Safari.
-- Your contacts in a spreadsheet (Excel, Numbers or Google Sheets), if you have one. You can also add contacts one by one.
-- Optional: an Anthropic API key, for AI-written drafts. The guide [Getting an API key](api-key.md) explains how. You can start without one.
+- Your contacts in a spreadsheet (Excel, Numbers or Google Sheets), if you have one. An export from LinkedIn, Google Contacts or Outlook, or contact cards (.vcf) from your phone, work too. You can also add contacts one by one.
+- Optional: an AI to write the drafts. The AI chat you already use (Claude, ChatGPT or another) works, for free. For one-click drafts, add an Anthropic API key: the guide [Getting an API key](api-key.md) explains how. You can start without either.
 
 ## Part 1: Open Relance
 
@@ -25,13 +25,15 @@ This guide takes you from nothing to your first follow-up emails. It takes about
 
 ## Part 2: Choose how to start
 
-The welcome screen has three choices.
+At the top of the welcome screen, Relance asks **What are your follow-ups for?** Pick the closest: **Clients and customers**, **Networking**, **Job search**, **Freelance work** or **A non-profit**. This names your three groups of contacts (for networking: close contacts, contacts and new connections) and adds templates that fit. You can change it later, or rename the groups in your own words, in **Settings → What Relance is for**.
+
+Below that are three choices.
 
 - **To try Relance first:** click **Show me with sample contacts**. Relance adds twelve made-up people, writes three example drafts for them and opens **Review**, so you can see what a draft looks like. When you're ready for your own contacts, the **Contacts** page shows a banner: click **Start with my own contacts** to remove the made-up people and their drafts.
 - **To import your spreadsheet:** click **Use my own contacts**, then follow the steps under "Importing a spreadsheet" below.
 - **To start empty:** click **Start with an empty list**, then add contacts one by one with **Add contact**.
 
-You don't need an API key to start. Without one, Relance writes example drafts, prepared in advance, so you can see how everything works. For real drafts written from your notes, add a key in **Settings**: the guide [Getting an API key](api-key.md) explains how.
+You don't need an API key. Without one, Relance writes personal drafts with the AI chat you already use (see "Writing with your own AI chat" in Part 5), and its example drafts show how everything works. With a key, saved in **Settings**, each batch takes one click: the guide [Getting an API key](api-key.md) explains how.
 
 ### Finding your way around
 
@@ -49,6 +51,7 @@ You don't need an API key to start. Without one, Relance writes example drafts, 
    - In Excel: **File → Save As**, then choose **CSV UTF-8**.
    - In Numbers: **File → Export To → CSV**.
    - In Google Sheets: **File → Download → Comma-separated values (.csv)**.
+   Your contacts are in LinkedIn, Google Contacts or Outlook? Use their own export instead: LinkedIn calls it **Get a copy of your data** (choose **Connections**), and Google Contacts and Outlook have an **Export** button. Relance recognises those files as they are, and contact cards (.vcf) from a phone or a Mac too.
 3. Back in Relance, click **Use my own contacts** on the welcome screen, or **Import spreadsheet** on the **Contacts** page.
 4. Click **Choose a file** and pick the CSV file you just saved.
 5. If Relance recognises every column (for example a file you exported from Relance), it says how many contacts are ready and goes straight to step 6. Click **Adjust columns** if you want to check them anyway.
@@ -81,9 +84,10 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
 3. Click a contact's name to open it.
 4. In **Notes**, write what you would want to remember before emailing them: what you talked about, what is happening for them, anything they mentioned. This is what makes each email personal.
 5. For people you might re-engage (a question you never answered, a proposal on hold), fill in **Left open**, for example "waiting on their budget decision" or "said they'd come back to us in the spring". This is what the re-engagement email is built around. If it's empty, Relance leaves a gap in [SQUARE BRACKETS] for you to fill in by hand rather than inventing something.
-6. Click **Save**.
+6. If someone asked for a break, or shouldn't get these emails at all, use **Pause or stop**: **Don't suggest before** keeps them off **Due now** until that day, and **Don't email** leaves them out for good. A label next to their name shows it.
+7. Click **Save**.
 
-   The **Language** column shows which language each person will get. "(auto)" means Relance chose it from the country. To change it, pick another language in that column.
+   The **Language** column shows which language each person will get: English, French, German, Spanish, Italian, Portuguese or Dutch. "(auto)" means Relance chose it from the country. To change it, pick another language in that column. To give everyone in a country the same language, add a rule in **Settings → Email languages**.
 
 ## Part 5: See who is due
 
@@ -94,16 +98,30 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
 2. Read the list. Relance shows the people each template is meant for this month. Everyone is ticked to start with. If nobody is due, the page says so. On the right (below, on a phone), **Coming up** has one card per template for the next months, with how many people it will include and a **Write these emails** button if you want to write them early.
 3. Untick anyone you don't want to write to this time.
 
+   **Add these dates to my calendar**, under Coming up, downloads a file with a reminder on the first day of each month a batch is due. Open it to add the dates to Outlook, Google or Apple Calendar.
+
    To write to anyone else, whatever the schedule, use **Write to someone else**: click **Choose contacts yourself**, tick the people you want, and pick any template.
 
 4. Click **Generate drafts**.
 5. Choose how the emails should be written:
-   - **Write personal emails with AI**: uses your notes. The window shows roughly what it will cost.
+   - **Write personal emails with AI**: uses your notes and your API key. The window shows roughly what it will cost.
+   - **Write them in my own AI chat (free)**: uses your notes and the AI chat you already use. No API key needed. See below.
    - **Use the template text as it is**: fills in names and your signature only. No AI, no cost.
 
    ![Choosing how to write](screenshots/generate-dialog.jpg)
 
 6. Click **Write … emails**. Relance opens the **Review** page and writes the drafts one after another.
+
+### Writing with your own AI chat
+
+1. After choosing **Write them in my own AI chat (free)**, click **Write … emails**. A window opens.
+2. Click **Copy the text**, then **Open Claude** or **Open ChatGPT**, or open the AI chat you use.
+3. Paste the text into a new chat and send it.
+4. When the chat has answered, copy its whole answer, even if there is extra text around the drafts. Paste it under **2. Paste its answer here** and click **Add these drafts**.
+5. Relance checks every draft before it goes to Review. If some answers can't be used (missing, or in the wrong language), the text in step 1 changes to cover only those people: copy it into a new chat and paste the answer again, or click **Skip these people**.
+6. More than ten people come in parts ("Part 1 of 3"). Do each part the same way, then click **Open Review**.
+
+The text holds only what Relance would send to its own AI: no surnames, email addresses or phone numbers. Your chat app's own terms apply to what you paste there. If you don't want it used to train their AI, check that setting in the app.
 
 ## Part 6: Review the drafts
 
@@ -120,6 +138,17 @@ To take your contacts back out, click **Export contacts (CSV)** on the Contacts 
    If you want to check what the AI received, open **What was sent to the AI** at the bottom of a draft.
 
 ## Part 7: Send your emails
+
+There are two ways: open each email in your own email, or export them all as files.
+
+### One at a time: open in your email
+
+1. On an approved draft, click **Open in email**.
+2. Choose **My email program (Outlook, Apple Mail…)**, **Gmail**, **Outlook.com** or **Outlook (work or school account)**. A new message opens with the address, subject and text filled in.
+3. Read it one last time and press **Send** there. Relance never sends anything itself.
+4. Back in Relance, mark it as sent, as in step 10 below.
+
+### All at once: export the emails as files
 
 1. Click **Export approved drafts** at the bottom of the Review page.
 

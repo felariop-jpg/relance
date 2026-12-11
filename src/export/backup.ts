@@ -1,3 +1,4 @@
+import { USE_CASES } from '../db/packs';
 import { z } from 'zod';
 import { db } from '../db/db';
 import { newDraft } from '../db/drafts';
@@ -9,6 +10,8 @@ import {
   DRAFT_STATUSES,
   GATE_FIELDS,
   LANGUAGES,
+  UI_LANGUAGES,
+  THEMES,
   OPTIONAL_COLUMNS,
   SENDER_GENDERS,
   TOUR_STATES,
@@ -25,6 +28,7 @@ export const BACKUP_VERSION = 1;
 
 const str = z.string().catch('');
 const lang = z.enum(LANGUAGES);
+const uiLang = z.enum(UI_LANGUAGES);
 const isoOrNull = z.string().nullable().catch(null);
 
 const contactSchema = z
@@ -44,6 +48,8 @@ const contactSchema = z
     openThread: str,
     lastContacted: isoOrNull,
     externalId: str,
+    pausedUntil: isoOrNull,
+    doNotContact: z.boolean().catch(false),
     createdAt: str,
     updatedAt: str,
   })
@@ -59,7 +65,7 @@ const draftSchema = z
     language: lang.catch('en'),
     personalizationUsed: str,
     status: z.enum(DRAFT_STATUSES).catch('generated'),
-    source: z.enum(['ai', 'demo', 'template']).catch('template'),
+    source: z.enum(['ai', 'demo', 'template', 'chat']).catch('template'),
     notesAvailable: z.boolean().catch(true),
     payloadJson: z.string().nullable().catch(null),
     usage: z
@@ -85,7 +91,7 @@ const templateSchema = z
   id: z.string().min(1),
   family: z.string().min(1),
   name: str,
-  language: lang,
+  language: uiLang,
   subject: str,
   body: str,
   purpose: str,
@@ -110,7 +116,7 @@ const settingsSchema = z
     signature: str,
     calendlyLink: str,
     senderName: str,
-    uiLanguage: lang.catch('en'),
+    uiLanguage: uiLang.catch('en'),
     defaultLanguage: lang.catch('en'),
     countryLanguageOverrides: z.record(z.string(), lang).catch({}),
     withheldFields: z.array(z.enum(API_FIELDS)).catch([]),
@@ -125,6 +131,10 @@ const settingsSchema = z
     tourState: z.enum(TOUR_STATES).catch('finished'),
     lastImportAt: isoOrNull,
     contactColumns: z.array(z.enum(OPTIONAL_COLUMNS)).catch([]),
+    theme: z.enum(THEMES).catch('dark'),
+    useCase: z.enum(USE_CASES).catch('business'),
+    typeLabels: z.partialRecord(z.enum(CONTACT_TYPES), z.string()).catch({}),
+    packsSeeded: z.array(z.enum(USE_CASES)).catch(['business']),
   })
   .partial();
 

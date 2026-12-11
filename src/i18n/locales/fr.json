@@ -43,7 +43,12 @@
   },
   "languages": {
     "en": "Anglais",
-    "fr": "Français"
+    "fr": "Français",
+    "de": "Allemand",
+    "es": "Espagnol",
+    "it": "Italien",
+    "pt": "Portugais",
+    "nl": "Néerlandais"
   },
   "contactTypes": {
     "client": "Client",
@@ -65,7 +70,9 @@
     "lastContacted": "Dernier contact",
     "whereMet": "Lieu de rencontre",
     "openThread": "Resté en suspens",
-    "externalId": "Identifiant du contact"
+    "externalId": "Identifiant du contact",
+    "pausedUntil": "Ne pas proposer avant le",
+    "doNotContact": "Ne plus écrire"
   },
   "contacts": {
     "title": "Contacts",
@@ -125,7 +132,9 @@
     "filterNoNotes": "Sans notes",
     "clearNoNotes": "Afficher aussi les contacts avec des notes",
     "columns": "Colonnes",
-    "columnsHint": "Afficher ces colonnes"
+    "columnsHint": "Afficher ces colonnes",
+    "paused": "En pause jusqu’au {{date}}",
+    "doNotContact": "Ne plus écrire"
   },
   "form": {
     "addTitle": "Ajouter un contact",
@@ -148,7 +157,13 @@
     "openThreadPlaceholder": "ex. : en attente de leur décision budgétaire ; doivent revenir vers nous au printemps",
     "saveAndAddAnother": "Enregistrer et en ajouter un autre",
     "addedNext": "Contact enregistré : {{name}}. Ajoutez le suivant, ou fermez quand vous avez terminé.",
-    "externalIdHint": "Le numéro ou code de cette personne dans votre propre liste de contacts, si vous en tenez une. Quand vous importez à nouveau un fichier, le contact avec le même identifiant est mis à jour."
+    "externalIdHint": "Le numéro ou code de cette personne dans votre propre liste de contacts, si vous en tenez une. Quand vous importez à nouveau un fichier, le contact avec le même identifiant est mis à jour.",
+    "hold": {
+      "title": "Mettre en pause ou arrêter",
+      "hint": "Pour quelqu’un qui a demandé une pause, ou qui ne doit plus recevoir ces e-mails.",
+      "pausedHint": "La liste « À relancer » ne les propose pas avant ce jour.",
+      "stopHint": "Jamais proposé, et laissé de côté quand vous écrivez à plusieurs personnes."
+    }
   },
   "import": {
     "title": "Importer des contacts depuis un tableur",
@@ -237,6 +252,14 @@
         "billing": "Votre compte Anthropic n'a plus de crédit. Ajoutez du crédit sur le site d'Anthropic.",
         "unknown": "Un problème est survenu pendant l'association des colonnes."
       }
+    },
+    "knownSources": "Les exports de LinkedIn (vos relations), de Google Contacts et d’Outlook, ainsi que les fiches de contact (.vcf) de votre téléphone ou Mac, sont reconnus tels quels.",
+    "recognisedSource": "Reconnu : {{source}}. Les colonnes utiles sont remplies ; les autres sont laissées de côté.",
+    "sources": {
+      "linkedin": "export des relations LinkedIn",
+      "google": "export Google Contacts",
+      "outlook": "export des contacts Outlook",
+      "vcard": "fiches de contact (.vcf)"
     }
   },
   "storage": {
@@ -279,7 +302,16 @@
     "quoted": "« {{name}} »",
     "willNeedOpenThread_one": "{{count}} de ces brouillons devra être complété à la main : « Resté en suspens » est vide pour ce contact, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur le contact pour un brouillon complet.",
     "willNeedOpenThread_many": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets.",
-    "willNeedOpenThread_other": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets."
+    "willNeedOpenThread_other": "{{count}} de ces brouillons devront être complétés à la main : « Resté en suspens » est vide pour ces contacts, Relance laissera donc un passage à compléter plutôt que d'inventer. Renseignez-le d'abord sur chaque contact pour des brouillons complets.",
+    "doNotContact_one": "{{count}} personne choisie est marquée « Ne plus écrire » et n’est pas incluse.",
+    "doNotContact_other": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
+    "doNotContact_many": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
+    "writtenFromEnglish_one": "{{count}} personne reçoit son e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "writtenFromEnglish_other": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "writtenFromEnglish_many": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "methodChat": "Les écrire dans mon propre chat IA (gratuit)",
+    "methodChatHint": "Pour Claude, ChatGPT ou un autre chat IA que vous utilisez déjà : copiez un texte, collez la réponse ici. Aucune clé API nécessaire.",
+    "chatFree": "Gratuit. Votre chat IA les écrit ; Relance n’envoie rien nulle part."
   },
   "review": {
     "title": "Relecture",
@@ -321,7 +353,8 @@
     "source": {
       "template": "Texte du modèle",
       "ai": "Écrit avec l'IA",
-      "demo": "Exemple"
+      "demo": "Exemple",
+      "chat": "Depuis votre chat IA"
     },
     "status": {
       "pending": "Rédaction…",
@@ -371,7 +404,9 @@
       "demoNote": "Brouillon d'exemple : rien n'a été envoyé. Voici exactement ce qui serait envoyé si vous ajoutiez une clé IA.",
       "readable": "Le texte du message est affiché développé pour faciliter la lecture. « Copier » donne le texte exact qui a été envoyé.",
       "copy": "Copier",
-      "copied": "Copié"
+      "copied": "Copié",
+      "chatTitle": "Ce que vous avez copié dans votre chat IA",
+      "chatNote": "Voici la partie concernant cette personne dans le texte copié dans votre chat IA. Rien d’autre à son sujet n’y figurait : ni le nom de famille, ni l’adresse e-mail, ni le téléphone, ni les champs que vous avez choisi de ne pas envoyer."
     },
     "rewrite": "Réécrire",
     "rewriteWith": "Réécrire avec une consigne",
@@ -418,7 +453,16 @@
       "noPast": "Aucun pour l'instant.",
       "unknownTemplate": "Modèle supprimé"
     },
-    "fromNotes": "D'après vos notes :"
+    "fromNotes": "D'après vos notes :",
+    "open": {
+      "button": "Ouvrir dans ma messagerie",
+      "hint": "Ouvre cet e-mail, prêt à envoyer, dans votre propre messagerie. Relance n’envoie rien.",
+      "app": "Mon logiciel de messagerie (Outlook, Mail…)",
+      "gmail": "Gmail",
+      "outlook": "Outlook.com",
+      "outlookWork": "Outlook (compte professionnel ou scolaire)",
+      "done": "Ouvert dans votre messagerie. Une fois l’e-mail envoyé, indiquez-le comme envoyé ici."
+    }
   },
   "export": {
     "title": "Exporter les brouillons validés",
@@ -547,7 +591,8 @@
         "notes": "Notes",
         "whereMet": "Lieu de rencontre",
         "openThread": "Resté en suspens (une question sans réponse, une décision attendue)"
-      }
+      },
+      "groupField": "Groupe ({{names}})"
     },
     "voice": {
       "title": "Votre style d'écriture",
@@ -600,6 +645,18 @@
       "keyMissing": "Pas de clé API : brouillons d'exemple",
       "nameSet": "Votre nom : {{name}}",
       "nameMissing": "Votre nom n'est pas renseigné"
+    },
+    "use": {
+      "title": "À quoi sert Relance",
+      "body": "Ce choix donne un nom à vos trois groupes de contacts et ajoute les modèles adaptés.",
+      "keepHint": "Les modèles que vous avez déjà restent. Supprimez ceux dont vous n’avez pas besoin dans Modèles.",
+      "groupsTitle": "Noms de vos groupes",
+      "groupsHint": "Laissez une case vide pour garder le nom proposé. L’IA reçoit ce nom, pour savoir comment vous connaissez la personne.",
+      "groupLabel": "À la place de « {{name}} »",
+      "added_one": "{{count}} modèle ajouté pour : {{use}}.",
+      "added_other": "{{count}} modèles ajoutés pour : {{use}}.",
+      "changed": "C’est fait. Vos groupes portent leurs nouveaux noms.",
+      "added_many": "{{count}} modèles ajoutés pour : {{use}}."
     }
   },
   "backupReminder": {
@@ -694,7 +751,17 @@
     "upcomingNobody": "Personne, à ce jour.",
     "writeThese_one": "Écrire cet e-mail",
     "writeThese_many": "Écrire ces {{count}} e-mails",
-    "writeThese_other": "Écrire ces {{count}} e-mails"
+    "writeThese_other": "Écrire ces {{count}} e-mails",
+    "calendar": {
+      "button": "Ajouter ces dates à mon agenda",
+      "hint": "Télécharge un fichier d’agenda avec un rappel le 1er de chaque mois où un envoi est prévu. Ouvrez-le pour ajouter les dates à Outlook, Google ou Apple Calendar.",
+      "summary_one": "Relance : {{name}} ({{count}} personne)",
+      "summary_other": "Relance : {{name}} ({{count}} personnes)",
+      "summaryNobody": "Relance : {{name}}",
+      "description": "C’est le moment d’écrire ces relances. Ouvrez Relance dans votre navigateur habituel : {{link}}",
+      "fileName": "relance-rappels.ics",
+      "summary_many": "Relance : {{name}} ({{count}} personnes)"
+    }
   },
   "contactTypesPlural": {
     "client": "clients",
@@ -764,7 +831,7 @@
     "empty": "Commencer avec une liste vide",
     "fact1": "N’envoie jamais d’e-mail",
     "fact2": "Aucun compte",
-    "fact3": "Une clé IA seulement pour de vrais brouillons",
+    "fact3": "Aucune clé IA nécessaire",
     "previewLabel": "Dans cinq secondes, vous serez ici",
     "previewCompany": "Maré Studio · Portugal",
     "previewSubject": "Petit bonjour",
@@ -777,7 +844,12 @@
   },
   "languagesInline": {
     "en": "anglais",
-    "fr": "français"
+    "fr": "français",
+    "de": "allemand",
+    "es": "espagnol",
+    "it": "italien",
+    "pt": "portugais",
+    "nl": "néerlandais"
   },
   "crash": {
     "title": "Un problème est survenu sur cet écran",
@@ -1033,7 +1105,9 @@
         "export1": "Fichiers e-mail (.eml)",
         "export1Hint": "s’ouvrent dans Outlook, Apple Mail ou Thunderbird comme nouveaux e-mails",
         "export2": "CSV pour Brevo",
-        "export3": "Exporter 3 e-mails"
+        "export3": "Exporter 3 e-mails",
+        "play": "Lecture",
+        "pause": "Pause"
       },
       "bento": {
         "title": "Pensé pour tout ce qui rate dans une relance.",
@@ -1046,10 +1120,7 @@
         "notInNotes": "ABSENT DES NOTES",
         "c2": {
           "title": "La bonne langue, pour chacun",
-          "text": "Le français pour la France, l’anglais par défaut, et votre propre règle pour le reste.",
-          "en": "anglais",
-          "fr": "français",
-          "auto": "d’après le pays",
+          "text": "Sept langues : anglais, français, allemand, espagnol, italien, portugais et néerlandais. Choisie par personne ou par pays, jamais mélangée dans un même e-mail.",
           "mixed": "mélangés dans un e-mail"
         },
         "c3": {
@@ -1060,6 +1131,28 @@
           "new1": "+ Ce fut un plaisir de vous rencontrer",
           "new2": "+ au salon RH régional.",
           "instruction": "! plus chaleureux, sans argumentaire"
+        },
+        "c4": {
+          "title": "S’ouvre dans votre messagerie",
+          "text": "Un brouillon approuvé s’ouvre comme nouveau message dans Gmail, Outlook ou votre application de messagerie. Vous le relisez et c’est vous qui envoyez.",
+          "to": "à",
+          "subject": "objet",
+          "subjectValue": "Comment s’est passé le lancement ?",
+          "app": "Messagerie"
+        },
+        "c5": {
+          "title": "Aucune clé IA nécessaire",
+          "text": "Utilisez le chat IA que vous avez déjà : copiez une demande, collez la réponse. Avec votre propre clé, c’est un clic, moins d’un centime par brouillon.",
+          "s1": "Copier la demande",
+          "s1Done": "copiée",
+          "s2": "La coller dans votre chat IA",
+          "s2Done": "répondu",
+          "s3": "Recoller la réponse",
+          "s3Done": "10 brouillons"
+        },
+        "c6": {
+          "title": "Pour tous les contacts que vous suivez",
+          "text": "Clients, réseau, recherche d’emploi, travail en indépendant ou association. Choisissez, les groupes et les modèles suivent, puis renommez les groupes à votre façon."
         }
       },
       "sheet": {
@@ -1077,9 +1170,9 @@
         "m2u": "serveur",
         "m2": "ni compte, ni base de données, rien d’hébergé",
         "m3u": "langues",
-        "m3": "anglais et français, choisis par contact",
+        "m3": "choisie par contact, jamais mélangée",
         "m4u": "¢",
-        "m4": "par brouillon, avec votre propre clé IA"
+        "m4": "par brouillon avec votre clé IA, ou gratuit avec votre chat IA"
       },
       "final": {
         "title": "À qui vouliez-vous écrire ?",
@@ -1090,7 +1183,7 @@
       "chip": "Comment ça marche",
       "title1": "Quatre étapes,",
       "title2": "quelques fois par an.",
-      "sub": "Relance s’adresse à celles et ceux qui gardent le contact à la main avec clients, prospects et personnes rencontrées lors d’événements. Il se souvient de qui relancer, rédige un e-mail personnel pour chacun, et vous laisse l’envoi.",
+      "sub": "Relance s’adresse à toutes celles et ceux qui gardent le contact à la main : clients, réseau, recruteurs, soutiens, personnes rencontrées lors d’événements. Il se souvient de qui relancer, rédige un e-mail personnel pour chacun, et vous laisse l’envoi.",
       "s1": {
         "title": "Ajoutez vos contacts",
         "text": "Importez un tableur depuis Excel, Outlook ou un export LinkedIn, ou ajoutez des personnes une par une. Vous confirmez le sens de chaque colonne : rien n’est deviné en silence.",
@@ -1180,7 +1273,7 @@
       "sub": "Relance n’a ni serveur ni compte. Tout ce que vous ajoutez est enregistré dans votre navigateur, sur votre ordinateur. Voici précisément ce qui va où.",
       "p1": {
         "title": "Il n’envoie jamais d’e-mail",
-        "text": "Relance ne contient aucun code d’envoi d’e-mail, même désactivé. Il écrit des brouillons ; vous appuyez sur Envoyer dans votre propre messagerie."
+        "text": "Relance ne contient aucun code d’envoi d’e-mail, même désactivé. Il écrit des brouillons et peut les ouvrir dans votre messagerie ; c’est vous qui appuyez sur Envoyer."
       },
       "p2": {
         "title": "Vos contacts restent dans votre navigateur",
@@ -1192,7 +1285,7 @@
       },
       "fields": {
         "title": "Ce que voit l’IA, champ par champ.",
-        "text": "Les brouillons sont écrits par Claude, une IA d’Anthropic, avec votre propre clé. Pour chaque brouillon, elle ne reçoit que les détails utiles pour personnaliser l’e-mail.",
+        "text": "Les brouillons sont écrits par Claude, une IA d’Anthropic, avec votre propre clé, ou par le chat IA que vous utilisez déjà, par copier-coller. Dans les deux cas, chaque brouillon ne reçoit que les détails utiles pour personnaliser l’e-mail.",
         "b1": "Nom, e-mail et téléphone sont ajoutés sur votre ordinateur, une fois le brouillon reçu",
         "b2": "Désactivez n’importe quel champ envoyé dans les Réglages",
         "b3": "Un nouveau champ reste sur votre ordinateur, sauf ajout volontaire"
@@ -1212,7 +1305,7 @@
         "phone": "téléphone",
         "company": "société",
         "countryLang": "pays et langue",
-        "type": "client, prospect ou piste",
+        "type": "son groupe (client, prospect…)",
         "history": "ce que vous avez fait ensemble",
         "whereMet": "où vous vous êtes rencontrés",
         "open": "ce qui est resté en suspens",
@@ -1350,6 +1443,116 @@
       },
       "final": "Voyez ce qu’il fait en cinq secondes.",
       "finalSub": "Relance s’ouvre avec 12 contacts fictifs et trois brouillons d’exemple."
+    },
+    "film": {
+      "watch": "Voir le film",
+      "label": "Relance en 15 secondes",
+      "close": "Fermer le film",
+      "noVideo": "Votre navigateur ne peut pas lire cette vidéo.",
+      "caption": "15 secondes, avec le son : de la liste du mois à la réponse dans votre boîte."
     }
+  },
+  "useCases": {
+    "business": {
+      "name": "Clients et prospects",
+      "hint": "Prendre des nouvelles, préparer l’année et relancer les personnes pour qui vous travaillez."
+    },
+    "networking": {
+      "name": "Réseau professionnel",
+      "hint": "Garder le contact avec les personnes que vous rencontrez : nouvelles, remerciements, reprise de contact.",
+      "single": {
+        "client": "Proche",
+        "prospect": "Contact",
+        "lead": "Nouvelle relation"
+      },
+      "plural": {
+        "client": "proches",
+        "prospect": "contacts",
+        "lead": "nouvelles relations"
+      }
+    },
+    "jobSearch": {
+      "name": "Recherche d’emploi",
+      "hint": "Recrutement et contacts en entreprise : remerciements après entretien, suivi de candidature, garder le contact.",
+      "single": {
+        "client": "Recrutement",
+        "prospect": "Contact en entreprise",
+        "lead": "Nouvelle relation"
+      },
+      "plural": {
+        "client": "contacts recrutement",
+        "prospect": "contacts en entreprise",
+        "lead": "nouvelles relations"
+      }
+    },
+    "freelance": {
+      "name": "Travail en indépendant",
+      "hint": "Clients passés et futurs, et les personnes qui vous envoient du travail.",
+      "single": {
+        "client": "Client",
+        "prospect": "Prospect",
+        "lead": "Partenaire"
+      },
+      "plural": {
+        "client": "clients",
+        "prospect": "prospects",
+        "lead": "partenaires"
+      }
+    },
+    "nonprofit": {
+      "name": "Une association",
+      "hint": "Soutiens, bénévoles et partenaires : remerciements, nouvelles des bénévoles, merci de fin d’année.",
+      "single": {
+        "client": "Soutien",
+        "prospect": "Bénévole",
+        "lead": "Partenaire"
+      },
+      "plural": {
+        "client": "soutiens",
+        "prospect": "bénévoles",
+        "lead": "partenaires"
+      }
+    },
+    "question": "À quoi vont servir vos relances ?",
+    "changeHint": "Donne un nom à vos trois groupes de contacts et ajoute les modèles adaptés. Vous pourrez changer plus tard dans les Réglages."
+  },
+  "groups": {
+    "ownPlural": "contacts « {{name}} »"
+  },
+  "chat": {
+    "title": "Écrire avec votre propre chat IA",
+    "intro": "Copiez le texte ci-dessous dans Claude, ChatGPT ou un autre chat IA, puis collez ici toute sa réponse. Relance vérifie chaque brouillon avant de l’ajouter à la Relecture.",
+    "step1": "1. Copiez ceci dans votre chat IA",
+    "step2": "2. Collez sa réponse ici",
+    "copy": "Copier le texte",
+    "copied": "Copié",
+    "open": "Ouvrir {{name}}",
+    "privacy": "Il ne contient que ce que Relance enverrait à son IA : ni noms de famille, ni adresses e-mail, ni numéros de téléphone. Les conditions de votre chat s’appliquent à ce que vous y collez ; si vous ne voulez pas qu’il serve à entraîner leur IA, vérifiez ce réglage dans l’application.",
+    "pastePlaceholder": "Collez toute la réponse, même avec du texte autour.",
+    "read": "Ajouter ces brouillons",
+    "soFar_one": "{{count}} brouillon ajouté pour l’instant.",
+    "soFar_other": "{{count}} brouillons ajoutés pour l’instant.",
+    "someFailed_one": "{{count}} réponse n’a pas pu être utilisée",
+    "someFailed_other": "{{count}} réponses n’ont pas pu être utilisées",
+    "retryHint": "Le texte ci-dessus ne concerne plus que ces personnes. Copiez-le dans une nouvelle conversation et collez à nouveau la réponse, ou passez-les.",
+    "problem": {
+      "missing": "pas de réponse les concernant",
+      "unreadable": "la réponse était incomplète",
+      "wrongLanguage": "écrite dans la mauvaise langue",
+      "dualForm": "contenait une forme comme « ravi(e) »"
+    },
+    "unreadable": "Relance n’a pas trouvé les brouillons dans cette réponse. Collez toute la réponse du chat, qui commence par [ et se termine par ].",
+    "skipThese": "Passer ces personnes",
+    "stopHere": "S’arrêter là",
+    "openReview": "Ouvrir la Relecture",
+    "finished_one": "{{count}} brouillon sur {{total}} est prêt dans la Relecture.",
+    "finished_other": "{{count}} brouillons sur {{total}} sont prêts dans la Relecture.",
+    "nobody": "Personne ici ne peut recevoir ce modèle.",
+    "soFar_many": "{{count}} brouillons ajoutés pour l’instant.",
+    "someFailed_many": "{{count}} réponses n’ont pas pu être utilisées",
+    "finished_many": "{{count}} brouillons sur {{total}} sont prêts dans la Relecture.",
+    "part_one": "Partie {{n}} sur {{total}} : {{count}} personne",
+    "part_other": "Partie {{n}} sur {{total}} : {{count}} personnes",
+    "part_many": "Partie {{n}} sur {{total}} : {{count}} personnes"
   }
 }

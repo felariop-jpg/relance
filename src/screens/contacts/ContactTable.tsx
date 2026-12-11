@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Checkbox } from '../../components/Checkbox';
@@ -16,7 +17,7 @@ import {
 import { countryName } from '../../lib/country';
 import { formatDate, isPlausibleDate, todayIso } from '../../lib/dates';
 import { languageForCountry, resolveLanguage } from '../../lib/language';
-import { BadgeSelect, DueBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
+import { BadgeSelect, DueBadge, HoldBadge, LanguageBadge, NoNotesBadge, TypeBadge } from './badges';
 import type { Sort, SortKey } from './sorting';
 
 export function contactName(c: Contact): string {
@@ -50,6 +51,7 @@ export function ContactTable({
   dueIds,
 }: Props) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const selectedCount = contacts.filter((c) => selected.has(c.id)).length;
   const allSelected = contacts.length > 0 && selectedCount === contacts.length;
@@ -58,7 +60,7 @@ export function ContactTable({
   const save = (id: string, patch: Partial<ContactInput>) =>
     updateContact(id, patch).catch(onSaveError);
 
-  const typeOptions = CONTACT_TYPES.map((type) => ({ value: type, label: t(`contactTypes.${type}`) }));
+  const typeOptions = CONTACT_TYPES.map((type) => ({ value: type, label: groupLabel(type) }));
 
   const header = (key: SortKey, extra = '', help?: ReactNode) => {
     const active = sort.key === key;
@@ -121,7 +123,7 @@ export function ContactTable({
             </th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="fade-list">
           {contacts.map((c) => {
             const name = contactName(c);
             const isSelected = selected.has(c.id);
@@ -149,6 +151,7 @@ export function ContactTable({
                       {c.firstName}
                     </button>
                     {dueIds.has(c.id) && <DueBadge />}
+                    <HoldBadge contact={c} />
                   </span>
                   {!shown.has('email') && c.email && (
                     <span className="block max-w-[14rem] truncate text-xs text-stone-600" title={c.email}>

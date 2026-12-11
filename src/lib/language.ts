@@ -1,4 +1,4 @@
-import type { Contact, Lang, Settings } from '../db/schema';
+import type { Contact, Lang, Settings, UiLang } from '../db/schema';
 import { fold } from './text';
 
 /**
@@ -35,15 +35,13 @@ export function resolveLanguage(
 }
 
 const LANGUAGE_WORDS: Record<string, Lang> = {
-  en: 'en',
-  eng: 'en',
-  english: 'en',
-  anglais: 'en',
-  fr: 'fr',
-  fra: 'fr',
-  fre: 'fr',
-  french: 'fr',
-  francais: 'fr',
+  en: 'en', eng: 'en', english: 'en', anglais: 'en',
+  fr: 'fr', fra: 'fr', fre: 'fr', french: 'fr', francais: 'fr',
+  de: 'de', deu: 'de', ger: 'de', german: 'de', deutsch: 'de', allemand: 'de',
+  es: 'es', spa: 'es', spanish: 'es', espanol: 'es', espagnol: 'es', castellano: 'es',
+  it: 'it', ita: 'it', italian: 'it', italiano: 'it', italien: 'it',
+  pt: 'pt', por: 'pt', portuguese: 'pt', portugues: 'pt', portugais: 'pt',
+  nl: 'nl', nld: 'nl', dut: 'nl', dutch: 'nl', nederlands: 'nl', neerlandais: 'nl',
 };
 
 /** Reads a language from free text ("FR", "fr-BE", "Français"). null if unknown. */
@@ -54,7 +52,7 @@ export function parseLanguage(raw: string): Lang | null {
   return LANGUAGE_WORDS[value] ?? LANGUAGE_WORDS[base] ?? null;
 }
 
-export function browserLanguage(): Lang {
+export function browserLanguage(): UiLang {
   if (typeof navigator === 'undefined') return 'en';
   return (navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en';
 }

@@ -11,12 +11,25 @@ function files(dir: string): string[] {
 }
 
 const sources = files('src').map((path) => ({ path, text: readFileSync(path, 'utf8') }));
+const COMPOSE = join('src', 'export', 'compose.ts');
 
 describe('hard constraint 2: the app cannot send email', () => {
   it('has no mail-sending code or services anywhere', () => {
     const forbidden = /smtp|nodemailer|sendmail|mailto:|sendgrid|mailgun|postmark|sendinblue|api\.brevo\.com|mandrill|ses\.amazonaws|gmail\.googleapis|graph\.microsoft/i;
-    const hits = sources.filter((s) => forbidden.test(s.text)).map((s) => s.path);
+    // compose.ts may build links that open a draft in the person's own email program (they press Send).
+    const hits = sources.filter((s) => s.path !== COMPOSE && forbidden.test(s.text)).map((s) => s.path);
     expect(hits).toEqual([]);
+  });
+
+  it('only opens drafts in the person\'s own email program, and sends nothing itself', () => {
+    const compose = sources.find((s) => s.path === COMPOSE);
+    expect(compose).toBeDefined();
+    const text = compose!.text;
+    expect(/smtp|nodemailer|sendmail|sendgrid|mailgun|postmark|sendinblue|brevo|mandrill|ses\.amazonaws|googleapis|graph\.microsoft/i.test(text)).toBe(false);
+    expect(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(text)).toBe(false);
+    // Only the compose pages of the person's own mail service; no API hosts.
+    const hosts = [...text.matchAll(/https:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1]).sort();
+    expect([...new Set(hosts)]).toEqual(['mail.google.com', 'outlook.live.com', 'outlook.office.com']);
   });
 
   it('has no dependency that can send email', () => {

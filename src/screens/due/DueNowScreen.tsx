@@ -5,12 +5,14 @@ import { estimateCostEur } from '../../ai/model';
 import { Button } from '../../components/Button';
 import { Checkbox } from '../../components/Checkbox';
 import { inputClass } from '../../components/Field';
-import { MailIcon, SearchIcon, WarningIcon } from '../../components/icons';
+import { CalendarIcon, MailIcon, SearchIcon, WarningIcon } from '../../components/icons';
 import { db } from '../../db/db';
 import { useTemplates } from '../../db/hooks';
 import { useSettings } from '../../db/settings';
 import { formatSince, monthName } from '../../lib/dates';
 import { formatEur } from '../../lib/money';
+import { buildCalendar } from '../../lib/ics';
+import { downloadFile } from '../../lib/download';
 import { anyScheduledThisMonth, comingUpWithout, dueGroups, nextBatch, upcoming, type DueGroup } from '../../lib/schedule';
 import { href } from '../../nav';
 import { CreateDraftsDialog } from '../review/CreateDraftsDialog';
@@ -65,6 +67,25 @@ export function DueNowScreen() {
   const idle = groups.length === 0;
   const headline = idle ? nextBatch(next) : undefined;
   const comingUp = comingUpWithout(next, headline);
+
+  /** One all-day reminder on the 1st of each scheduled month, for the person's own calendar. */
+  const downloadReminders = () => {
+    const now = new Date();
+    const current = now.getMonth() + 1;
+    const link = `${window.location.origin}${window.location.pathname}#/due`;
+    const events = next.map((u) => {
+      const year = now.getFullYear() + (u.month < current ? 1 : 0);
+      const date = `${year}-${String(u.month).padStart(2, '0')}-01`;
+      return {
+        uid: `${u.family.family}-${year}-${u.month}@relance`,
+        date,
+        summary: u.count > 0 ? t('due.calendar.summary', { name: u.family.name, count: u.count }) : t('due.calendar.summaryNobody', { name: u.family.name }),
+        description: t('due.calendar.description', { link }),
+        url: link,
+      };
+    });
+    downloadFile(buildCalendar(events), t('due.calendar.fileName'), 'text/calendar;charset=utf-8');
+  };
 
   const selectable = (g: DueGroup) => g.entries.filter((e) => !e.hasOpenDraft);
   const count = groups.reduce(
@@ -141,7 +162,7 @@ export function DueNowScreen() {
               </h2>
               <p className="mt-1 text-stone-700">
                 {t('due.nextCount', { count: headline.count })}{' '}
-                <span className="text-stone-600">{ruleText(headline.rule, headline.appliesTo, locale, t)}</span>
+                <span className="text-stone-600">{ruleText(headline.rule, headline.appliesTo, locale, t, settings)}</span>
               </p>
               {headline.count > 0 && (
                 <Button className="mt-3" onClick={() => setWritingUpcoming(headline)}>
@@ -168,10 +189,10 @@ export function DueNowScreen() {
                   />
                   <div>
                     <h2 className="font-semibold">{g.family.name}</h2>
-                    <p className="text-sm text-stone-600">{ruleText(g.rule, g.appliesTo, locale, t)}</p>
+                    <p className="text-sm text-stone-600">{ruleText(g.rule, g.appliesTo, locale, t, settings)}</p>
                   </div>
                 </header>
-                <ul className="divide-y divide-stone-100">
+                <ul className="fade-list divide-y divide-stone-100">
                   {g.entries.map((e) => {
                     const key = keyOf(e.contact.id, g.family.family);
                     const name = contactName(e.contact);
@@ -299,7 +320,7 @@ export function DueNowScreen() {
               <h2 id="due-upcoming" className="text-sm font-semibold tracking-wide text-stone-600 uppercase">
                 {t('due.upcoming')}
               </h2>
-              <ul className="space-y-2">
+              <ul className="rise-list space-y-2">
                 {comingUp.map((u) => (
                   <li key={u.family.family} className="rounded-xl border border-stone-200 bg-white px-4 py-3">
                     <div className="flex items-baseline justify-between gap-3">
@@ -320,6 +341,13 @@ export function DueNowScreen() {
                   </li>
                 ))}
               </ul>
+              <div className="pt-2">
+                <Button size="sm" variant="ghost" onClick={downloadReminders}>
+                  <CalendarIcon />
+                  {t('due.calendar.button')}
+                </Button>
+                <p className="mt-1 text-xs text-stone-600">{t('due.calendar.hint')}</p>
+              </div>
             </aside>
           )}
         </div>

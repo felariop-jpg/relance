@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useId, useMemo, useState, type DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../../components/Banner';
@@ -7,12 +8,14 @@ import { inputBase } from '../../components/Field';
 import { UploadIcon } from '../../components/icons';
 import { Modal } from '../../components/Modal';
 import { importContacts, type ImportResult } from '../../db/contacts';
+import { looksLikeVcard, vcardsToCsv } from '../../lib/vcard';
 import { CONTACT_TYPES, type ContactType } from '../../db/schema';
 import {
   applyMapping,
   countIssues,
   defaultTypeIndexes,
   hasNameColumn,
+  detectSource,
   isRecognisedFormat,
   looksLikeSpreadsheet,
   parseCsvText,
@@ -25,7 +28,7 @@ import { PayloadPanel } from '../review/PayloadPanel';
 import { updateSettings, useSettings } from '../../db/settings';
 import { docUrl } from '../../config';
 import { formatEur } from '../../lib/money';
-import type { Lang } from '../../db/schema';
+import type { UiLang } from '../../db/schema';
 import {
   applySuggestions,
   buildMappingRequest,
@@ -52,6 +55,7 @@ type Outcome = Pick<ImportResult, 'added' | 'updated' | 'unchanged' | 'duplicate
 
 export function ImportDialog({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const id = useId();
   const settings = useSettings();
@@ -69,6 +73,11 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
   const [ai, setAi] = useState<AiState>({ status: 'idle' });
 
   const parsed = useMemo(() => (file ? parseCsvText(file.text, hasHeader) : null), [file, hasHeader]);
+  const source = useMemo(() => {
+    if (!file) return null;
+    if (/\.vcf$/i.test(file.name)) return 'vcard' as const;
+    return hasHeader && parsed ? detectSource(parsed.headers) : null;
+  }, [file, hasHeader, parsed]);
   const preview = useMemo(
     () => (parsed && hasNameColumn(mapping) ? applyMapping(parsed, mapping, { defaultType }) : null),
     [parsed, mapping, defaultType],
@@ -113,8 +122,10 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
       return;
     }
     try {
-      const text = await readCsvFile(chosen);
-      if (parseCsvText(text, false).rows.length === 0) {
+      const raw = await readCsvFile(chosen);
+      // Contact cards become rows with Relance's own column names, then follow the usual path.
+      const text = looksLikeVcard(chosen.name, raw) ? vcardsToCsv(raw) : raw;
+      if (parseCsvText(text, false).rows.length === 0 || (text !== raw && parseCsvText(text, true).rows.length === 0)) {
         setError(t('import.emptyFile'));
         return;
       }
@@ -211,6 +222,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
                 <li>{t('import.howNumbers')}</li>
                 <li>{t('import.howSheets')}</li>
               </ul>
+              <p className="mt-2">{t('import.knownSources')}</p>
             </div>
             <label
               htmlFor={`${id}-file`}
@@ -232,7 +244,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               <input
                 id={`${id}-file`}
                 type="file"
-                accept=".csv,.txt,text/csv"
+                accept=".csv,.txt,.vcf,text/csv,text/vcard"
                 className="sr-only"
                 onChange={(e) => {
                   void handleFile(e.target.files?.[0]);
@@ -245,7 +257,10 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
 
         {step === 'confirm' && preview && (
           <>
-            <Banner tone={preview.missingName > 0 ? 'warning' : 'success'} title={t('import.recognised')}>
+            <Banner
+              tone={preview.missingName > 0 ? 'warning' : 'success'}
+              title={source ? t('import.recognisedSource', { source: t(`import.sources.${source}`) }) : t('import.recognised')}
+            >
               <p>{t('import.ready', { count: preview.contacts.length })}</p>
               {preview.missingName > 0 && <p>{t('import.missingName', { count: preview.missingName })}</p>}
             </Banner>
@@ -300,7 +315,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               >
                 {CONTACT_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {t(`contactTypes.${type}`)}
+                    {groupLabel(type)}
                   </option>
                 ))}
               </select>
@@ -421,7 +436,7 @@ function AiMatchPanel({
           <p>
             {t('import.ai.needsKey')}{' '}
             <a
-              href={docUrl('api-key', locale as Lang)}
+              href={docUrl('api-key', locale as UiLang)}
               target="_blank"
               rel="noreferrer"
               className="font-medium underline underline-offset-4"

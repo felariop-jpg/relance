@@ -33,6 +33,8 @@ Relance comes with these months:
 | Re-engagement | February | prospects | 180 days |
 | Post-event follow-up | none | you choose the contacts | |
 
+These are the templates for **Clients and customers**. If you chose another use on the welcome screen or in **Settings → What Relance is for** (Networking, Job search, Freelance work or A non-profit), Relance adds templates for it, such as a catch-up, a thank-you after an interview or a year-end thank-you to supporters. Their months are a starting point too.
+
 They were picked as a reasonable default and are not advice. When your contacts plan their budgets, when they are away, and when a message is welcome all depend on your field and your country. **Set your own months:** open **Settings → Templates**, click **Edit** next to each template, and change **When is it due?**
 
 ## How the email text is used

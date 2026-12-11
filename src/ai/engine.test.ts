@@ -170,6 +170,20 @@ describe('French dual gender forms', () => {
     expect(dualForm('Ce serait un plaisir (vraiment) de vous lire, et/ou de vous voir.')).toBeNull();
   });
 
+  it('also recognises Spanish, Italian and Portuguese ones', () => {
+    expect(dualForm('Estaré encantado/a de saber de usted')).toBe('encantado/a');
+    expect(dualForm('Sarei lieto(a) di sentirla')).toBe('lieto(a)');
+    expect(dualForm('Fico muito obrigado/a pela conversa')).toBe('obrigado/a');
+    expect(dualForm('Será un placer saber de usted, y/o verle pronto.')).toBeNull();
+  });
+
+  it('accepts drafts in the new languages and still rejects the wrong language', async () => {
+    const de = { subject: 'Hallo', body: 'Wie geht es Ihnen?', language: 'de', personalizationUsed: 'x' };
+    expect((await generateWithRetries(request, 'de', scripted([de]), { sleep: noSleep })).output.language).toBe('de');
+    const wrong = { ...de, language: 'en' };
+    await expect(generateWithRetries(request, 'de', scripted([wrong, wrong]), { sleep: noSleep })).rejects.toMatchObject({ code: 'malformed' });
+  });
+
   it('retries a reply with a dual form, then fails it as malformed', async () => {
     const fr = { subject: 'Bonjour', body: 'Je serais ravi(e) de vous lire.', language: 'fr', personalizationUsed: 'x' };
     const send = scripted([fr, fr]);

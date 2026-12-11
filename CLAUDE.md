@@ -13,7 +13,10 @@ prospect, lead.
    costs. Deployable to GitHub Pages as a plain build artifact.
 2. **Never send email.** No send capability, SMTP, or mail API, not behind a
    flag, not in dev. The app produces drafts; the user sends them. The README
-   states this as a design decision.
+   states this as a design decision. Opening a draft as a new message in the
+   user's own email (a `mailto:` or webmail compose link that the user clicks)
+   is not sending: it lives only in `src/export/compose.ts`, which a guard test
+   keeps free of network calls and of any host but Gmail's and Outlook's.
 3. **Contact data stays local.** All data lives in the browser's IndexedDB (Dexie).
    The only outbound network call in the whole app is to the Anthropic API, and
    it carries only the redacted subset below. The production build ships a
@@ -102,9 +105,9 @@ README notes that swapping models is a one-line change.
 - No pressure, no artificial urgency, no "just following up" / "circling back" /
   "I wanted to reach out".
 - End with a low-commitment invitation, not a meeting request.
-- **French agreement for the sender** comes from `settings.senderGender`
-  (unspecified | feminine | masculine; default unspecified), sent only with French
-  drafts. Unspecified = wording that needs no agreement. Dual forms like « ravi(e) »
+- **Agreement for the sender** comes from `settings.senderGender`
+  (unspecified | feminine | masculine; default unspecified), sent only with drafts
+  in a gendered language (`GENDERED_LANGUAGES`: fr, es, it, pt). Unspecified = wording that needs no agreement. Dual forms like « ravi(e) »
   make a reply malformed (retried once); the snapshot counts them.
 - The model gets `today` (YYYY-MM-DD). All relative time references are worked out
   from it; no year number unless the year is in the contact's data; no "last
@@ -685,4 +688,88 @@ README notes that swapping models is a one-line change.
 - **Guide screenshots** were retaken in the dark look (1280×720 at 1.25×) with the clock
   fixed to an April morning so Due now has people in it; the key check was answered
   locally, so no key was used.
+
+### More motion, cursor, 80% website (owner request, Dec 2026)
+- **Live art** (`src/site/LiveArt.tsx`): the hero and closing pictures are a soft glow
+  image (`public/art/<name>-glow.jpg`) plus the characters drawn on two canvases from
+  `src/site/art/<name>-grid.json`, both made by the render script (`hero_live.py`, from
+  the original hero script). The characters decode into place, the letter types itself
+  out with a cursor, the field shimmers with lookalike characters of the same weight and
+  the odd spark flares. The grid is bundled (dynamic import), never fetched: the guard
+  test forbids `fetch`. Pauses off screen; reduced motion draws the finished frame; if
+  anything fails the old still image (`hero.jpg`, `cta.jpg`) is shown. On screens under
+  640 px the letter is centred so its words aren't cut. The hero drifts with the mouse.
+- **The three steps are a film** (`src/site/Film.tsx`): Due → Draft → Review play by
+  themselves when in view, each panel drawn from one clock (seconds into the step), with
+  a progress line under the tab and a Play/Pause button. Reduced motion: no autoplay,
+  each panel's finished frame. It reuses existing strings (welcome preview, review
+  labels) so only Play/Pause are new.
+- **Website reveals work in every browser**: `.reveal` (whole section) and `.stagger`
+  (children one after another) get `.shown` from an IntersectionObserver in `Site.tsx`;
+  the hidden start state only applies under `.js-reveal`, set by that same effect, so
+  nothing stays invisible without it. Bars inside grow once shown. Metric numbers decode
+  (`Decode.tsx`, real text for screen readers). Small cards lift on hover (`LIFT`,
+  using `translate`, which doesn't fight the `transform` keyframes).
+- **App motion** stays calm and never moves an ancestor of a fixed element: the tab
+  underline slides between tabs (`useNavIndicator` in App.tsx, measured from the link),
+  count badges bump when they change, dialogs and toasts ease in, lists fade in one after
+  another (`fade-list`; opacity only where the tour measures rows and cards, `rise-list`
+  for Overview tiles), Overview numbers count up (`CountUp` rewrites only its own text
+  node, so tests and screen readers see the real value), drafts being written shimmer,
+  and a finished draft fades in. All under `prefers-reduced-motion: no-preference`.
+- **Hand cursor**: Tailwind v4 dropped `cursor: pointer` on buttons; a base rule in
+  index.css restores it for buttons, summaries, selects, checkboxes, radios and their
+  labels (disabled ones keep the arrow).
+- **The website is drawn at 80% from 1024 px up** (`.site-zoom`, CSS `zoom`), the way
+  the owner preferred it with browser zoom at 80%. Viewport heights inside it divide by
+  `--site-z` so the hero still fills the screen. Phones and the app are unchanged.
+
+### For everyone (owner request, Dec 2026)
+- **Open in email**: an approved draft has an "Open in email" menu (the user's mail
+  program, Gmail, Outlook.com, Outlook work/school). It opens a compose link,
+  marks the draft exported (not contacted), and the toast points to Mark as sent.
+  Hidden once a draft is sent. Long bodies are fine: drafts stay under 150 words.
+- **Pause or stop** per contact: `pausedUntil` (ISO date) keeps someone off Due now
+  until that day; `doNotContact` leaves them out of Due now and of any multi-contact
+  write (a banner counts them). Schema v9 fills both on contacts and on trash.
+  `isOnHold` in `src/lib/schedule.ts`.
+- **Calendar reminders**: Due now's "Add these dates to my calendar" downloads an
+  .ics (`src/lib/ics.ts`, RFC 5545 escaping and folding) with an all-day event on the
+  1st of each month in Coming up. Built locally, never fetched.
+- **Imports that just work**: LinkedIn connections, Google Contacts and Outlook
+  CSV exports are detected by their headings (`detectSource`) and mapped without the
+  column screen; LinkedIn's note lines before the header are skipped. `.vcf` contact
+  cards are parsed locally (`src/lib/vcard.ts`) into the same CSV path.
+- **Draft languages vs interface languages**: drafts can be en, fr, de, es, it, pt,
+  nl (`LANGUAGES`); the interface and templates stay EN/FR (`UI_LANGUAGES`,
+  `UiLang`). A draft in a non-UI language is written from the template's version in
+  the interface language, else English, and the write dialog says so. Built-in
+  country defaults are still only FR and MC.
+- **What Relance is for** (`settings.useCase`: business, networking, jobSearch,
+  freelance, nonprofit): chosen on the welcome screen or in Settings. It names the
+  three groups (`groupName`; the stored type stays client/prospect/lead, so filters,
+  schedules and imports don't change) and adds that use's templates
+  (`src/db/packs.ts`). Choosing on the welcome screen with no drafts yet swaps out
+  untouched built-ins of other uses; later choices only add. `typeLabels` lets the
+  user rename each group; the AI gets the group's name (`groupForAi`) instead of
+  the raw type, still through the `contactType` allowlisted field.
+- **Drafting with the user's own AI chat** (no API key needed; the default method
+  without a key): `src/ai/chat.ts` builds one copyable prompt per 10 people from the
+  same `redactForApi` payloads, and reads the pasted JSON back through the same zod
+  schema, language check and dual-form check. Relance makes no network call for it.
+  Failed people get a smaller retry prompt. Drafts are `source: 'chat'`; Rewrite is
+  hidden for them without a key.
+- **The default writing method follows settings once loaded**: the dialogs keep the
+  user's pick in state and derive the default (`chosen ?? defaultMethod(demo)`),
+  because `useSettings` returns defaults on the first render.
+- **The film**: a 15-second promo in the site's look (EN and FR, with the owner's
+  music) in `public/film/`, about 1.9 MB each, poster frames beside them. The home
+  hero has "Watch the film" (a full-screen `<dialog>` with the browser's own
+  controls, Escape/✕/outside click close, pauses on close); How it works has an
+  inline player with `preload="none"`. Served from the same origin, so the CSP is
+  unchanged. Its source page and render script live outside the repo.
+- **Website copy for everyone**: three more home cards (open in email, no AI key
+  needed, use cases), seven languages in the language card and metrics, Gmail,
+  Google Contacts and .vcf in the tools strip, and a How it works intro that names
+  more than clients.
 

@@ -128,6 +128,23 @@ export class RelanceDB extends Dexie {
             for (const d of entry.drafts ?? []) if (d.sentAt === undefined) d.sentAt = null;
           });
       });
+    // v9: pause a contact, or never email them. Existing contacts (and those in
+    // Recently deleted) are neither.
+    this.version(9)
+      .stores({})
+      .upgrade(async (tx) => {
+        const fill = (c: { pausedUntil?: unknown; doNotContact?: unknown }) => {
+          if (c.pausedUntil === undefined) c.pausedUntil = null;
+          if (c.doNotContact === undefined) c.doNotContact = false;
+        };
+        await tx.table('contacts').toCollection().modify(fill);
+        await tx
+          .table('trash')
+          .toCollection()
+          .modify((entry) => {
+            for (const c of entry.contacts ?? []) fill(c);
+          });
+      });
   }
 }
 

@@ -43,7 +43,12 @@
   },
   "languages": {
     "en": "English",
-    "fr": "French"
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "nl": "Dutch"
   },
   "contactTypes": {
     "client": "Client",
@@ -65,7 +70,9 @@
     "lastContacted": "Last contacted",
     "whereMet": "Where you met",
     "openThread": "Left open",
-    "externalId": "Contact ID"
+    "externalId": "Contact ID",
+    "pausedUntil": "Don’t suggest before",
+    "doNotContact": "Don’t email"
   },
   "contacts": {
     "title": "Contacts",
@@ -121,7 +128,9 @@
     "filterNoNotes": "Without notes",
     "clearNoNotes": "Show contacts with notes too",
     "columns": "Columns",
-    "columnsHint": "Show these columns"
+    "columnsHint": "Show these columns",
+    "paused": "Paused until {{date}}",
+    "doNotContact": "Don’t email"
   },
   "form": {
     "addTitle": "Add a contact",
@@ -144,7 +153,13 @@
     "openThreadPlaceholder": "e.g. waiting on their budget decision; said they'd come back to us in the spring",
     "saveAndAddAnother": "Save and add another",
     "addedNext": "{{name}} is saved. Add the next contact, or close when you are done.",
-    "externalIdHint": "The number or code this person has in your own contact list, if you keep one. When you import a file again, the contact with the same ID is updated."
+    "externalIdHint": "The number or code this person has in your own contact list, if you keep one. When you import a file again, the contact with the same ID is updated.",
+    "hold": {
+      "title": "Pause or stop",
+      "hint": "For someone who asked for a break, or who shouldn’t get these emails at all.",
+      "pausedHint": "Due now leaves them out until this day.",
+      "stopHint": "Never suggested, and left out when you write to several people."
+    }
   },
   "import": {
     "title": "Import contacts from a spreadsheet",
@@ -222,6 +237,14 @@
         "billing": "Your Anthropic account has run out of credit. Add credit on the Anthropic website.",
         "unknown": "Something went wrong while matching the columns."
       }
+    },
+    "knownSources": "Exports from LinkedIn (your connections), Google Contacts and Outlook, and contact cards (.vcf) from your phone or Mac, are recognised as they are.",
+    "recognisedSource": "Recognised: {{source}}. The useful columns are filled in; the others are left out.",
+    "sources": {
+      "linkedin": "LinkedIn connections export",
+      "google": "Google Contacts export",
+      "outlook": "Outlook contacts export",
+      "vcard": "contact cards (.vcf)"
     }
   },
   "storage": {
@@ -258,7 +281,14 @@
     "needsFields": "Needs {{fields}}",
     "quoted": "“{{name}}”",
     "willNeedOpenThread_one": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for that contact, so Relance will leave a gap rather than invent what was left open. Fill it in on the contact first for a complete draft.",
-    "willNeedOpenThread_other": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for those contacts, so Relance will leave a gap rather than invent what was left open. Fill it in on each contact first for complete drafts."
+    "willNeedOpenThread_other": "{{count}} of these drafts will need finishing by hand: “Left open” is empty for those contacts, so Relance will leave a gap rather than invent what was left open. Fill it in on each contact first for complete drafts.",
+    "doNotContact_one": "{{count}} person you chose is marked “Don’t email” and is left out.",
+    "doNotContact_other": "{{count}} people you chose are marked “Don’t email” and are left out.",
+    "writtenFromEnglish_one": "{{count}} person gets their email in {{language}}. The AI writes it from this template’s {{fallback}} version.",
+    "writtenFromEnglish_other": "{{count}} people get their email in {{language}}. The AI writes it from this template’s {{fallback}} version.",
+    "methodChat": "Write them in my own AI chat (free)",
+    "methodChatHint": "For Claude, ChatGPT or another AI chat you already use: copy one text in, paste the answer back. No API key needed.",
+    "chatFree": "Free. Your AI chat writes them; Relance sends nothing anywhere."
   },
   "review": {
     "title": "Review",
@@ -300,7 +330,8 @@
     "source": {
       "template": "Template text",
       "ai": "Written with AI",
-      "demo": "Example"
+      "demo": "Example",
+      "chat": "From your AI chat"
     },
     "status": {
       "pending": "Writing…",
@@ -348,7 +379,9 @@
       "demoNote": "Example draft: nothing was sent. This is exactly what would be sent if you added an AI key.",
       "readable": "Shown with the message text expanded so it is easier to read. Copy gives the exact text that was sent.",
       "copy": "Copy",
-      "copied": "Copied"
+      "copied": "Copied",
+      "chatTitle": "What you copied to your AI chat",
+      "chatNote": "This is this person’s part of the text you copied into your AI chat. Nothing else about them was in it: not the surname, email address or phone number, and none of the fields you chose to withhold."
     },
     "rewrite": "Rewrite",
     "rewriteWith": "Rewrite with an instruction",
@@ -392,7 +425,16 @@
       "noPast": "None yet.",
       "unknownTemplate": "Deleted template"
     },
-    "fromNotes": "From your notes:"
+    "fromNotes": "From your notes:",
+    "open": {
+      "button": "Open in email",
+      "hint": "Opens this email, ready to send, in your own email. Relance sends nothing.",
+      "app": "My email program (Outlook, Apple Mail…)",
+      "gmail": "Gmail",
+      "outlook": "Outlook.com",
+      "outlookWork": "Outlook (work or school account)",
+      "done": "Opened in your email. Once you’ve pressed Send there, mark it as sent here."
+    }
   },
   "export": {
     "title": "Export approved drafts",
@@ -519,7 +561,8 @@
         "notes": "Notes",
         "whereMet": "Where you met",
         "openThread": "Left open (an unanswered question, a decision you’re waiting on)"
-      }
+      },
+      "groupField": "Group ({{names}})"
     },
     "voice": {
       "title": "Your writing style",
@@ -572,6 +615,17 @@
       "keyMissing": "No API key: example drafts",
       "nameSet": "Your name: {{name}}",
       "nameMissing": "Your name is missing"
+    },
+    "use": {
+      "title": "What Relance is for",
+      "body": "This names your three groups of contacts and adds templates that fit.",
+      "keepHint": "Templates you already have stay. Delete the ones you don’t need in Templates.",
+      "groupsTitle": "Names of your groups",
+      "groupsHint": "Leave a box empty to keep the suggested name. The AI is told this name, so it knows how you know the person.",
+      "groupLabel": "Instead of “{{name}}”",
+      "added_one": "Added {{count}} template for {{use}}.",
+      "added_other": "Added {{count}} templates for {{use}}.",
+      "changed": "Done. Your groups have their new names."
     }
   },
   "backupReminder": {
@@ -657,7 +711,16 @@
     "manualTitle": "Write to someone else",
     "upcomingNobody": "Nobody, as things stand.",
     "writeThese_one": "Write this email",
-    "writeThese_other": "Write these {{count}} emails"
+    "writeThese_other": "Write these {{count}} emails",
+    "calendar": {
+      "button": "Add these dates to my calendar",
+      "hint": "Downloads a calendar file with a reminder on the 1st of each month a batch is due. Open it to add the dates to Outlook, Google or Apple Calendar.",
+      "summary_one": "Relance: {{name}} ({{count}} person)",
+      "summary_other": "Relance: {{name}} ({{count}} people)",
+      "summaryNobody": "Relance: {{name}}",
+      "description": "Time to write these follow-ups. Open Relance in the browser you always use: {{link}}",
+      "fileName": "relance-reminders.ics"
+    }
   },
   "contactTypesPlural": {
     "client": "clients",
@@ -726,7 +789,7 @@
     "empty": "Start with an empty list",
     "fact1": "Never sends email",
     "fact2": "No account",
-    "fact3": "AI key only when you want real drafts",
+    "fact3": "No AI key needed",
     "previewLabel": "In five seconds you’ll be here",
     "previewCompany": "Maré Studio · Portugal",
     "previewSubject": "A quick hello",
@@ -739,7 +802,12 @@
   },
   "languagesInline": {
     "en": "English",
-    "fr": "French"
+    "fr": "French",
+    "de": "German",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "nl": "Dutch"
   },
   "crash": {
     "title": "Something went wrong on this screen",
@@ -990,7 +1058,9 @@
         "export1": "Email files (.eml)",
         "export1Hint": "open in Outlook, Apple Mail or Thunderbird as new emails",
         "export2": "CSV for Brevo",
-        "export3": "Export 3 emails"
+        "export3": "Export 3 emails",
+        "play": "Play",
+        "pause": "Pause"
       },
       "bento": {
         "title": "Built for the ways follow‑ups go wrong.",
@@ -1003,10 +1073,7 @@
         "notInNotes": "NOT IN NOTES",
         "c2": {
           "title": "The right language, per person",
-          "text": "French for France, English by default, and your own rule for anywhere in between.",
-          "en": "english",
-          "fr": "français",
-          "auto": "set from country",
+          "text": "Seven languages: English, French, German, Spanish, Italian, Portuguese and Dutch. Set per person or by country, never mixed in one email.",
           "mixed": "mixed in one email"
         },
         "c3": {
@@ -1017,6 +1084,28 @@
           "new1": "+ It was good to meet you at the",
           "new2": "+ regional HR meetup.",
           "instruction": "! warmer, no pitch"
+        },
+        "c4": {
+          "title": "Opens in your own email",
+          "text": "An approved draft opens as a new message in Gmail, Outlook or your mail app. You read it once more and press send yourself.",
+          "to": "to",
+          "subject": "subject",
+          "subjectValue": "How did the launch go?",
+          "app": "Mail app"
+        },
+        "c5": {
+          "title": "No AI key needed",
+          "text": "Use the AI chat you already have: copy one request, paste the answer back. With your own key it’s one click, under a cent a draft.",
+          "s1": "Copy the request",
+          "s1Done": "copied",
+          "s2": "Paste it in your AI chat",
+          "s2Done": "answered",
+          "s3": "Paste the answer back",
+          "s3Done": "10 drafts"
+        },
+        "c6": {
+          "title": "For whatever you keep in touch for",
+          "text": "Clients, networking, a job search, freelance work or a non-profit. Pick one and the groups and templates follow, then rename the groups in your own words."
         }
       },
       "sheet": {
@@ -1034,9 +1123,9 @@
         "m2u": "servers",
         "m2": "no account, no database, nothing hosted",
         "m3u": "langs",
-        "m3": "English and French, picked per contact",
+        "m3": "picked per contact, never mixed",
         "m4u": "¢",
-        "m4": "per draft, on your own AI key"
+        "m4": "per draft on your own AI key, or free with your own AI chat"
       },
       "final": {
         "title": "Who have you been meaning to write to?",
@@ -1047,7 +1136,7 @@
       "chip": "How it works",
       "title1": "Four steps,",
       "title2": "a few times a year.",
-      "sub": "Relance is for people who keep in touch with clients, prospects and contacts from events by hand. It remembers who’s due, drafts a personal email for each of them, and leaves the sending to you.",
+      "sub": "Relance is for anyone who keeps in touch by hand: clients, people from your network, recruiters, supporters, people met at events. It remembers who’s due, drafts a personal email for each of them, and leaves the sending to you.",
       "s1": {
         "title": "Bring in your contacts",
         "text": "Import a spreadsheet from Excel, Outlook or a LinkedIn export, or add people one at a time. You confirm what each column means, so nothing is guessed silently.",
@@ -1137,7 +1226,7 @@
       "sub": "Relance has no server and no account. Everything you add is stored in your web browser, on your computer. Here’s exactly what goes where.",
       "p1": {
         "title": "It never sends email",
-        "text": "There’s no email-sending code in Relance, not even switched off. It writes drafts; you press Send in your own email program."
+        "text": "There’s no email-sending code in Relance, not even switched off. It writes drafts and can open them in your own email; you press Send there."
       },
       "p2": {
         "title": "Contacts stay in your browser",
@@ -1149,7 +1238,7 @@
       },
       "fields": {
         "title": "What the AI sees, field by field.",
-        "text": "Drafts are written by Claude, an AI made by Anthropic, using your own key. For each draft it receives only the details it needs to make the email personal.",
+        "text": "Drafts are written by Claude, an AI made by Anthropic, with your own key, or by the AI chat you already use, by copy and paste. Either way, each draft gets only the details it needs to make the email personal.",
         "b1": "Surname, email and phone are filled in on your computer after the draft comes back",
         "b2": "Switch off any sent field in Settings",
         "b3": "A new field stays on your computer unless it’s added on purpose"
@@ -1169,7 +1258,7 @@
         "phone": "phone number",
         "company": "company",
         "countryLang": "country and language",
-        "type": "client, prospect or lead",
+        "type": "their group (client, prospect…)",
         "history": "what you did together",
         "whereMet": "where you met",
         "open": "what was left open",
@@ -1307,6 +1396,112 @@
       },
       "final": "See what it does in five seconds.",
       "finalSub": "It opens with 12 made-up contacts and three example drafts."
+    },
+    "film": {
+      "watch": "Watch the film",
+      "label": "Relance in 15 seconds",
+      "close": "Close the film",
+      "noVideo": "Your browser can’t play this video.",
+      "caption": "15 seconds, sound on: from who’s due to a reply in your inbox."
     }
+  },
+  "useCases": {
+    "business": {
+      "name": "Clients and customers",
+      "hint": "Check-ins, planning and re-engagement for the people you work for."
+    },
+    "networking": {
+      "name": "Networking",
+      "hint": "Keep in touch with the people you meet: catch-ups, thank-yous, reconnecting.",
+      "single": {
+        "client": "Close contact",
+        "prospect": "Contact",
+        "lead": "New connection"
+      },
+      "plural": {
+        "client": "close contacts",
+        "prospect": "contacts",
+        "lead": "new connections"
+      }
+    },
+    "jobSearch": {
+      "name": "Job search",
+      "hint": "Recruiters and people at companies: thank-yous after interviews, application follow-ups, keeping in touch.",
+      "single": {
+        "client": "Recruiter",
+        "prospect": "Company contact",
+        "lead": "New connection"
+      },
+      "plural": {
+        "client": "recruiters",
+        "prospect": "company contacts",
+        "lead": "new connections"
+      }
+    },
+    "freelance": {
+      "name": "Freelance work",
+      "hint": "Past and future clients, plus the people who send you work.",
+      "single": {
+        "client": "Client",
+        "prospect": "Prospect",
+        "lead": "Referral partner"
+      },
+      "plural": {
+        "client": "clients",
+        "prospect": "prospects",
+        "lead": "referral partners"
+      }
+    },
+    "nonprofit": {
+      "name": "A non-profit",
+      "hint": "Supporters, volunteers and partners: thank-yous, volunteer check-ins, year-end thanks.",
+      "single": {
+        "client": "Supporter",
+        "prospect": "Volunteer",
+        "lead": "Partner"
+      },
+      "plural": {
+        "client": "supporters",
+        "prospect": "volunteers",
+        "lead": "partners"
+      }
+    },
+    "question": "What are your follow-ups for?",
+    "changeHint": "Names your three groups of contacts and adds matching templates. You can change it later in Settings."
+  },
+  "groups": {
+    "ownPlural": "{{name}} contacts"
+  },
+  "chat": {
+    "title": "Write with your own AI chat",
+    "intro": "Copy the text below into Claude, ChatGPT or another AI chat, then paste its whole answer back here. Relance checks every draft before it goes to Review.",
+    "step1": "1. Copy this into your AI chat",
+    "step2": "2. Paste its answer here",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "open": "Open {{name}}",
+    "privacy": "It holds only what Relance would send to its AI: no surnames, email addresses or phone numbers. Your chat app’s own terms apply to what you paste there; if you don’t want it used to train their AI, check that setting in the app.",
+    "pastePlaceholder": "Paste the whole answer, even if it has extra text around it.",
+    "read": "Add these drafts",
+    "soFar_one": "{{count}} draft added so far.",
+    "soFar_other": "{{count}} drafts added so far.",
+    "someFailed_one": "{{count}} answer couldn’t be used",
+    "someFailed_other": "{{count}} answers couldn’t be used",
+    "retryHint": "The text above now covers only these people. Copy it into a new chat and paste the answer again, or skip them.",
+    "problem": {
+      "missing": "no answer for them",
+      "unreadable": "the answer was incomplete",
+      "wrongLanguage": "written in the wrong language",
+      "dualForm": "used a form like “ravi(e)”"
+    },
+    "unreadable": "Relance couldn’t find the drafts in this answer. Paste the chat’s whole reply, starting with [ and ending with ].",
+    "skipThese": "Skip these people",
+    "stopHere": "Stop here",
+    "openReview": "Open Review",
+    "finished_one": "{{count}} of {{total}} drafts are ready in Review.",
+    "finished_other": "{{count}} of {{total}} drafts are ready in Review.",
+    "nobody": "Nobody here can get this template.",
+    "part_one": "Part {{n}} of {{total}}: {{count}} person",
+    "part_other": "Part {{n}} of {{total}}: {{count}} people"
   }
 }

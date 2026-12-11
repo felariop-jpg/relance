@@ -9,6 +9,7 @@ import { LanguagesSection } from './LanguagesSection';
 import { PrivacySection } from './PrivacySection';
 import { TemplatesSection } from './TemplatesSection';
 import { VoiceSection } from './VoiceSection';
+import { UseSection } from './UseSection';
 import { YouSection } from './YouSection';
 import { activeSection } from './activeSection';
 
@@ -27,6 +28,7 @@ const GROUPS = [
     id: 'emails',
     title: 'settings.groups.emails',
     sections: [
+      ['use', 'settings.use.title'],
       ['you', 'settings.you.title'],
       ['languages', 'settings.languages.title'],
       ['voice', 'settings.voice.title'],
@@ -151,6 +153,7 @@ export function SettingsScreen() {
           <PrivacySection />
           <CostSection />
           <GroupLabel>{t('settings.groups.emails')}</GroupLabel>
+          <UseSection />
           <YouSection />
           <LanguagesSection />
           <VoiceSection />

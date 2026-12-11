@@ -1,5 +1,6 @@
-import type { Contact, Lang, Settings, Template } from '../db/schema';
+import { GENDERED_LANGUAGES, type Contact, type Lang, type Settings, type Template, type UiLang } from '../db/schema';
 import { resolveLanguage } from '../lib/language';
+import { groupForAi } from '../lib/groupNames';
 import { MAX_OUTPUT_TOKENS, MODEL } from './model';
 import { notesAvailable, redactForApi, type RedactedContact } from './redact';
 import { draftTool, TOOL_NAME } from './schema';
@@ -9,7 +10,7 @@ export const SYSTEM_PROMPT = `You write short, personal follow-up emails. The pe
 
 Rules:
 1. Unknown values (this rule outranks fluency and every other rule). If the data shows that something exists but not what it is (a book or article the sender mentioned, a person's name, a date, a figure, a title, a place, the answer to a question the contact asked, or anything about the sender's own services, prices, experience or availability), do not supply a value: not a plausible one, not a real-world one, and not one explained or hedged in personalizationUsed. Put a visible placeholder in the email instead, in square brackets and capital letters, in the email's language, for example [TITLE OF THE BOOK] / [TITRE DU LIVRE], or [YOUR ANSWER ABOUT REMOTE TEAMS] / [VOTRE RÉPONSE SUR LES ÉQUIPES À DISTANCE]. The sender fills it in before sending. Use square brackets for nothing else.
-2. Write the whole email in the language given in "language" ("en" = English, "fr" = French). Never mix languages in one email, even if the notes or the template are in another language: render what you use from them in the email's language, never word for word from the other language.
+2. Write the whole email in the language given in "language" ("en" = English, "fr" = French, "de" = German, "es" = Spanish, "it" = Italian, "pt" = Portuguese, "nl" = Dutch). Never mix languages in one email, even if the notes or the template are in another language: render what you use from them in the email's language, never word for word from the other language.
 3. Keep the body under 150 words, in short paragraphs of one to three sentences.
 4. Opening. When "notesAvailable" is true, the first sentence after the greeting must be built from this contact's own specifics (something written in their notes, serviceHistory or whereMet). It must not be generic framing about the season, the time of year, the passing of time or why you are writing. When "notesAvailable" is false, do not invent any personal detail: open as "openingApproach" describes, and say plainly in personalizationUsed that no notes were available. If "openingApproach" conflicts with template.purpose, the purpose wins. Never use stock openings such as "Spring always feels like a good moment", "look up from the day-to-day", "it seemed a good moment to say hello", "It's been a while and I thought of you", "As the year winds down", « lever la tête du quotidien », « Alors que l'année se termine » or « Cela fait un moment ». Every recipient's email must read as written for them: two people must never receive the same opening sentence.
 5. Facts. State only facts that are written in "notes" or "serviceHistory". You may reword a fact, but never add to it: no motive, reason, cause, feeling, outcome, circumstance or context that is not written there. If the notes say someone ran a race, do not say why, how it went or what it meant to them; if they mention a change at work, do not guess how it is going or how people feel about it. When unsure whether something is written, leave it out. Never invent shared history, events, statistics, names or dates. Consequences: do not state or imply that a fact caused, changed or will change the contact's plans, priorities, situation, work or circumstances, whether said plainly or hedged ("I imagine", "I expect", « j'imagine que », « sans doute »). A mild, friendly remark about the ordinary character of a stated fact is welcome, because it claims nothing about consequences and keeps the email warm. Where the line is:
@@ -19,7 +20,7 @@ Rules:
 7. No pressure and no artificial urgency. Never write "just following up", "circling back", "I wanted to reach out", "touching base", "je me permets de vous relancer" or "je reviens vers vous".
 8. End with a low-commitment invitation (for example, that they are welcome to reply whenever it suits them). Do not ask for a meeting or a call.
 9. Each kind of email has one job, given in "template.purpose"; do that job and only that one. "otherTemplates" lists the sender's other kinds of email and their jobs: do not drift into them. In particular, a check-in asks how the person is doing now and does not revisit past work beyond acknowledging that you know each other; a re-engagement leans on the time since you last spoke and on the specific thing left unresolved; a post-event email is about where you met ("whereMet") and what you talked about there; a greeting mentions no work at all. Follow "template.instructions" for what the email must achieve, contain and avoid. There is no model email to follow: the wording is yours, built from this contact's data.
-10. In French, use "vous", and never assume the recipient's gender. For words about the sender: if "senderGender" is "feminine" or "masculine", make them agree with it, consistently. If "senderGender" is "unspecified", write every sentence about the sender so that it needs no gender agreement at all (for example « ce sera avec plaisir » or « j'en serais heureux » becomes « ce serait un plaisir »). Never write a dual form such as « ravi(e) », « certain·e » or « heureux/se ».
+10. Address the recipient formally where the language has a formal form: French "vous", German "Sie", Spanish "usted", Italian "Lei", Dutch "u"; in Portuguese, address them politely without assuming their gender. Never assume the recipient's gender. For words about the sender in French, Spanish, Italian or Portuguese: if "senderGender" is "feminine" or "masculine", make them agree with it, consistently. If "senderGender" is "unspecified", write every sentence about the sender so that it needs no gender agreement at all (for example « ce sera avec plaisir » or « j'en serais heureux » becomes « ce serait un plaisir »; "encantado" becomes "será un placer"). Never write a dual form such as « ravi(e) », « certain·e », « heureux/se » or "encantado/a".
 11. If "extraInstruction" is present, apply it, as long as it does not break the rules above.
 12. Dates. "today" is today's date (YYYY-MM-DD); your own sense of the current year is not reliable. Work out every relative time reference ("last year", "this spring", "next year", "recently") from "today" and from dates written in the contact's data. Do not name a specific year unless that year is written in the contact's data. Never call something "last year", "this year" or "recent" unless a date in the data, compared with "today", shows it; otherwise leave the time reference out. For wishes about the coming year, write "the year ahead" rather than a year number.
 
@@ -71,7 +72,8 @@ export interface PromptInput {
   settings: Pick<
     Settings,
     'withheldFields' | 'defaultLanguage' | 'countryLanguageOverrides' | 'voiceSamples' | 'uiLanguage' | 'senderGender'
-  >;
+  > &
+    Partial<Pick<Settings, 'useCase' | 'typeLabels'>>;
   /** Optional regeneration instruction ("shorter", "plus formel"). */
   instruction?: string;
   /** The sender's other kinds of email (same language where possible), so the model can tell them apart. */
@@ -84,7 +86,7 @@ export interface PromptInput {
 export interface PromptData {
   today: string;
   language: Lang;
-  reportLanguage: Lang;
+  reportLanguage: UiLang;
   notesAvailable: boolean;
   withheldByUser: string[];
   template: { name: string; purpose: string; instructions: string };
@@ -94,7 +96,7 @@ export interface PromptData {
   contact: RedactedContact;
   voiceSamples?: string[];
   extraInstruction?: string;
-  /** Only for French drafts: how words about the sender agree. */
+  /** Only for languages where words about the sender agree (French, Spanish, Italian, Portuguese). */
   senderGender?: Settings['senderGender'];
 }
 
@@ -115,8 +117,12 @@ export function buildPromptData({ contact, template, settings, instruction, toda
     },
     otherTemplates: otherTemplates.filter((t) => t.purpose.trim()),
   };
+  // The group as the sender names it ("volunteer", "recruiter"), so the AI knows the relationship.
+  if (data.contact.contactType !== undefined) {
+    data.contact.contactType = groupForAi({ useCase: settings.useCase ?? 'business', typeLabels: settings.typeLabels ?? {} }, contact.contactType);
+  }
   if (!data.notesAvailable) data.openingApproach = chooseOpeningApproach(contact, template, settings);
-  if (data.language === 'fr') data.senderGender = settings.senderGender ?? 'unspecified';
+  if (GENDERED_LANGUAGES.includes(data.language)) data.senderGender = settings.senderGender ?? 'unspecified';
   if (samples.length > 0) data.voiceSamples = samples;
   if (instruction?.trim()) data.extraInstruction = instruction.trim();
   return data;

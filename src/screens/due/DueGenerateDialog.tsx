@@ -1,3 +1,4 @@
+import { ChatDraftsDialog } from '../review/ChatDraftsDialog';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { enqueueDrafts } from '../../ai/batch';
@@ -11,7 +12,7 @@ import { useSettings } from '../../db/settings';
 import { missingOpenThread, type TemplateFamily } from '../../db/templates';
 import { showToast } from '../../lib/toast';
 import { href } from '../../nav';
-import { MethodPicker, type Method } from '../review/MethodPicker';
+import { defaultMethod, MethodPicker, type Method } from '../review/MethodPicker';
 
 export interface DueJob {
   family: TemplateFamily;
@@ -21,13 +22,20 @@ export interface DueJob {
 export function DueGenerateDialog({ jobs, onClose }: { jobs: DueJob[]; onClose: () => void }) {
   const { t } = useTranslation();
   const settings = useSettings();
-  const [method, setMethod] = useState<Method>('ai');
+  // Settings load a moment after the dialog opens, so the default follows them until the user picks.
+  const [picked, setMethod] = useState<Method | null>(null);
+  const [chatting, setChatting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const count = jobs.reduce((n, j) => n + j.contacts.length, 0);
   const demo = !settings.apiKey.trim();
+  const method = picked ?? defaultMethod(demo);
 
   async function submit() {
+    if (method === 'chat') {
+      setChatting(true);
+      return;
+    }
     setBusy(true);
     setFailed(false);
     try {
@@ -47,6 +55,8 @@ export function DueGenerateDialog({ jobs, onClose }: { jobs: DueJob[]; onClose: 
       setBusy(false);
     }
   }
+
+  if (chatting) return <ChatDraftsDialog groups={jobs} onClose={onClose} />;
 
   return (
     <Modal

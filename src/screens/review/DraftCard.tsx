@@ -5,9 +5,14 @@ import { AutoTextarea } from '../../components/AutoTextarea';
 import { Banner } from '../../components/Banner';
 import { Button } from '../../components/Button';
 import { inputClass } from '../../components/Field';
-import { CheckIcon, InfoIcon, TrashIcon, WarningIcon } from '../../components/icons';
-import { editDraftText, isWaitingToSend, setDraftStatus } from '../../db/drafts';
+import { CheckIcon, InfoIcon, MailIcon, TrashIcon, WarningIcon } from '../../components/icons';
+import { editDraftText, isWaitingToSend, markExported, setDraftStatus } from '../../db/drafts';
+import { Menu, menuItemClass } from '../../components/Menu';
+import { COMPOSE_TARGETS, openCompose, type ComposeTarget } from '../../export/compose';
+import { showToast } from '../../lib/toast';
+import { todayIso } from '../../lib/dates';
 import { MarkSentForm } from './MarkSent';
+import { useSettings } from '../../db/settings';
 import type { Contact, Draft, Template } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
 import { unknownPlaceholders } from '../../lib/placeholders';
@@ -34,6 +39,7 @@ export const DraftCard = forwardRef<
   }
 >(function DraftCard({ draft, contact, template, active, onActivate, onRemove }, ref) {
   const { t, i18n } = useTranslation();
+  const settings = useSettings();
   const id = useId();
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
@@ -82,6 +88,16 @@ export const DraftCard = forwardRef<
   const busy = draft.status === 'pending' || draft.status === 'failed';
   const blocked = missing.length > 0;
   const skipped = draft.status === 'skipped';
+
+  const canOpen = approved && !blocked && !draft.sentAt && Boolean(contact);
+  // A draft from the person's own AI chat can only be rewritten with an API key (or written again from the chat).
+  const canRewrite = !(draft.source === 'chat' && !settings.apiKey.trim());
+  const openIn = async (target: ComposeTarget) => {
+    await flush();
+    openCompose(target, { to: contact?.email ?? '', subject, body });
+    if (!draft.exportedAt) await markExported([draft], { markContacted: false, today: todayIso() });
+    showToast({ tone: 'success', message: t('review.open.done') });
+  };
 
   const rewrite = (text: string) => {
     setAsking(false);
@@ -133,9 +149,9 @@ export const DraftCard = forwardRef<
             <span className="h-3 w-3 animate-pulse rounded-full bg-accent-600" />
             {t('review.writing')}
           </p>
-          <div className="h-3 w-2/3 animate-pulse rounded bg-stone-200" />
-          <div className="h-3 w-full animate-pulse rounded bg-stone-200" />
-          <div className="h-3 w-5/6 animate-pulse rounded bg-stone-200" />
+          <div className="shimmer h-3 w-2/3 rounded bg-stone-200" />
+          <div className="shimmer h-3 w-full rounded bg-stone-200" />
+          <div className="shimmer h-3 w-5/6 rounded bg-stone-200" />
         </div>
       ) : draft.status === 'failed' ? (
         <div className="px-4 py-4">
@@ -155,7 +171,7 @@ export const DraftCard = forwardRef<
           </Banner>
         </div>
       ) : (
-      <div className="space-y-3 px-4 py-3">
+      <div className="fade-in space-y-3 px-4 py-3">
         <Personalization draft={draft} />
 
         <div>
@@ -199,7 +215,11 @@ export const DraftCard = forwardRef<
 
       {draft.payloadJson && draft.source !== 'template' && draft.status !== 'pending' && (
         <div data-tour="draft-payload" className="px-4 pb-3">
-          <PayloadPanel payloadJson={draft.payloadJson} demo={draft.source === 'demo'} />
+          <PayloadPanel
+            payloadJson={draft.payloadJson}
+            demo={draft.source === 'demo'}
+            {...(draft.source === 'chat' ? { title: t('review.payload.chatTitle'), note: t('review.payload.chatNote') } : {})}
+          />
         </div>
       )}
 
@@ -226,9 +246,41 @@ export const DraftCard = forwardRef<
           className="min-h-11 sm:min-h-0"
           onClick={() => void setDraftStatus([draft.id], approved ? 'generated' : 'approved')}
         >
-          <CheckIcon />
+          <CheckIcon key={approved ? 'on' : 'off'} className={approved ? 'pop' : undefined} />
           {approved ? t('review.approved') : t('review.approve')}
         </Button>
+        {canOpen && (
+          <Menu
+            align="left"
+            direction="up"
+            buttonClassName="press inline-flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 sm:min-h-8"
+            button={
+              <>
+                <MailIcon />
+                {t('review.open.button')}
+              </>
+            }
+          >
+            {(close) => (
+              <>
+                <p className="px-3 pt-2 pb-1 text-xs text-stone-600">{t('review.open.hint')}</p>
+                {COMPOSE_TARGETS.map((target) => (
+                  <button
+                    key={target}
+                    type="button"
+                    className={menuItemClass}
+                    onClick={() => {
+                      close();
+                      void openIn(target);
+                    }}
+                  >
+                    {t(`review.open.${target}`)}
+                  </button>
+                ))}
+              </>
+            )}
+          </Menu>
+        )}
         <Button
           aria-pressed={skipped}
           disabled={busy}
@@ -237,24 +289,28 @@ export const DraftCard = forwardRef<
         >
           {skipped ? t('review.skipped') : t('review.skip')}
         </Button>
-        <Button
-          className="min-h-11 sm:min-h-0"
-          disabled={draft.status === 'pending'}
-          onClick={() => rewrite('')}
-          title={t('review.rewrite')}
-        >
-          <RefreshIcon />
-          {t('review.rewrite')}
-        </Button>
-        <Button
-          variant="ghost"
-          className="min-h-11 sm:min-h-0"
-          disabled={draft.status === 'pending'}
-          aria-expanded={asking}
-          onClick={() => setAsking((v) => !v)}
-        >
-          {t('review.rewriteWith')}
-        </Button>
+        {canRewrite && (
+          <>
+            <Button
+              className="min-h-11 sm:min-h-0"
+              disabled={draft.status === 'pending'}
+              onClick={() => rewrite('')}
+              title={t('review.rewrite')}
+            >
+              <RefreshIcon />
+              {t('review.rewrite')}
+            </Button>
+            <Button
+              variant="ghost"
+              className="min-h-11 sm:min-h-0"
+              disabled={draft.status === 'pending'}
+              aria-expanded={asking}
+              onClick={() => setAsking((v) => !v)}
+            >
+              {t('review.rewriteWith')}
+            </Button>
+          </>
+        )}
         <Button variant="ghost" className="min-h-11 sm:min-h-0" onClick={() => onRemove(draft)}>
           <TrashIcon />
           {t('review.remove')}
