@@ -59,7 +59,7 @@ C'est le navigateur lui-même qui garantit cela : Relance lui indique qu'il ne p
 
 Chaque brouillon comporte une section **« Ce qui a été envoyé à l'IA »**. Ouvrez-la pour voir les informations exactes qui ont quitté votre navigateur pour cet e-mail. Vous pouvez les copier, par exemple dans un document de conformité.
 
-En mode démo (sans clé API), rien n'est envoyé. La même section montre ce qui *serait* envoyé.
+Sans clé API (brouillons d'exemple), rien n'est envoyé. La même section montre ce qui *serait* envoyé.
 
 ## Choisir d'envoyer moins
 

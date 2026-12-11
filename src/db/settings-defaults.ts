@@ -25,5 +25,6 @@ export function defaultSettings(uiLanguage: Lang = browserLanguage()): Settings 
     contactColumns: [],
     startFreshOffer: false,
     tourExampleIds: [],
+    theme: 'dark',
   };
 }

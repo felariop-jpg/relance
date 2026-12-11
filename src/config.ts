@@ -1,5 +1,4 @@
 /** The source repository (for developers; may be private). */
-export const REPO_URL = 'https://github.com/felariop-jpg/relance';
 
 /** Anthropic's public price list (a link the user opens; never fetched). */
 export const PRICING_URL = 'https://www.anthropic.com/pricing';

@@ -140,6 +140,8 @@ README notes that swapping models is a one-line change.
 
 - Five screens only (Overview, Contacts, Due now, Review, Settings) plus first-run flow.
   (Was four; Overview added at the owner's request, see "Look and navigation" below.)
+  The public website pages (home, how it works, privacy, guide, about) are separate
+  from the app; see "Redesign" below.
 - Schedule rules are `{ month, minGapDays }`. No cron parser.
 - User-facing docs: plain language, no jargon, no "simply", no assumed context.
 - Run `npm test` and `npm run build` before calling a phase done.
@@ -314,7 +316,7 @@ README notes that swapping models is a one-line change.
 - **API key check** uses the free models-list endpoint, never a generation.
 - **Voice samples** go in the payload only when present; the Settings hint will
   ask users to remove names and private details before pasting.
-- **Docs links** point to the GitHub repo (`REPO_URL` in `src/config.ts`).
+- **Docs links** point to the guides built into the site (`docUrl()`), never to GitHub.
 
 ### Phase 4 decisions
 - **"Rewrite"**, not "Regenerate", in the UI (plainer). `r` rewrites at once
@@ -486,7 +488,8 @@ README notes that swapping models is a one-line change.
   contact details go in the repository.
 - **Guides index**: `docs/README.md` (GitHub's folder view) is also built as
   `docs/index.html` on the site, since a private repository hides GitHub from the user.
-  deployment.md is published too, for whoever maintains the site.
+  deployment.md is **not** published (it is about GitHub hosting; the owner keeps
+  GitHub details off the site). It stays in the repository.
 
 ### Template purposes and "where you met" (snapshot review)
 - Every template has a `purpose` (its one job) sent to the model, plus
@@ -637,4 +640,49 @@ README notes that swapping models is a one-line change.
 - **Overview**: "Without notes" ends with "Add notes for N people". A filter link
   opened while Contacts is already showing replaces the filters (`linkFilterKey`).
 - **First run**: the card sits a fixed distance from the top, so steps don't jump.
+
+### Redesign (owner request, Dec 2026)
+- **Look**: black and greys with one accent, orange `--color-signal` (#ff6b45), plus green
+  for done/approved. Inter Variable for headings (`font-display`), Geist for text, Geist
+  Mono for small labels and numbers, all self-hosted (`@fontsource-variable/*`, CSP
+  `font-src 'self'`). Square buttons, 12 px cards, round chips. The token is called
+  "signal", never a mail-service name: `guards.test.ts` blocks those words.
+- **Dark by default, light available** (`settings.theme`, sun/moon button in the header).
+  Theming remaps Tailwind's palette variables under `:root[data-theme="dark"]` in
+  `src/index.css`, so components keep using `stone-*`/`accent-*`/`white`/`black`. In dark,
+  `white` and `black` swap (the primary button becomes white with dark text). Older saved
+  settings have no `theme` and fall back to the default (dark). `applyTheme` in
+  `src/lib/theme.ts` sets `data-theme` and the theme-color meta.
+- **The website is always dark** and uses literal colours (`text-[#fff]`, `bg-[#000]`),
+  never `white`/`black` utilities, which flip in dark mode.
+- **Website routes** live in the same app: `#/home`, `#/how`, `#/privacy`, `#/guide`,
+  `#/about` (`SITE_ROUTES`). In-page sections use `#/guide?section=<id>`, never a bare
+  `#id` (that would break hash routing). The site code is lazy-loaded (`src/site/`), so
+  people who go straight to the app never download it.
+- **Entry rule** (`entryRoute`): a plain visit goes to the app (Overview, or Contacts when
+  empty) for anyone with contacts or a finished welcome; first-time visitors see `#/home`.
+  "Open Relance" goes to `#/overview`, where the welcome shows while `firstRunDone` is
+  false. Checked by loading data with the previous live build and reopening the same
+  origin with this one: every contact, draft and setting kept, lands on Overview.
+- **Free, plainly**: no "demo", "trial" or "free demo" wording anywhere a user reads.
+  Without a key, Relance writes "Example drafts" (header label and banner). The
+  only cost ever mentioned is the user's own AI key, under a cent per draft.
+- **No GitHub, no open-source talk on the site or in the app.** The About page shows
+  the maker (photo, LinkedIn) and never names a company, an employer or a user.
+- **Welcome is one screen**: "Show me with sample contacts" loads the samples, writes
+  three example drafts and opens Review (no tour; the start-fresh banner is queued);
+  "Use my own contacts" opens the import, then the tour; "Start with an empty list"
+  goes to Contacts. The API key is added later in Settings (no key step).
+- **Motion** is gated on `prefers-reduced-motion: no-preference`. App screens only fade
+  in (a transform would break the fixed export bar and the tour ring); the website uses
+  rise/settle and scroll-driven reveals where `animation-timeline` is supported. No
+  glows, orbs or pulsing dots.
+- **Art**: `public/art/hero.jpg` and `cta.jpg` (a letter drawn in characters), `owen.jpg`
+  (About), `public/og.jpg` (1200×630 link preview; `og:` and Twitter tags in index.html
+  use absolute URLs on the current domain). Favicon: the envelope mark.
+- **Phones**: nav tabs are 13 px with tighter gaps below 640 px so all five fit on one
+  line in English; the Review export bar shows only its button there.
+- **Guide screenshots** were retaken in the dark look (1280×720 at 1.25×) with the clock
+  fixed to an April morning so Due now has people in it; the key check was answered
+  locally, so no key was used.
 

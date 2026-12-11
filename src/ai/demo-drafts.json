@@ -109,8 +109,8 @@
     }
   },
   "generic": {
-    "en": ["I hope you are keeping well.", "Example draft: no notes were used, because this is demo mode."],
-    "fr": ["J'espère que vous allez bien.", "Brouillon d'exemple : aucune note n'a été utilisée, car c'est le mode démo."]
+    "en": ["I hope you are keeping well.", "Example draft: no notes were used, because there is no AI key yet."],
+    "fr": ["J'espère que vous allez bien.", "Brouillon d'exemple : aucune note n'a été utilisée, car il n'y a pas encore de clé IA."]
   },
   "noNotes": {
     "en": "No notes were available for this contact, so this example is not personalised.",

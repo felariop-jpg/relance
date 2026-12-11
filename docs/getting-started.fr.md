@@ -13,41 +13,34 @@ Ce guide vous accompagne jusqu'à vos premiers e-mails de suivi. Comptez environ
 ## Partie 1 : Ouvrir Relance
 
 1. Ouvrez votre navigateur web.
-2. Allez sur **https://felariop-jpg.github.io/relance/**.
-3. Ajoutez la page à vos favoris, pour la retrouver facilement.
+2. Allez sur **https://felariop-jpg.github.io/relance/**. La première fois, une courte page explique ce que fait Relance.
+3. Cliquez sur **Ouvrir Relance**.
+4. Ajoutez la page à vos favoris, pour la retrouver facilement.
 
    Ouvrez toujours Relance dans le même navigateur, sur le même ordinateur. Vos contacts sont enregistrés dans ce navigateur, pas en ligne.
 
-4. En haut à droite, cliquez sur **Français** si l'écran est en anglais.
-5. Lisez l'écran d'accueil. Il explique ce que fait Relance, et qu'il n'envoie jamais d'e-mail tout seul.
+5. Si l'écran est en anglais, cliquez sur **Français** sur l'écran d'accueil.
 
    ![Écran d'accueil](screenshots/fr-welcome.jpg)
 
-6. Cliquez sur **Suivant**.
+## Partie 2 : Choisir comment commencer
 
-## Partie 2 : Connecter l'IA (facultatif)
+L'écran d'accueil propose trois choix.
 
-1. Si vous avez une clé API, collez-la dans le champ.
+- **Pour essayer Relance d'abord :** cliquez sur **Me montrer avec des contacts d'exemple**. Relance ajoute douze personnes fictives, rédige trois brouillons d'exemple pour elles et ouvre la **Relecture**, pour que vous voyiez à quoi ressemble un brouillon. Quand vous êtes prêt à passer à vos propres contacts, la page **Contacts** affiche un bandeau : cliquez sur **Commencer avec mes propres contacts** pour supprimer les personnes fictives et leurs brouillons.
+- **Pour importer votre tableur :** cliquez sur **Utiliser mes propres contacts**, puis suivez les étapes de « Importer un tableur » ci-dessous.
+- **Pour commencer avec une liste vide :** cliquez sur **Commencer avec une liste vide**, puis ajoutez les contacts un par un avec **Ajouter un contact**.
 
-   ![L'étape de la clé API](screenshots/fr-welcome-api-key.jpg)
-
-2. Cliquez sur **Suivant**.
-
-   Si vous n'avez pas encore de clé, cliquez quand même sur **Suivant**. Relance fonctionne alors en mode démo : les brouillons sont des exemples écrits à l'avance. Vous pourrez ajouter une clé plus tard, dans les **Réglages**.
+Pas besoin de clé API pour commencer. Sans clé, Relance écrit des brouillons d'exemple, préparés à l'avance, pour que vous voyiez comment tout fonctionne. Pour de vrais brouillons rédigés à partir de vos notes, ajoutez une clé dans les **Réglages** : le guide [Obtenir une clé API](api-key.fr.md) explique comment.
 
 ### Se repérer
 
 - Les onglets en haut sont **Vue d'ensemble**, **Contacts**, **À relancer**, **Relecture** et **Réglages**. Dès que vous avez des contacts, Relance s'ouvre sur la **Vue d'ensemble** : ce qu'il reste à configurer, combien de personnes sont à relancer ce mois-ci, quels brouillons attendent, et des boutons pour ce que vous faites le plus souvent.
-- À côté du choix de langue, une petite étiquette indique **Mode démo** (pas encore de clé API) ou **IA connectée** (une clé est enregistrée). Cliquez dessus pour ouvrir le réglage de la clé.
-- Le bouton **?** en haut à droite ouvre le menu d'aide : **Visite guidée** relance la visite, et des liens mènent à ce guide et à la page sur la confidentialité.
+- À côté du choix de langue, une petite étiquette indique **Brouillons d'exemple** (pas encore de clé API) ou **IA connectée** (une clé est enregistrée). Cliquez dessus pour ouvrir le réglage de la clé.
+- Le bouton soleil ou lune passe de l'apparence sombre à l'apparence claire. Il ne change rien d'autre.
+- Le bouton **?** en haut à droite ouvre le menu d'aide : **Visite guidée** lance la visite, et des liens mènent au guide et à la page sur la confidentialité.
 
 ## Partie 3 : Ajouter vos contacts
-
-Cet écran propose trois choix.
-
-- **Pour essayer Relance d'abord :** cliquez sur **Charger les contacts d'exemple**. Vous obtenez douze personnes fictives, que vous pourrez supprimer ensuite.
-- **Pour commencer avec une liste vide :** cliquez sur **Commencer avec une liste vide**, puis ajoutez les contacts un par un avec **Ajouter un contact**.
-- **Pour importer votre tableur :** suivez les étapes ci-dessous.
 
 ### Importer un tableur
 
@@ -56,7 +49,7 @@ Cet écran propose trois choix.
    - Dans Excel : **Fichier → Enregistrer sous**, puis choisissez **CSV UTF-8**.
    - Dans Numbers : **Fichier → Exporter vers → CSV**.
    - Dans Google Sheets : **Fichier → Télécharger → Valeurs séparées par des virgules (.csv)**.
-3. De retour dans Relance, cliquez sur **Importer un tableur**.
+3. De retour dans Relance, cliquez sur **Utiliser mes propres contacts** sur l’écran d’accueil, ou sur **Importer un tableur** dans la page **Contacts**.
 4. Cliquez sur **Choisir un fichier** et sélectionnez le fichier CSV que vous venez d'enregistrer.
 5. Si Relance reconnaît toutes les colonnes (par exemple un fichier exporté depuis Relance), il indique combien de contacts sont prêts et passe directement à l'étape 6. Cliquez sur **Ajuster les colonnes** si vous voulez quand même les vérifier.
 

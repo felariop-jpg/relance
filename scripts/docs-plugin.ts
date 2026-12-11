@@ -18,7 +18,6 @@ export const PAGES: [source: string, page: string][] = [
   ['docs/templates.md', 'templates'],
   ['docs/templates.fr.md', 'templates.fr'],
   ['docs/eml-compatibility.md', 'eml-compatibility'],
-  ['docs/deployment.md', 'deployment'],
   ['PRIVACY.md', 'privacy'],
   ['PRIVACY.fr.md', 'privacy.fr'],
 ];
