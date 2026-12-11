@@ -285,7 +285,10 @@
     "doNotContact_one": "{{count}} person you chose is marked “Don’t email” and is left out.",
     "doNotContact_other": "{{count}} people you chose are marked “Don’t email” and are left out.",
     "writtenFromEnglish_one": "{{count}} person gets their email in {{language}}. The AI writes it from this template’s {{fallback}} version.",
-    "writtenFromEnglish_other": "{{count}} people get their email in {{language}}. The AI writes it from this template’s {{fallback}} version."
+    "writtenFromEnglish_other": "{{count}} people get their email in {{language}}. The AI writes it from this template’s {{fallback}} version.",
+    "methodChat": "Write them in my own AI chat (free)",
+    "methodChatHint": "For Claude, ChatGPT or another AI chat you already use: copy one text in, paste the answer back. No API key needed.",
+    "chatFree": "Free. Your AI chat writes them; Relance sends nothing anywhere."
   },
   "review": {
     "title": "Review",
@@ -327,7 +330,8 @@
     "source": {
       "template": "Template text",
       "ai": "Written with AI",
-      "demo": "Example"
+      "demo": "Example",
+      "chat": "From your AI chat"
     },
     "status": {
       "pending": "Writing…",
@@ -375,7 +379,9 @@
       "demoNote": "Example draft: nothing was sent. This is exactly what would be sent if you added an AI key.",
       "readable": "Shown with the message text expanded so it is easier to read. Copy gives the exact text that was sent.",
       "copy": "Copy",
-      "copied": "Copied"
+      "copied": "Copied",
+      "chatTitle": "What you copied to your AI chat",
+      "chatNote": "This is this person’s part of the text you copied into your AI chat. Nothing else about them was in it: not the surname, email address or phone number, and none of the fields you chose to withhold."
     },
     "rewrite": "Rewrite",
     "rewriteWith": "Rewrite with an instruction",
@@ -783,7 +789,7 @@
     "empty": "Start with an empty list",
     "fact1": "Never sends email",
     "fact2": "No account",
-    "fact3": "AI key only when you want real drafts",
+    "fact3": "No AI key needed",
     "previewLabel": "In five seconds you’ll be here",
     "previewCompany": "Maré Studio · Portugal",
     "previewSubject": "A quick hello",
@@ -1439,5 +1445,37 @@
   },
   "groups": {
     "ownPlural": "{{name}} contacts"
+  },
+  "chat": {
+    "title": "Write with your own AI chat",
+    "intro": "Copy the text below into Claude, ChatGPT or another AI chat, then paste its whole answer back here. Relance checks every draft before it goes to Review.",
+    "step1": "1. Copy this into your AI chat",
+    "step2": "2. Paste its answer here",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "open": "Open {{name}}",
+    "privacy": "It holds only what Relance would send to its AI: no surnames, email addresses or phone numbers. Your chat app’s own terms apply to what you paste there; if you don’t want it used to train their AI, check that setting in the app.",
+    "pastePlaceholder": "Paste the whole answer, even if it has extra text around it.",
+    "read": "Add these drafts",
+    "soFar_one": "{{count}} draft added so far.",
+    "soFar_other": "{{count}} drafts added so far.",
+    "someFailed_one": "{{count}} answer couldn’t be used",
+    "someFailed_other": "{{count}} answers couldn’t be used",
+    "retryHint": "The text above now covers only these people. Copy it into a new chat and paste the answer again, or skip them.",
+    "problem": {
+      "missing": "no answer for them",
+      "unreadable": "the answer was incomplete",
+      "wrongLanguage": "written in the wrong language",
+      "dualForm": "used a form like “ravi(e)”"
+    },
+    "unreadable": "Relance couldn’t find the drafts in this answer. Paste the chat’s whole reply, starting with [ and ending with ].",
+    "skipThese": "Skip these people",
+    "stopHere": "Stop here",
+    "openReview": "Open Review",
+    "finished_one": "{{count}} of {{total}} drafts are ready in Review.",
+    "finished_other": "{{count}} of {{total}} drafts are ready in Review.",
+    "nobody": "Nobody here can get this template.",
+    "part_one": "Part {{n}} of {{total}}: {{count}} person",
+    "part_other": "Part {{n}} of {{total}}: {{count}} people"
   }
 }

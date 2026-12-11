@@ -2,7 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { estimateCostEur } from '../../ai/model';
 import { formatEur } from '../../lib/money';
 
-export type Method = 'ai' | 'template';
+export type Method = 'ai' | 'chat' | 'template';
+
+/** Without an API key, the person's own AI chat writes real drafts; examples stay one click away. */
+export const defaultMethod = (demo: boolean): Method => (demo ? 'chat' : 'ai');
 
 /** "With AI" (or demo when there is no key) vs "template text as it is", with the cost line. */
 export function MethodPicker({
@@ -21,7 +24,7 @@ export function MethodPicker({
     <>
       <fieldset className="space-y-2">
         <legend className="mb-2 text-sm font-medium">{t('create.method')}</legend>
-        {(['ai', 'template'] as const).map((value) => (
+        {(demo ? (['chat', 'ai', 'template'] as const) : (['ai', 'chat', 'template'] as const)).map((value) => (
           <label
             key={value}
             className="flex cursor-pointer items-start gap-3 rounded-lg border border-stone-300 p-3 has-[:checked]:border-stone-700 has-[:checked]:bg-stone-50 has-[:checked]:ring-1 has-[:checked]:ring-stone-700"
@@ -35,12 +38,20 @@ export function MethodPicker({
             />
             <span>
               <span className="block font-medium">
-                {value === 'template' ? t('create.methodTemplate') : demo ? t('create.methodDemo') : t('create.methodAi')}
+                {value === 'template'
+                  ? t('create.methodTemplate')
+                  : value === 'chat'
+                    ? t('create.methodChat')
+                    : demo
+                      ? t('create.methodDemo')
+                      : t('create.methodAi')}
               </span>
               <span className="block text-sm text-stone-600">
                 {value === 'template'
                   ? t('create.methodTemplateHint')
-                  : demo
+                  : value === 'chat'
+                    ? t('create.methodChatHint')
+                    : demo
                     ? t('create.methodDemoHint')
                     : t('create.methodAiHint')}
               </span>
@@ -51,7 +62,9 @@ export function MethodPicker({
       <p className="rounded-md bg-stone-100 px-3 py-2 text-sm text-stone-700" aria-live="polite">
         {method === 'ai' && !demo
           ? t('create.estimate', { count, cost: formatEur(estimateCostEur(count), i18n.language, t) })
-          : t('create.free')}
+          : method === 'chat'
+            ? t('create.chatFree')
+            : t('create.free')}
       </p>
     </>
   );

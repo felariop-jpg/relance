@@ -1,3 +1,5 @@
+import { ChatDraftsDialog } from './ChatDraftsDialog';
+import type { ChatGroup } from '../../ai/chat';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +10,7 @@ import { db } from '../../db/db';
 import { createTemplateDrafts } from '../../db/drafts';
 import { enqueueDrafts } from '../../ai/batch';
 import { createPendingDrafts } from '../../ai/generate';
-import { MethodPicker, type Method } from './MethodPicker';
+import { defaultMethod, MethodPicker, type Method } from './MethodPicker';
 import { useTemplates } from '../../db/hooks';
 import { isUiLang, LANGUAGES, type Contact, type Lang, type UiLang } from '../../db/schema';
 import { useSettings } from '../../db/settings';
@@ -42,7 +44,8 @@ export function CreateDraftsDialog({
     [templates, i18n.language],
   );
   const [chosen, setChosen] = useState<string | undefined>(initialFamily);
-  const [method, setMethod] = useState<Method>('ai');
+  const [method, setMethod] = useState<Method>(() => defaultMethod(!settings.apiKey.trim()));
+  const [chatGroups, setChatGroups] = useState<ChatGroup[] | null>(null);
   const [busy, setBusy] = useState(false);
   const demo = !settings.apiKey.trim();
   const [failed, setFailed] = useState(false);
@@ -73,6 +76,11 @@ export function CreateDraftsDialog({
     if (!family || !contacts) return;
     setBusy(true);
     setFailed(false);
+    if (method === 'chat') {
+      setChatGroups([{ family, contacts }]);
+      setBusy(false);
+      return;
+    }
     try {
       if (method === 'template') {
         const drafts = await createTemplateDrafts(contacts, family, settings);
@@ -88,6 +96,8 @@ export function CreateDraftsDialog({
       setBusy(false);
     }
   }
+
+  if (chatGroups) return <ChatDraftsDialog groups={chatGroups} onClose={onClose} />;
 
   return (
     <Modal

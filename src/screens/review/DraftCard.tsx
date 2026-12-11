@@ -12,6 +12,7 @@ import { COMPOSE_TARGETS, openCompose, type ComposeTarget } from '../../export/c
 import { showToast } from '../../lib/toast';
 import { todayIso } from '../../lib/dates';
 import { MarkSentForm } from './MarkSent';
+import { useSettings } from '../../db/settings';
 import type { Contact, Draft, Template } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
 import { unknownPlaceholders } from '../../lib/placeholders';
@@ -38,6 +39,7 @@ export const DraftCard = forwardRef<
   }
 >(function DraftCard({ draft, contact, template, active, onActivate, onRemove }, ref) {
   const { t, i18n } = useTranslation();
+  const settings = useSettings();
   const id = useId();
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
@@ -88,6 +90,8 @@ export const DraftCard = forwardRef<
   const skipped = draft.status === 'skipped';
 
   const canOpen = approved && !blocked && !draft.sentAt && Boolean(contact);
+  // A draft from the person's own AI chat can only be rewritten with an API key (or written again from the chat).
+  const canRewrite = !(draft.source === 'chat' && !settings.apiKey.trim());
   const openIn = async (target: ComposeTarget) => {
     await flush();
     openCompose(target, { to: contact?.email ?? '', subject, body });
@@ -211,7 +215,11 @@ export const DraftCard = forwardRef<
 
       {draft.payloadJson && draft.source !== 'template' && draft.status !== 'pending' && (
         <div data-tour="draft-payload" className="px-4 pb-3">
-          <PayloadPanel payloadJson={draft.payloadJson} demo={draft.source === 'demo'} />
+          <PayloadPanel
+            payloadJson={draft.payloadJson}
+            demo={draft.source === 'demo'}
+            {...(draft.source === 'chat' ? { title: t('review.payload.chatTitle'), note: t('review.payload.chatNote') } : {})}
+          />
         </div>
       )}
 
@@ -244,6 +252,7 @@ export const DraftCard = forwardRef<
         {canOpen && (
           <Menu
             align="left"
+            direction="up"
             buttonClassName="press inline-flex min-h-11 items-center gap-1.5 rounded-md border border-stone-300 bg-white px-3 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 sm:min-h-8"
             button={
               <>
@@ -280,24 +289,28 @@ export const DraftCard = forwardRef<
         >
           {skipped ? t('review.skipped') : t('review.skip')}
         </Button>
-        <Button
-          className="min-h-11 sm:min-h-0"
-          disabled={draft.status === 'pending'}
-          onClick={() => rewrite('')}
-          title={t('review.rewrite')}
-        >
-          <RefreshIcon />
-          {t('review.rewrite')}
-        </Button>
-        <Button
-          variant="ghost"
-          className="min-h-11 sm:min-h-0"
-          disabled={draft.status === 'pending'}
-          aria-expanded={asking}
-          onClick={() => setAsking((v) => !v)}
-        >
-          {t('review.rewriteWith')}
-        </Button>
+        {canRewrite && (
+          <>
+            <Button
+              className="min-h-11 sm:min-h-0"
+              disabled={draft.status === 'pending'}
+              onClick={() => rewrite('')}
+              title={t('review.rewrite')}
+            >
+              <RefreshIcon />
+              {t('review.rewrite')}
+            </Button>
+            <Button
+              variant="ghost"
+              className="min-h-11 sm:min-h-0"
+              disabled={draft.status === 'pending'}
+              aria-expanded={asking}
+              onClick={() => setAsking((v) => !v)}
+            >
+              {t('review.rewriteWith')}
+            </Button>
+          </>
+        )}
         <Button variant="ghost" className="min-h-11 sm:min-h-0" onClick={() => onRemove(draft)}>
           <TrashIcon />
           {t('review.remove')}

@@ -11,6 +11,7 @@ export function Menu({
   buttonLabel,
   buttonClassName = '',
   align = 'right',
+  direction = 'down',
   children,
 }: {
   button: ReactNode;
@@ -18,6 +19,8 @@ export function Menu({
   buttonLabel?: string;
   buttonClassName?: string;
   align?: 'left' | 'right';
+  /** 'up' for buttons near the bottom of the screen (above a fixed bar). */
+  direction?: 'down' | 'up';
   children: (close: () => void) => ReactNode;
 }) {
   const [open, setOpen] = useState(false);
@@ -69,7 +72,7 @@ export function Menu({
       {open && (
         <div
           id={id}
-          className={`absolute top-full z-40 mt-1 min-w-56 rounded-lg border border-stone-200 bg-white p-1 text-sm shadow-lg ${align === 'right' ? 'right-0' : 'left-0'}`}
+          className={`absolute z-40 min-w-56 rounded-lg border border-stone-200 bg-white p-1 text-sm shadow-lg ${direction === 'up' ? 'bottom-full mb-1' : 'top-full mt-1'} ${align === 'right' ? 'right-0' : 'left-0'}`}
         >
           {children(close)}
         </div>

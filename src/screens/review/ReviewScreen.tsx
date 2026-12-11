@@ -1,3 +1,4 @@
+import { useSettings } from '../../db/settings';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,6 +30,7 @@ import { BatchBanner } from './BatchBanner';
 
 export function ReviewScreen() {
   const { t } = useTranslation();
+  const settings = useSettings();
   const drafts = useLiveQuery(() => db.drafts.orderBy('createdAt').reverse().toArray(), []);
   const contacts = useContactMap();
   const templates = useTemplates();
@@ -106,7 +108,9 @@ export function ReviewScreen() {
         body.setSelectionRange(body.value.length, body.value.length);
       },
       rewrite: () => {
-        if (active && active.status !== 'pending') void rewriteDraft(active.id, '', { done: t('review.rewritten') });
+        if (active && active.status !== 'pending' && !(active.source === 'chat' && !settings.apiKey.trim())) {
+          void rewriteDraft(active.id, '', { done: t('review.rewritten') });
+        }
       },
       help: () => setShowKeys(true),
       leaveField: () => focusCard(active?.id),

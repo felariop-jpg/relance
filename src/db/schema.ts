@@ -76,8 +76,8 @@ export const DRAFT_STATUSES = [
 ] as const;
 export type DraftStatus = (typeof DRAFT_STATUSES)[number];
 
-/** ai = written by the model; demo = canned example (no API key); template = template text only. */
-export type DraftSource = 'ai' | 'demo' | 'template';
+/** ai = written by the model; demo = canned example (no API key); template = template text only; chat = written in the person's own AI chat and pasted back. */
+export type DraftSource = 'ai' | 'demo' | 'template' | 'chat';
 
 export const DRAFT_ERROR_CODES = [
   'network',

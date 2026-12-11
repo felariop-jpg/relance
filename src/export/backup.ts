@@ -65,7 +65,7 @@ const draftSchema = z
     language: lang.catch('en'),
     personalizationUsed: str,
     status: z.enum(DRAFT_STATUSES).catch('generated'),
-    source: z.enum(['ai', 'demo', 'template']).catch('template'),
+    source: z.enum(['ai', 'demo', 'template', 'chat']).catch('template'),
     notesAvailable: z.boolean().catch(true),
     payloadJson: z.string().nullable().catch(null),
     usage: z

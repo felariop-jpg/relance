@@ -308,7 +308,10 @@
     "doNotContact_many": "{{count}} personnes choisies sont marquées « Ne plus écrire » et ne sont pas incluses.",
     "writtenFromEnglish_one": "{{count}} personne reçoit son e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
     "writtenFromEnglish_other": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
-    "writtenFromEnglish_many": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle."
+    "writtenFromEnglish_many": "{{count}} personnes reçoivent leur e-mail en {{language}}. L’IA l’écrit à partir de la version en {{fallback}} de ce modèle.",
+    "methodChat": "Les écrire dans mon propre chat IA (gratuit)",
+    "methodChatHint": "Pour Claude, ChatGPT ou un autre chat IA que vous utilisez déjà : copiez un texte, collez la réponse ici. Aucune clé API nécessaire.",
+    "chatFree": "Gratuit. Votre chat IA les écrit ; Relance n’envoie rien nulle part."
   },
   "review": {
     "title": "Relecture",
@@ -350,7 +353,8 @@
     "source": {
       "template": "Texte du modèle",
       "ai": "Écrit avec l'IA",
-      "demo": "Exemple"
+      "demo": "Exemple",
+      "chat": "Depuis votre chat IA"
     },
     "status": {
       "pending": "Rédaction…",
@@ -400,7 +404,9 @@
       "demoNote": "Brouillon d'exemple : rien n'a été envoyé. Voici exactement ce qui serait envoyé si vous ajoutiez une clé IA.",
       "readable": "Le texte du message est affiché développé pour faciliter la lecture. « Copier » donne le texte exact qui a été envoyé.",
       "copy": "Copier",
-      "copied": "Copié"
+      "copied": "Copié",
+      "chatTitle": "Ce que vous avez copié dans votre chat IA",
+      "chatNote": "Voici la partie concernant cette personne dans le texte copié dans votre chat IA. Rien d’autre à son sujet n’y figurait : ni le nom de famille, ni l’adresse e-mail, ni le téléphone, ni les champs que vous avez choisi de ne pas envoyer."
     },
     "rewrite": "Réécrire",
     "rewriteWith": "Réécrire avec une consigne",
@@ -825,7 +831,7 @@
     "empty": "Commencer avec une liste vide",
     "fact1": "N’envoie jamais d’e-mail",
     "fact2": "Aucun compte",
-    "fact3": "Une clé IA seulement pour de vrais brouillons",
+    "fact3": "Aucune clé IA nécessaire",
     "previewLabel": "Dans cinq secondes, vous serez ici",
     "previewCompany": "Maré Studio · Portugal",
     "previewSubject": "Petit bonjour",
@@ -1486,5 +1492,41 @@
   },
   "groups": {
     "ownPlural": "contacts « {{name}} »"
+  },
+  "chat": {
+    "title": "Écrire avec votre propre chat IA",
+    "intro": "Copiez le texte ci-dessous dans Claude, ChatGPT ou un autre chat IA, puis collez ici toute sa réponse. Relance vérifie chaque brouillon avant de l’ajouter à la Relecture.",
+    "step1": "1. Copiez ceci dans votre chat IA",
+    "step2": "2. Collez sa réponse ici",
+    "copy": "Copier le texte",
+    "copied": "Copié",
+    "open": "Ouvrir {{name}}",
+    "privacy": "Il ne contient que ce que Relance enverrait à son IA : ni noms de famille, ni adresses e-mail, ni numéros de téléphone. Les conditions de votre chat s’appliquent à ce que vous y collez ; si vous ne voulez pas qu’il serve à entraîner leur IA, vérifiez ce réglage dans l’application.",
+    "pastePlaceholder": "Collez toute la réponse, même avec du texte autour.",
+    "read": "Ajouter ces brouillons",
+    "soFar_one": "{{count}} brouillon ajouté pour l’instant.",
+    "soFar_other": "{{count}} brouillons ajoutés pour l’instant.",
+    "someFailed_one": "{{count}} réponse n’a pas pu être utilisée",
+    "someFailed_other": "{{count}} réponses n’ont pas pu être utilisées",
+    "retryHint": "Le texte ci-dessus ne concerne plus que ces personnes. Copiez-le dans une nouvelle conversation et collez à nouveau la réponse, ou passez-les.",
+    "problem": {
+      "missing": "pas de réponse les concernant",
+      "unreadable": "la réponse était incomplète",
+      "wrongLanguage": "écrite dans la mauvaise langue",
+      "dualForm": "contenait une forme comme « ravi(e) »"
+    },
+    "unreadable": "Relance n’a pas trouvé les brouillons dans cette réponse. Collez toute la réponse du chat, qui commence par [ et se termine par ].",
+    "skipThese": "Passer ces personnes",
+    "stopHere": "S’arrêter là",
+    "openReview": "Ouvrir la Relecture",
+    "finished_one": "{{count}} brouillon sur {{total}} est prêt dans la Relecture.",
+    "finished_other": "{{count}} brouillons sur {{total}} sont prêts dans la Relecture.",
+    "nobody": "Personne ici ne peut recevoir ce modèle.",
+    "soFar_many": "{{count}} brouillons ajoutés pour l’instant.",
+    "someFailed_many": "{{count}} réponses n’ont pas pu être utilisées",
+    "finished_many": "{{count}} brouillons sur {{total}} sont prêts dans la Relecture.",
+    "part_one": "Partie {{n}} sur {{total}} : {{count}} personne",
+    "part_other": "Partie {{n}} sur {{total}} : {{count}} personnes",
+    "part_many": "Partie {{n}} sur {{total}} : {{count}} personnes"
   }
 }
