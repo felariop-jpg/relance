@@ -44,10 +44,12 @@ export function CreateDraftsDialog({
     [templates, i18n.language],
   );
   const [chosen, setChosen] = useState<string | undefined>(initialFamily);
-  const [method, setMethod] = useState<Method>(() => defaultMethod(!settings.apiKey.trim()));
+  // Settings load a moment after the dialog opens, so the default follows them until the user picks.
+  const [chosenMethod, setMethod] = useState<Method | null>(null);
   const [chatGroups, setChatGroups] = useState<ChatGroup[] | null>(null);
   const [busy, setBusy] = useState(false);
   const demo = !settings.apiKey.trim();
+  const method = chosenMethod ?? defaultMethod(demo);
   const [failed, setFailed] = useState(false);
   // How many of the chosen contacts each template can actually be used for.
   const eligibleFor = (f: (typeof families)[number]) =>

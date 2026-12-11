@@ -34,7 +34,7 @@ export const DRAFT_ROWS = [
   { handle: 'b.okafor', note: null, lang: 'en', status: 'notPersonal' },
 ] as const;
 
-export const TOOLS = ['Outlook', 'Apple Mail', 'Thunderbird', 'Excel', 'Google Sheets', 'LinkedIn', 'Brevo', '.eml', 'CSV'];
+export const TOOLS = ['Gmail', 'Outlook', 'Apple Mail', 'Thunderbird', 'Excel', 'Google Sheets', 'Google Contacts', 'LinkedIn', 'Brevo', '.eml', '.vcf', 'CSV'];
 
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/owenfelaris';
 export const MAKER = 'Owen Felaris';

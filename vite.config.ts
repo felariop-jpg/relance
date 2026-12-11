@@ -38,8 +38,8 @@ function contentSecurityPolicy(): Plugin {
 
 export default defineConfig({
   base: BASE_PATH,
-  // One app bundle (~170 kB gzipped) plus the lazily loaded AI SDK. Fine for a tool.
-  build: { chunkSizeWarningLimit: 700 },
+  // One app bundle (~265 kB gzipped) plus the lazily loaded website and AI SDK. Fine for a tool.
+  build: { chunkSizeWarningLimit: 900 },
   plugins: [react(), tailwindcss(), contentSecurityPolicy(), docsPages()],
   test: {
     environment: 'node',

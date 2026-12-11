@@ -24,13 +24,13 @@ Relance connects to **one** service: the AI, Claude, run by the company Anthropi
 - their **company**
 - their **country**
 - the **language** of the email
-- the **type** of contact (client, prospect or lead)
+- the **group** the contact is in (for example client, prospect or lead, or the name you gave the group in Settings)
 - **what you did together** (the "Work done together" field)
 - your **notes** about them
 - **where you met** them, if you filled it in (the post-event email is about that meeting)
 - what was **left open** with them, if you filled it in (the re-engagement email is about that)
 
-Also sent: for French drafts only, the grammatical gender you chose for French agreement (Settings → Your details; "neutral" by default); the template's purpose and wording, the example emails you pasted under "Your writing style" (if any), and any instruction you type when rewriting a draft.
+Also sent: for French, Spanish, Italian and Portuguese drafts only, the grammatical gender you chose for agreement (Settings → Your details; "neutral" by default); the template's purpose and wording, the example emails you pasted under "Your writing style" (if any), and any instruction you type when rewriting a draft.
 
 **Never sent to the AI:**
 
@@ -54,6 +54,14 @@ When you import a spreadsheet whose columns Relance doesn't recognise, it can as
 Before you click, **"What will be sent to the AI"** shows the exact request. The AI's answer only fills in the column choices: you check every column and click **Import** yourself.
 
 The browser itself enforces this: Relance tells the browser that it may only connect to itself and to Anthropic, and the browser blocks anything else.
+
+### Writing with your own AI chat (optional)
+
+When you choose **Write them in my own AI chat (free)**, Relance itself sends nothing. It shows you a text to copy, holding the information listed above for each person and nothing from the "Never sent to the AI" list. You paste it into the chat app you choose, so that app's own terms apply to it, not Anthropic's API terms. Some chat apps use conversations to train their AI unless you turn that off in their settings.
+
+### Opening a draft in your email
+
+**Open in email** puts the recipient's address, the subject and the text into a link, and opens it. With **My email program**, the link goes to the email program on your computer. With **Gmail** or **Outlook**, it opens their website in a new tab, where you're signed in to your own account. Nothing goes anywhere until you click, and the email isn't sent until you press Send there.
 
 ## How to check for yourself
 
@@ -94,3 +102,4 @@ If Relance is open in two tabs or windows of the same browser, both show the sam
 - Column matching is built by `buildMappingRequest` in `src/ai/mapColumns.ts`, also from an allowlist: column number, heading and a value shape computed locally. Unit tests put sentinel values in every cell and check that none of them, nor any email address, name or phone number, appears in the request.
 - The production build sets a Content-Security-Policy with `connect-src 'self' https://api.anthropic.com`.
 - Relance contains no code that can send email, and a test fails if any is added.
+- **Open in email** builds `mailto:` and webmail compose links in `src/export/compose.ts`, the only file allowed to contain them. They are links the user clicks, not connections the app makes; a test checks that the file names no other hosts and makes no network calls.

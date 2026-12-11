@@ -74,7 +74,7 @@ Cela fait un petit moment, et j'avais envie de savoir comment les choses se pass
 Rien de particulier de mon côté. Répondez quand cela vous convient ; ce serait un plaisir d'avoir de vos nouvelles.
 
 {{signature}}`,
-      purpose: 'Entretenir une relation professionnelle : demander comment va la personne en ce moment, à partir d\'un détail précis que vous connaissez d\'elle. Le message ne demande rien.',
+      purpose: 'Entretenir une relation professionnelle : demander comment va la personne en ce moment, à partir d’un détail précis que vous connaissez d’elle. Le message ne demande rien.',
       instructions: `Objectif : que la personne sente que vous vous souvenez d'elle et que ce qu'elle vit vous intéresse.
 Doit contenir : une ouverture construite à partir d'un détail précis de ses notes (son travail, un projet, quelque chose qu'elle a mentionné) ; une seule question ouverte sur la façon dont les choses se passent aujourd'hui ; une invitation simple à répondre quand elle le souhaite.
 Ne doit pas contenir : aucune demande (emploi, mise en relation, service, rendez-vous) ; des nouvelles de l'expéditeur, sauf si elles sont écrites dans les notes ; la saison comme ouverture.
@@ -145,7 +145,7 @@ Subject: short and friendly.
 Length: 50 to 100 words.`,
     },
     fr: {
-      name: 'Reprendre contact',
+      name: 'Renouer le contact',
       subject: 'Cela fait longtemps, {{firstName}}',
       body: `Bonjour {{firstName}},
 
@@ -154,7 +154,7 @@ Cela fait longtemps que nous n'avons pas échangé, et j'ai pensé à vous.
 Comment allez-vous ? Ce serait un plaisir de savoir sur quoi vous travaillez en ce moment, quand vous aurez un instant.
 
 {{signature}}`,
-      purpose: 'Reprendre contact avec quelqu\'un à qui vous n\'avez pas parlé depuis longtemps : reconnaître honnêtement le temps passé et poser une question simple.',
+      purpose: 'Reprendre contact avec quelqu’un à qui vous n’avez pas parlé depuis longtemps : reconnaître honnêtement le temps passé et poser une question simple.',
       instructions: `Objectif : relancer le contact après une longue pause, avec chaleur et sans gêne.
 Doit contenir : une reconnaissance honnête du temps passé (pas besoin d'excuses) ; un détail tiré des notes ou du lieu de rencontre, s'il est écrit, pour qu'elle vous situe ; une question simple sur ce qu'elle fait aujourd'hui.
 Ne doit pas contenir : aucune demande ; de suppositions sur ce qui a changé pour elle ; l'idée que vous vous êtes parlé récemment.
@@ -196,7 +196,7 @@ J'espère que l'année a bien commencé pour vous. Je voulais vous dire bonjour 
 Je suis toujours à la recherche de [LE TYPE DE POSTE QUE VOUS CHERCHEZ]. Si quelque chose vous vient à l'esprit, ce serait un plaisir d'en entendre parler ; sinon, aucun souci.
 
 {{signature}}`,
-      purpose: 'Garder le contact avec une personne qui recrute ou un contact en entreprise pendant une recherche d\'emploi : un mot court et chaleureux, avec une ligne sur ce que l\'expéditeur cherche, facile à laisser sans réponse.',
+      purpose: 'Garder le contact avec une personne qui recrute ou un contact en entreprise pendant une recherche d’emploi : un mot court et chaleureux, avec une ligne sur ce que l’expéditeur cherche, facile à laisser sans réponse.',
       instructions: `Objectif : que la personne se souvienne de vous et sache ce que vous cherchez, sans se sentir sollicitée.
 Doit contenir : une ouverture tirée d'un détail précis de ses notes (son poste, son entreprise, votre dernier échange) ; une phrase sur ce que l'expéditeur cherche, seulement telle qu'écrite dans les notes, sinon un espace réservé comme [LE TYPE DE POSTE QUE VOUS CHERCHEZ] ; une phrase légère disant qu'une réponse est bienvenue mais pas attendue.
 Ne doit pas contenir : une demande directe d'emploi ou de recommandation ; un CV ; quoi que ce soit sur l'expérience de l'expéditeur qui ne soit pas écrit.
@@ -276,7 +276,7 @@ J'espère que vous allez bien. Je vous écris au sujet de ma candidature pour [L
 Si un élément supplémentaire peut être utile, ce serait avec plaisir que je vous l'enverrais. Merci dans tous les cas pour votre temps.
 
 {{signature}}`,
-      purpose: 'Demander poliment des nouvelles d\'une candidature ou d\'un processus de recrutement encore ouvert (tel qu\'écrit dans « openThread »), sans pression, en proposant tout élément utile.',
+      purpose: 'Demander poliment des nouvelles d’une candidature ou d’un processus de recrutement encore ouvert (tel qu’écrit dans « openThread »), sans pression, en proposant tout élément utile.',
       instructions: `Objectif : une demande de nouvelles polie, à laquelle la personne peut répondre en une ligne.
 Doit contenir : la candidature ou le processus, nommé tel qu'écrit dans openThread ; une question polie sur l'avancement ; une proposition d'envoyer tout élément utile ; un remerciement pour son temps.
 Ne doit pas contenir : de pression, de délai ou de reproche sur l'attente ; d'allusion à d'autres offres ; quoi que ce soit sur le poste ou l'entreprise qui ne soit pas écrit.
@@ -358,7 +358,7 @@ Ce fut un vrai plaisir de travailler avec vous. Si le travail vous a convenu, ac
 Aucune obligation, bien sûr, et merci dans tous les cas.
 
 {{signature}}`,
-      purpose: 'Demander à un ancien client satisfait une courte recommandation ou de parler de vous à quelqu\'un, en évoquant le travail réalisé ensemble, avec une façon simple de refuser.',
+      purpose: 'Demander à un ancien client satisfait une courte recommandation ou de parler de vous à quelqu’un, en évoquant le travail réalisé ensemble, avec une façon simple de refuser.',
       instructions: `Objectif : une demande claire et polie, facile à accepter ou à refuser.
 Doit contenir : le travail réalisé ensemble, tel qu'écrit dans l'historique ; une seule demande simple (quelques lignes de recommandation, ou parler de vous à quelqu'un qui aurait besoin d'une aide semblable) ; une façon explicite et simple de dire non ; un remerciement.
 Ne doit pas contenir : de pression ; l'affirmation que la personne était satisfaite, sauf si les notes le disent ; une recommandation déjà rédigée à signer.
@@ -400,7 +400,7 @@ Avec la nouvelle saison qui commence, je voulais prendre de vos nouvelles.
 Si vous souhaitez participer à nouveau cette année, ce serait une joie de vous retrouver ; et si le moment n'est pas le bon, aucun souci.
 
 {{signature}}`,
-      purpose: 'Prendre des nouvelles d\'une personne bénévole au début d\'une saison : comment elle va, à partir d\'un détail de ses notes, et si elle souhaite participer cette année, avec une façon simple de refuser.',
+      purpose: 'Prendre des nouvelles d’une personne bénévole au début d’une saison : comment elle va, à partir d’un détail de ses notes, et si elle souhaite participer cette année, avec une façon simple de refuser.',
       instructions: `Objectif : que la personne bénévole se sente reconnue et libre de dire oui ou non.
 Doit contenir : une ouverture tirée d'un détail précis de ses notes ou de ce à quoi elle a contribué (historique) ; une question sur la façon dont elle va ; une invitation légère à participer cette année, avec une façon explicite et simple de refuser.
 Ne doit pas contenir : de culpabilisation ni d'urgence ; des dates, événements ou rôles qui ne sont pas écrits (utiliser un espace réservé comme [LE PROCHAIN ÉVÉNEMENT] si besoin) ; des chiffres.
@@ -440,7 +440,7 @@ Je tenais à vous remercier personnellement pour votre soutien. Il compte vraime
 Merci d'être à nos côtés.
 
 {{signature}}`,
-      purpose: 'Remercier une personne ou une organisation qui vous soutient, pour son soutien précis tel qu\'écrit dans « serviceHistory », sans inventer de chiffres ni de résultats.',
+      purpose: 'Remercier une personne ou une organisation qui vous soutient, pour son soutien précis tel qu’écrit dans « serviceHistory », sans inventer de chiffres ni de résultats.',
       instructions: `Objectif : un remerciement personnel qui nomme ce que la personne a réellement fait.
 Doit contenir : son soutien, tel qu'écrit dans l'historique (un don, du temps donné, un partenariat), en mots simples ; ce qu'il a permis, seulement si les notes le disent, sinon un espace réservé comme [CE QUE SON SOUTIEN A PERMIS] ; des remerciements chaleureux.
 Ne doit pas contenir : un montant, un chiffre ou un résultat qui n'est pas écrit ; une nouvelle demande d'argent ou de temps.
@@ -463,7 +463,7 @@ As the year comes to an end, I wanted to thank you for being part of it with us.
 Wishing you a restful end of year, and all the best for the year ahead.
 
 {{signature}}`,
-      purpose: 'Thank supporters and partners at the end of the year, starting from something specific about them; the year\'s results only as written in the data.',
+      purpose: 'Thank supporters and partners at the end of the year, starting from something specific about them; the year’s results only as written in the data.',
       instructions: `Must achieve: a warm end-of-year thank-you that feels personal.
 Must contain: an opening from a specific detail about them in the notes or serviceHistory; thanks for being part of the year; the year's results only if written in the notes, otherwise leave them out or use a placeholder such as [ONE THING YOU ACHIEVED TOGETHER THIS YEAR]; good wishes for the year ahead, without a year number.
 Must not contain: a donation request; invented figures or outcomes.
@@ -471,7 +471,7 @@ Subject: about thanks, not about the organisation.
 Length: 50 to 100 words.`,
     },
     fr: {
-      name: 'Merci de fin d\'année',
+      name: 'Merci de fin d’année',
       subject: 'Merci pour cette année',
       body: `Bonjour {{firstName}},
 
@@ -480,7 +480,7 @@ Alors que l'année touche à sa fin, je voulais vous remercier d'en avoir fait p
 Je vous souhaite une belle fin d'année, et le meilleur pour l'année à venir.
 
 {{signature}}`,
-      purpose: 'Remercier soutiens et partenaires en fin d\'année, à partir d\'un détail précis les concernant ; les résultats de l\'année seulement tels qu\'écrits dans les données.',
+      purpose: 'Remercier soutiens et partenaires en fin d’année, à partir d’un détail précis les concernant ; les résultats de l’année seulement tels qu’écrits dans les données.',
       instructions: `Objectif : un remerciement de fin d'année chaleureux et personnel.
 Doit contenir : une ouverture tirée d'un détail précis les concernant dans les notes ou l'historique ; un remerciement pour avoir fait partie de l'année ; les résultats de l'année seulement s'ils sont écrits dans les notes, sinon les laisser de côté ou utiliser un espace réservé comme [UNE CHOSE ACCOMPLIE ENSEMBLE CETTE ANNÉE] ; des vœux pour l'année à venir, sans numéro d'année.
 Ne doit pas contenir : de demande de don ; de chiffres ou de résultats inventés.

@@ -461,7 +461,7 @@
       "gmail": "Gmail",
       "outlook": "Outlook.com",
       "outlookWork": "Outlook (compte professionnel ou scolaire)",
-      "done": "Ouvert dans votre messagerie. Une fois envoyé là-bas, marquez-le comme envoyé ici."
+      "done": "Ouvert dans votre messagerie. Une fois l’e-mail envoyé, indiquez-le comme envoyé ici."
     }
   },
   "export": {
@@ -1120,10 +1120,7 @@
         "notInNotes": "ABSENT DES NOTES",
         "c2": {
           "title": "La bonne langue, pour chacun",
-          "text": "Le français pour la France, l’anglais par défaut, et votre propre règle pour le reste.",
-          "en": "anglais",
-          "fr": "français",
-          "auto": "d’après le pays",
+          "text": "Sept langues : anglais, français, allemand, espagnol, italien, portugais et néerlandais. Choisie par personne ou par pays, jamais mélangée dans un même e-mail.",
           "mixed": "mélangés dans un e-mail"
         },
         "c3": {
@@ -1134,6 +1131,28 @@
           "new1": "+ Ce fut un plaisir de vous rencontrer",
           "new2": "+ au salon RH régional.",
           "instruction": "! plus chaleureux, sans argumentaire"
+        },
+        "c4": {
+          "title": "S’ouvre dans votre messagerie",
+          "text": "Un brouillon approuvé s’ouvre comme nouveau message dans Gmail, Outlook ou votre application de messagerie. Vous le relisez et c’est vous qui envoyez.",
+          "to": "à",
+          "subject": "objet",
+          "subjectValue": "Comment s’est passé le lancement ?",
+          "app": "Messagerie"
+        },
+        "c5": {
+          "title": "Aucune clé IA nécessaire",
+          "text": "Utilisez le chat IA que vous avez déjà : copiez une demande, collez la réponse. Avec votre propre clé, c’est un clic, moins d’un centime par brouillon.",
+          "s1": "Copier la demande",
+          "s1Done": "copiée",
+          "s2": "La coller dans votre chat IA",
+          "s2Done": "répondu",
+          "s3": "Recoller la réponse",
+          "s3Done": "10 brouillons"
+        },
+        "c6": {
+          "title": "Pour tous les contacts que vous suivez",
+          "text": "Clients, réseau, recherche d’emploi, travail en indépendant ou association. Choisissez, les groupes et les modèles suivent, puis renommez les groupes à votre façon."
         }
       },
       "sheet": {
@@ -1151,9 +1170,9 @@
         "m2u": "serveur",
         "m2": "ni compte, ni base de données, rien d’hébergé",
         "m3u": "langues",
-        "m3": "anglais et français, choisis par contact",
+        "m3": "choisie par contact, jamais mélangée",
         "m4u": "¢",
-        "m4": "par brouillon, avec votre propre clé IA"
+        "m4": "par brouillon avec votre clé IA, ou gratuit avec votre chat IA"
       },
       "final": {
         "title": "À qui vouliez-vous écrire ?",
@@ -1164,7 +1183,7 @@
       "chip": "Comment ça marche",
       "title1": "Quatre étapes,",
       "title2": "quelques fois par an.",
-      "sub": "Relance s’adresse à celles et ceux qui gardent le contact à la main avec clients, prospects et personnes rencontrées lors d’événements. Il se souvient de qui relancer, rédige un e-mail personnel pour chacun, et vous laisse l’envoi.",
+      "sub": "Relance s’adresse à toutes celles et ceux qui gardent le contact à la main : clients, réseau, recruteurs, soutiens, personnes rencontrées lors d’événements. Il se souvient de qui relancer, rédige un e-mail personnel pour chacun, et vous laisse l’envoi.",
       "s1": {
         "title": "Ajoutez vos contacts",
         "text": "Importez un tableur depuis Excel, Outlook ou un export LinkedIn, ou ajoutez des personnes une par une. Vous confirmez le sens de chaque colonne : rien n’est deviné en silence.",
@@ -1254,7 +1273,7 @@
       "sub": "Relance n’a ni serveur ni compte. Tout ce que vous ajoutez est enregistré dans votre navigateur, sur votre ordinateur. Voici précisément ce qui va où.",
       "p1": {
         "title": "Il n’envoie jamais d’e-mail",
-        "text": "Relance ne contient aucun code d’envoi d’e-mail, même désactivé. Il écrit des brouillons ; vous appuyez sur Envoyer dans votre propre messagerie."
+        "text": "Relance ne contient aucun code d’envoi d’e-mail, même désactivé. Il écrit des brouillons et peut les ouvrir dans votre messagerie ; c’est vous qui appuyez sur Envoyer."
       },
       "p2": {
         "title": "Vos contacts restent dans votre navigateur",
@@ -1266,7 +1285,7 @@
       },
       "fields": {
         "title": "Ce que voit l’IA, champ par champ.",
-        "text": "Les brouillons sont écrits par Claude, une IA d’Anthropic, avec votre propre clé. Pour chaque brouillon, elle ne reçoit que les détails utiles pour personnaliser l’e-mail.",
+        "text": "Les brouillons sont écrits par Claude, une IA d’Anthropic, avec votre propre clé, ou par le chat IA que vous utilisez déjà, par copier-coller. Dans les deux cas, chaque brouillon ne reçoit que les détails utiles pour personnaliser l’e-mail.",
         "b1": "Nom, e-mail et téléphone sont ajoutés sur votre ordinateur, une fois le brouillon reçu",
         "b2": "Désactivez n’importe quel champ envoyé dans les Réglages",
         "b3": "Un nouveau champ reste sur votre ordinateur, sauf ajout volontaire"
@@ -1286,7 +1305,7 @@
         "phone": "téléphone",
         "company": "société",
         "countryLang": "pays et langue",
-        "type": "client, prospect ou piste",
+        "type": "son groupe (client, prospect…)",
         "history": "ce que vous avez fait ensemble",
         "whereMet": "où vous vous êtes rencontrés",
         "open": "ce qui est resté en suspens",
@@ -1424,6 +1443,13 @@
       },
       "final": "Voyez ce qu’il fait en cinq secondes.",
       "finalSub": "Relance s’ouvre avec 12 contacts fictifs et trois brouillons d’exemple."
+    },
+    "film": {
+      "watch": "Voir le film",
+      "label": "Relance en 15 secondes",
+      "close": "Fermer le film",
+      "noVideo": "Votre navigateur ne peut pas lire cette vidéo.",
+      "caption": "15 secondes, avec le son : de la liste du mois à la réponse dans votre boîte."
     }
   },
   "useCases": {

@@ -22,12 +22,14 @@ export interface DueJob {
 export function DueGenerateDialog({ jobs, onClose }: { jobs: DueJob[]; onClose: () => void }) {
   const { t } = useTranslation();
   const settings = useSettings();
-  const [method, setMethod] = useState<Method>(() => defaultMethod(!settings.apiKey.trim()));
+  // Settings load a moment after the dialog opens, so the default follows them until the user picks.
+  const [picked, setMethod] = useState<Method | null>(null);
   const [chatting, setChatting] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const count = jobs.reduce((n, j) => n + j.contacts.length, 0);
   const demo = !settings.apiKey.trim();
+  const method = picked ?? defaultMethod(demo);
 
   async function submit() {
     if (method === 'chat') {

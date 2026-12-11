@@ -6,7 +6,7 @@
 
 Relance writes drafts with Claude, an AI made by the company Anthropic. Relance has no server and no account of its own, so it cannot pay for the AI on your behalf. Instead, you connect your own Anthropic account using a **key**: a long code that starts with `sk-ant-`. It works like a password that lets Relance ask Claude for drafts, billed to your account.
 
-You don't need a key to try Relance. Without one it writes **example drafts**, prepared in advance, and you can always write emails from the template text for free.
+You don't need a key to use Relance. Without one, you can write personal drafts in the AI chat you already use (Claude, ChatGPT or another: copy one text in, paste the answer back), see **example drafts** prepared in advance, or write emails from the template text. All of that is free. A key makes AI drafts one click, with no copying.
 
 ## You can look around first
 

@@ -6,7 +6,7 @@
 
 Relance rédige les brouillons avec Claude, une IA créée par l'entreprise Anthropic. Relance n'a ni serveur ni compte : il ne peut pas payer l'IA à votre place. Vous connectez donc votre propre compte Anthropic grâce à une **clé** : un long code qui commence par `sk-ant-`. Elle fonctionne comme un mot de passe qui permet à Relance de demander des brouillons à Claude, facturés sur votre compte.
 
-Vous n'avez pas besoin de clé pour essayer Relance. Sans clé, il écrit des **brouillons d'exemple**, préparés à l'avance, et vous pouvez toujours écrire des e-mails à partir du texte des modèles, gratuitement.
+Vous n'avez pas besoin de clé pour utiliser Relance. Sans clé, vous pouvez rédiger des brouillons personnels dans le chat IA que vous utilisez déjà (Claude, ChatGPT ou un autre : copiez un texte, collez la réponse), voir des **brouillons d'exemple** préparés à l'avance, ou écrire des e-mails à partir du texte des modèles. Tout cela est gratuit. Une clé permet d'obtenir les brouillons de l'IA en un clic, sans copier-coller.
 
 ## Vous pouvez d'abord faire le tour
 

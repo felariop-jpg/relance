@@ -1073,10 +1073,7 @@
         "notInNotes": "NOT IN NOTES",
         "c2": {
           "title": "The right language, per person",
-          "text": "French for France, English by default, and your own rule for anywhere in between.",
-          "en": "english",
-          "fr": "français",
-          "auto": "set from country",
+          "text": "Seven languages: English, French, German, Spanish, Italian, Portuguese and Dutch. Set per person or by country, never mixed in one email.",
           "mixed": "mixed in one email"
         },
         "c3": {
@@ -1087,6 +1084,28 @@
           "new1": "+ It was good to meet you at the",
           "new2": "+ regional HR meetup.",
           "instruction": "! warmer, no pitch"
+        },
+        "c4": {
+          "title": "Opens in your own email",
+          "text": "An approved draft opens as a new message in Gmail, Outlook or your mail app. You read it once more and press send yourself.",
+          "to": "to",
+          "subject": "subject",
+          "subjectValue": "How did the launch go?",
+          "app": "Mail app"
+        },
+        "c5": {
+          "title": "No AI key needed",
+          "text": "Use the AI chat you already have: copy one request, paste the answer back. With your own key it’s one click, under a cent a draft.",
+          "s1": "Copy the request",
+          "s1Done": "copied",
+          "s2": "Paste it in your AI chat",
+          "s2Done": "answered",
+          "s3": "Paste the answer back",
+          "s3Done": "10 drafts"
+        },
+        "c6": {
+          "title": "For whatever you keep in touch for",
+          "text": "Clients, networking, a job search, freelance work or a non-profit. Pick one and the groups and templates follow, then rename the groups in your own words."
         }
       },
       "sheet": {
@@ -1104,9 +1123,9 @@
         "m2u": "servers",
         "m2": "no account, no database, nothing hosted",
         "m3u": "langs",
-        "m3": "English and French, picked per contact",
+        "m3": "picked per contact, never mixed",
         "m4u": "¢",
-        "m4": "per draft, on your own AI key"
+        "m4": "per draft on your own AI key, or free with your own AI chat"
       },
       "final": {
         "title": "Who have you been meaning to write to?",
@@ -1117,7 +1136,7 @@
       "chip": "How it works",
       "title1": "Four steps,",
       "title2": "a few times a year.",
-      "sub": "Relance is for people who keep in touch with clients, prospects and contacts from events by hand. It remembers who’s due, drafts a personal email for each of them, and leaves the sending to you.",
+      "sub": "Relance is for anyone who keeps in touch by hand: clients, people from your network, recruiters, supporters, people met at events. It remembers who’s due, drafts a personal email for each of them, and leaves the sending to you.",
       "s1": {
         "title": "Bring in your contacts",
         "text": "Import a spreadsheet from Excel, Outlook or a LinkedIn export, or add people one at a time. You confirm what each column means, so nothing is guessed silently.",
@@ -1207,7 +1226,7 @@
       "sub": "Relance has no server and no account. Everything you add is stored in your web browser, on your computer. Here’s exactly what goes where.",
       "p1": {
         "title": "It never sends email",
-        "text": "There’s no email-sending code in Relance, not even switched off. It writes drafts; you press Send in your own email program."
+        "text": "There’s no email-sending code in Relance, not even switched off. It writes drafts and can open them in your own email; you press Send there."
       },
       "p2": {
         "title": "Contacts stay in your browser",
@@ -1219,7 +1238,7 @@
       },
       "fields": {
         "title": "What the AI sees, field by field.",
-        "text": "Drafts are written by Claude, an AI made by Anthropic, using your own key. For each draft it receives only the details it needs to make the email personal.",
+        "text": "Drafts are written by Claude, an AI made by Anthropic, with your own key, or by the AI chat you already use, by copy and paste. Either way, each draft gets only the details it needs to make the email personal.",
         "b1": "Surname, email and phone are filled in on your computer after the draft comes back",
         "b2": "Switch off any sent field in Settings",
         "b3": "A new field stays on your computer unless it’s added on purpose"
@@ -1239,7 +1258,7 @@
         "phone": "phone number",
         "company": "company",
         "countryLang": "country and language",
-        "type": "client, prospect or lead",
+        "type": "their group (client, prospect…)",
         "history": "what you did together",
         "whereMet": "where you met",
         "open": "what was left open",
@@ -1377,6 +1396,13 @@
       },
       "final": "See what it does in five seconds.",
       "finalSub": "It opens with 12 made-up contacts and three example drafts."
+    },
+    "film": {
+      "watch": "Watch the film",
+      "label": "Relance in 15 seconds",
+      "close": "Close the film",
+      "noVideo": "Your browser can’t play this video.",
+      "caption": "15 seconds, sound on: from who’s due to a reply in your inbox."
     }
   },
   "useCases": {

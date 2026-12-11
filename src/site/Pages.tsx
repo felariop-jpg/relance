@@ -4,6 +4,7 @@ import { href, routeParams, useHash } from '../nav';
 import { Metrics } from './Home';
 import { artUrl, LINKEDIN_URL } from './mock';
 import { Bullets, ButtonLink, CARD, Chip, FinalCta, GREEN, LIFT, ORANGE, PageHero, pageKeys, ROW, SectionTitle, Window, WRAP } from './parts';
+import { FilmSection } from './Promo';
 
 const MUTED = 'text-[17px] leading-[26px] text-[#999]';
 
@@ -54,6 +55,7 @@ export function HowItWorks() {
   return (
     <>
       <PageHeroFrom page="how" />
+      <FilmSection />
       <Step n="01" title={k('s1.title')} text={k('s1.text')} bullets={[k('s1.b1'), k('s1.b2'), k('s1.b3')]}>
         <Window
           title={k('s1.window')}

@@ -4,6 +4,8 @@ import { href } from '../nav';
 import { Decode } from './Decode';
 import { StepsFilm } from './Film';
 import { LiveArt } from './LiveArt';
+import { FilmButton } from './Promo';
+import { USE_CASES } from '../db/packs';
 import { DUE_ROWS, TEMPLATE_IDS, TOOLS } from './mock';
 import { ButtonLink, CARD, Chip, LIFT, FreeLine, GREEN, ORANGE, SectionTitle, SiteHeader, Window, WRAP } from './parts';
 
@@ -33,6 +35,7 @@ export function Home() {
             <ButtonLink to={href('overview')} big>
               {t('site.home.cta')}
             </ButtonLink>
+            <FilmButton />
             <FreeLine />
           </div>
         </div>
@@ -46,7 +49,7 @@ export function Home() {
         cells={[
           ['0', t('site.home.metrics.m1u'), t('site.home.metrics.m1')],
           ['0', t('site.home.metrics.m2u'), t('site.home.metrics.m2')],
-          ['2', t('site.home.metrics.m3u'), t('site.home.metrics.m3')],
+          ['7', t('site.home.metrics.m3u'), t('site.home.metrics.m3')],
           ['<1', t('site.home.metrics.m4u'), t('site.home.metrics.m4')],
         ]}
       />
@@ -165,11 +168,12 @@ function BentoSection() {
     [t('site.home.bento.c1.q4'), false],
   ];
   const bars: [string, string, number, string][] = [
-    [t('site.home.bento.c2.en'), '7', 100, ORANGE],
-    [t('site.home.bento.c2.fr'), '5', 71, '#999'],
-    [t('site.home.bento.c2.auto'), '8', 100, '#999'],
+    [t('languages.en'), '7', 100, ORANGE],
+    [t('languages.fr'), '5', 71, '#999'],
+    [t('languages.es'), '3', 43, '#999'],
     [t('site.home.bento.c2.mixed'), '0', 0, '#999'],
   ];
+  const uses = USE_CASES.filter((u) => u !== 'business');
   const card = (title: string, text: string, visual: ReactNode) => (
     <div className={`${CARD} ${LIFT} min-w-0 flex-[1_1_320px] p-6 pb-10`}>
       {visual}
@@ -228,6 +232,54 @@ function BentoSection() {
               <div className="border-l-2 border-[#62c073] bg-[#62c073]/[0.08] pl-2 text-[#62c073]">{t('site.home.bento.c3.new1')}</div>
               <div className="border-l-2 border-[#62c073] bg-[#62c073]/[0.08] pl-2 text-[#62c073]">{t('site.home.bento.c3.new2')}</div>
               <div className="border-l-2 border-[#ff6b45] bg-[#ff6b45]/[0.08] pl-2 text-[#ff6b45]">{t('site.home.bento.c3.instruction')}</div>
+            </div>,
+          )}
+          {card(
+            t('site.home.bento.c4.title'),
+            t('site.home.bento.c4.text'),
+            <div className={`${inner} px-4 py-3 leading-[21px]`}>
+              <div className="flex gap-3 border-b border-[#fff]/[0.06] pb-1.5">
+                <span className="w-14 text-[#666]">{t('site.home.bento.c4.to')}</span>
+                <span className="text-[#999]">{'claire@…'}</span>
+              </div>
+              <div className="flex gap-3 border-b border-[#fff]/[0.06] py-1.5">
+                <span className="w-14 text-[#666]">{t('site.home.bento.c4.subject')}</span>
+                <span className="text-[#ededed]">{t('site.home.bento.c4.subjectValue')}</span>
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {['Gmail', 'Outlook', t('site.home.bento.c4.app')].map((name, i) => (
+                  <span key={name} className={`rounded-full px-2.5 py-0.5 text-[11px] ${i === 0 ? 'bg-[#fff] text-[#121212]' : 'bg-[#000] text-[#999]'}`}>
+                    {name} {i === 0 && <span aria-hidden="true">↗</span>}
+                  </span>
+                ))}
+              </div>
+            </div>,
+          )}
+          {card(
+            t('site.home.bento.c5.title'),
+            t('site.home.bento.c5.text'),
+            <div className={`${inner} px-4 py-3`}>
+              {(['s1', 's2', 's3'] as const).map((step, i) => (
+                <div key={step} className={`flex h-[30px] items-center gap-3 ${i < 2 ? 'border-b border-[#fff]/[0.06]' : ''}`}>
+                  <span className="text-[#666]">{i + 1}</span>
+                  <span className="flex-1 text-[#ededed]">{t(`site.home.bento.c5.${step}`)}</span>
+                  <span className="text-[11px]" style={{ color: i === 2 ? ORANGE : GREEN }}>
+                    {t(`site.home.bento.c5.${step}Done`)}
+                  </span>
+                </div>
+              ))}
+            </div>,
+          )}
+          {card(
+            t('site.home.bento.c6.title'),
+            t('site.home.bento.c6.text'),
+            <div className={`${inner} px-4 py-3`}>
+              {uses.map((u, i) => (
+                <div key={u} className={`flex h-[30px] items-center justify-between gap-3 ${i < uses.length - 1 ? 'border-b border-[#fff]/[0.06]' : ''}`}>
+                  <span className="text-[#ededed]">{t(`useCases.${u}.name`)}</span>
+                  <span className="truncate text-[11px] text-[#999]">{t(`useCases.${u}.plural.client`)}</span>
+                </div>
+              ))}
             </div>,
           )}
         </div>
