@@ -1,3 +1,5 @@
+import { useGroupName } from '../../lib/groups';
+import { CONTACT_TYPES } from '../../db/schema';
 import { useTranslation } from 'react-i18next';
 import { Checkbox } from '../../components/Checkbox';
 import { WarningIcon } from '../../components/icons';
@@ -9,6 +11,7 @@ import { HelpTip } from '../../components/HelpTip';
 
 export function PrivacySection() {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const settings = useSettings();
   const withheld = new Set(settings.withheldFields);
   const privacyUrl = docUrl('privacy', i18n.language === 'fr' ? 'fr' : 'en');
@@ -42,7 +45,11 @@ export function PrivacySection() {
             <li key={field}>
               <label className="flex min-h-9 cursor-pointer items-center gap-3">
                 <Checkbox className="h-5 w-5" checked={!withheld.has(field)} onChange={(e) => toggle(field, e.target.checked)} />
-                <span className="text-sm">{t(`settings.privacy.fields.${field}`)}</span>
+                <span className="text-sm">
+                  {field === 'contactType'
+                    ? t('settings.privacy.groupField', { names: CONTACT_TYPES.map((type) => groupLabel(type)).join(', ') })
+                    : t(`settings.privacy.fields.${field}`)}
+                </span>
               </label>
               {field === 'notes' && (
                 <p

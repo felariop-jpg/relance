@@ -1,3 +1,4 @@
+import { useSettings } from '../../db/settings';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '../../components/Button';
@@ -15,6 +16,7 @@ import { Section } from './Section';
 
 export function TemplatesSection() {
   const { t, i18n } = useTranslation();
+  const settings = useSettings();
   const templates = useTemplates();
   const families = groupFamilies(templates ?? [], i18n.language as UiLang);
   const [editing, setEditing] = useState<{ state: EditorState; baseline: EditorState } | null>(null);
@@ -57,7 +59,7 @@ export function TemplatesSection() {
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{f.name}</p>
                 <p className="text-sm text-stone-600">
-                  {rule ? ruleText(rule, appliesTo, i18n.language, t) : t('templates.noSchedule')}
+                  {rule ? ruleText(rule, appliesTo, i18n.language, t, settings) : t('templates.noSchedule')}
                 </p>
               </div>
               <div className="flex gap-1">

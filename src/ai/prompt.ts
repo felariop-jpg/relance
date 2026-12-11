@@ -1,5 +1,6 @@
 import { GENDERED_LANGUAGES, type Contact, type Lang, type Settings, type Template, type UiLang } from '../db/schema';
 import { resolveLanguage } from '../lib/language';
+import { groupForAi } from '../lib/groupNames';
 import { MAX_OUTPUT_TOKENS, MODEL } from './model';
 import { notesAvailable, redactForApi, type RedactedContact } from './redact';
 import { draftTool, TOOL_NAME } from './schema';
@@ -71,7 +72,8 @@ export interface PromptInput {
   settings: Pick<
     Settings,
     'withheldFields' | 'defaultLanguage' | 'countryLanguageOverrides' | 'voiceSamples' | 'uiLanguage' | 'senderGender'
-  >;
+  > &
+    Partial<Pick<Settings, 'useCase' | 'typeLabels'>>;
   /** Optional regeneration instruction ("shorter", "plus formel"). */
   instruction?: string;
   /** The sender's other kinds of email (same language where possible), so the model can tell them apart. */
@@ -115,6 +117,10 @@ export function buildPromptData({ contact, template, settings, instruction, toda
     },
     otherTemplates: otherTemplates.filter((t) => t.purpose.trim()),
   };
+  // The group as the sender names it ("volunteer", "recruiter"), so the AI knows the relationship.
+  if (data.contact.contactType !== undefined) {
+    data.contact.contactType = groupForAi({ useCase: settings.useCase ?? 'business', typeLabels: settings.typeLabels ?? {} }, contact.contactType);
+  }
   if (!data.notesAvailable) data.openingApproach = chooseOpeningApproach(contact, template, settings);
   if (GENDERED_LANGUAGES.includes(data.language)) data.senderGender = settings.senderGender ?? 'unspecified';
   if (samples.length > 0) data.voiceSamples = samples;

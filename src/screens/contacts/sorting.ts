@@ -1,3 +1,4 @@
+import { groupName } from '../../lib/groupNames';
 import type { TFunction } from 'i18next';
 import { CONTACT_TYPES, LANGUAGES, type Contact, type ContactType, type Lang, type Settings } from '../../db/schema';
 import { countryName } from '../../lib/country';
@@ -27,7 +28,7 @@ function sortText(c: Contact, key: SortKey, settings: Settings, locale: string, 
     case 'language':
       return t(`languages.${resolveLanguage(c, settings)}`);
     case 'contactType':
-      return t(`contactTypes.${c.contactType}`);
+      return groupName(t, settings, c.contactType);
     case 'lastContacted':
       return c.lastContacted ?? '';
     default:

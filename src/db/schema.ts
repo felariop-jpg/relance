@@ -227,7 +227,16 @@ export interface Settings {
   tourExampleIds: string[];
   /** The app's colours: dark (the default) or light. Set by the header's switch. The website is always dark. */
   theme: Theme;
+  /** What Relance is used for: names the three contact groups and brings matching templates. */
+  useCase: UseCase;
+  /** The person's own names for the three groups, overriding the use's names. Empty = the use's name. */
+  typeLabels: Partial<Record<ContactType, string>>;
+  /** Uses whose templates have been added, so they are added once (a deleted one stays deleted). */
+  packsSeeded: UseCase[];
 }
+
+import type { UseCase } from './packs';
+export type { UseCase };
 
 export const THEMES = ['dark', 'light'] as const;
 export type Theme = (typeof THEMES)[number];

@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useId, useMemo, useState, type DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../../components/Banner';
@@ -54,6 +55,7 @@ type Outcome = Pick<ImportResult, 'added' | 'updated' | 'unchanged' | 'duplicate
 
 export function ImportDialog({ onClose }: { onClose: () => void }) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const id = useId();
   const settings = useSettings();
@@ -313,7 +315,7 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
               >
                 {CONTACT_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {t(`contactTypes.${type}`)}
+                    {groupLabel(type)}
                   </option>
                 ))}
               </select>

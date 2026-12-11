@@ -585,7 +585,8 @@
         "notes": "Notes",
         "whereMet": "Lieu de rencontre",
         "openThread": "Resté en suspens (une question sans réponse, une décision attendue)"
-      }
+      },
+      "groupField": "Groupe ({{names}})"
     },
     "voice": {
       "title": "Votre style d'écriture",
@@ -638,6 +639,18 @@
       "keyMissing": "Pas de clé API : brouillons d'exemple",
       "nameSet": "Votre nom : {{name}}",
       "nameMissing": "Votre nom n'est pas renseigné"
+    },
+    "use": {
+      "title": "À quoi sert Relance",
+      "body": "Ce choix donne un nom à vos trois groupes de contacts et ajoute les modèles adaptés.",
+      "keepHint": "Les modèles que vous avez déjà restent. Supprimez ceux dont vous n’avez pas besoin dans Modèles.",
+      "groupsTitle": "Noms de vos groupes",
+      "groupsHint": "Laissez une case vide pour garder le nom proposé. L’IA reçoit ce nom, pour savoir comment vous connaissez la personne.",
+      "groupLabel": "À la place de « {{name}} »",
+      "added_one": "{{count}} modèle ajouté pour : {{use}}.",
+      "added_other": "{{count}} modèles ajoutés pour : {{use}}.",
+      "changed": "C’est fait. Vos groupes portent leurs nouveaux noms.",
+      "added_many": "{{count}} modèles ajoutés pour : {{use}}."
     }
   },
   "backupReminder": {
@@ -1406,5 +1419,72 @@
       "final": "Voyez ce qu’il fait en cinq secondes.",
       "finalSub": "Relance s’ouvre avec 12 contacts fictifs et trois brouillons d’exemple."
     }
+  },
+  "useCases": {
+    "business": {
+      "name": "Clients et prospects",
+      "hint": "Prendre des nouvelles, préparer l’année et relancer les personnes pour qui vous travaillez."
+    },
+    "networking": {
+      "name": "Réseau professionnel",
+      "hint": "Garder le contact avec les personnes que vous rencontrez : nouvelles, remerciements, reprise de contact.",
+      "single": {
+        "client": "Proche",
+        "prospect": "Contact",
+        "lead": "Nouvelle relation"
+      },
+      "plural": {
+        "client": "proches",
+        "prospect": "contacts",
+        "lead": "nouvelles relations"
+      }
+    },
+    "jobSearch": {
+      "name": "Recherche d’emploi",
+      "hint": "Recrutement et contacts en entreprise : remerciements après entretien, suivi de candidature, garder le contact.",
+      "single": {
+        "client": "Recrutement",
+        "prospect": "Contact en entreprise",
+        "lead": "Nouvelle relation"
+      },
+      "plural": {
+        "client": "contacts recrutement",
+        "prospect": "contacts en entreprise",
+        "lead": "nouvelles relations"
+      }
+    },
+    "freelance": {
+      "name": "Travail en indépendant",
+      "hint": "Clients passés et futurs, et les personnes qui vous envoient du travail.",
+      "single": {
+        "client": "Client",
+        "prospect": "Prospect",
+        "lead": "Partenaire"
+      },
+      "plural": {
+        "client": "clients",
+        "prospect": "prospects",
+        "lead": "partenaires"
+      }
+    },
+    "nonprofit": {
+      "name": "Une association",
+      "hint": "Soutiens, bénévoles et partenaires : remerciements, nouvelles des bénévoles, merci de fin d’année.",
+      "single": {
+        "client": "Soutien",
+        "prospect": "Bénévole",
+        "lead": "Partenaire"
+      },
+      "plural": {
+        "client": "soutiens",
+        "prospect": "bénévoles",
+        "lead": "partenaires"
+      }
+    },
+    "question": "À quoi vont servir vos relances ?",
+    "changeHint": "Donne un nom à vos trois groupes de contacts et ajoute les modèles adaptés. Vous pourrez changer plus tard dans les Réglages."
+  },
+  "groups": {
+    "ownPlural": "contacts « {{name}} »"
   }
 }

@@ -162,7 +162,7 @@ export function DueNowScreen() {
               </h2>
               <p className="mt-1 text-stone-700">
                 {t('due.nextCount', { count: headline.count })}{' '}
-                <span className="text-stone-600">{ruleText(headline.rule, headline.appliesTo, locale, t)}</span>
+                <span className="text-stone-600">{ruleText(headline.rule, headline.appliesTo, locale, t, settings)}</span>
               </p>
               {headline.count > 0 && (
                 <Button className="mt-3" onClick={() => setWritingUpcoming(headline)}>
@@ -189,7 +189,7 @@ export function DueNowScreen() {
                   />
                   <div>
                     <h2 className="font-semibold">{g.family.name}</h2>
-                    <p className="text-sm text-stone-600">{ruleText(g.rule, g.appliesTo, locale, t)}</p>
+                    <p className="text-sm text-stone-600">{ruleText(g.rule, g.appliesTo, locale, t, settings)}</p>
                   </div>
                 </header>
                 <ul className="fade-list divide-y divide-stone-100">

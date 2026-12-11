@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { WarningIcon } from '../../components/icons';
@@ -14,8 +15,8 @@ export const TYPE_BADGE: Record<ContactType, string> = {
 const badge = 'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset';
 
 export function TypeBadge({ type }: { type: ContactType }) {
-  const { t } = useTranslation();
-  return <span className={`${badge} ${TYPE_BADGE[type]}`}>{t(`contactTypes.${type}`)}</span>;
+  const groupLabel = useGroupName();
+  return <span className={`${badge} ${TYPE_BADGE[type]}`}>{groupLabel(type)}</span>;
 }
 
 /** "EN" or "FR"; automatic languages get a quieter style and a small "auto". */

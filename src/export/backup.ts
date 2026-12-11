@@ -1,3 +1,4 @@
+import { USE_CASES } from '../db/packs';
 import { z } from 'zod';
 import { db } from '../db/db';
 import { newDraft } from '../db/drafts';
@@ -10,6 +11,7 @@ import {
   GATE_FIELDS,
   LANGUAGES,
   UI_LANGUAGES,
+  THEMES,
   OPTIONAL_COLUMNS,
   SENDER_GENDERS,
   TOUR_STATES,
@@ -46,6 +48,8 @@ const contactSchema = z
     openThread: str,
     lastContacted: isoOrNull,
     externalId: str,
+    pausedUntil: isoOrNull,
+    doNotContact: z.boolean().catch(false),
     createdAt: str,
     updatedAt: str,
   })
@@ -127,6 +131,10 @@ const settingsSchema = z
     tourState: z.enum(TOUR_STATES).catch('finished'),
     lastImportAt: isoOrNull,
     contactColumns: z.array(z.enum(OPTIONAL_COLUMNS)).catch([]),
+    theme: z.enum(THEMES).catch('dark'),
+    useCase: z.enum(USE_CASES).catch('business'),
+    typeLabels: z.partialRecord(z.enum(CONTACT_TYPES), z.string()).catch({}),
+    packsSeeded: z.array(z.enum(USE_CASES)).catch(['business']),
   })
   .partial();
 

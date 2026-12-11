@@ -555,7 +555,8 @@
         "notes": "Notes",
         "whereMet": "Where you met",
         "openThread": "Left open (an unanswered question, a decision you’re waiting on)"
-      }
+      },
+      "groupField": "Group ({{names}})"
     },
     "voice": {
       "title": "Your writing style",
@@ -608,6 +609,17 @@
       "keyMissing": "No API key: example drafts",
       "nameSet": "Your name: {{name}}",
       "nameMissing": "Your name is missing"
+    },
+    "use": {
+      "title": "What Relance is for",
+      "body": "This names your three groups of contacts and adds templates that fit.",
+      "keepHint": "Templates you already have stay. Delete the ones you don’t need in Templates.",
+      "groupsTitle": "Names of your groups",
+      "groupsHint": "Leave a box empty to keep the suggested name. The AI is told this name, so it knows how you know the person.",
+      "groupLabel": "Instead of “{{name}}”",
+      "added_one": "Added {{count}} template for {{use}}.",
+      "added_other": "Added {{count}} templates for {{use}}.",
+      "changed": "Done. Your groups have their new names."
     }
   },
   "backupReminder": {
@@ -1360,5 +1372,72 @@
       "final": "See what it does in five seconds.",
       "finalSub": "It opens with 12 made-up contacts and three example drafts."
     }
+  },
+  "useCases": {
+    "business": {
+      "name": "Clients and customers",
+      "hint": "Check-ins, planning and re-engagement for the people you work for."
+    },
+    "networking": {
+      "name": "Networking",
+      "hint": "Keep in touch with the people you meet: catch-ups, thank-yous, reconnecting.",
+      "single": {
+        "client": "Close contact",
+        "prospect": "Contact",
+        "lead": "New connection"
+      },
+      "plural": {
+        "client": "close contacts",
+        "prospect": "contacts",
+        "lead": "new connections"
+      }
+    },
+    "jobSearch": {
+      "name": "Job search",
+      "hint": "Recruiters and people at companies: thank-yous after interviews, application follow-ups, keeping in touch.",
+      "single": {
+        "client": "Recruiter",
+        "prospect": "Company contact",
+        "lead": "New connection"
+      },
+      "plural": {
+        "client": "recruiters",
+        "prospect": "company contacts",
+        "lead": "new connections"
+      }
+    },
+    "freelance": {
+      "name": "Freelance work",
+      "hint": "Past and future clients, plus the people who send you work.",
+      "single": {
+        "client": "Client",
+        "prospect": "Prospect",
+        "lead": "Referral partner"
+      },
+      "plural": {
+        "client": "clients",
+        "prospect": "prospects",
+        "lead": "referral partners"
+      }
+    },
+    "nonprofit": {
+      "name": "A non-profit",
+      "hint": "Supporters, volunteers and partners: thank-yous, volunteer check-ins, year-end thanks.",
+      "single": {
+        "client": "Supporter",
+        "prospect": "Volunteer",
+        "lead": "Partner"
+      },
+      "plural": {
+        "client": "supporters",
+        "prospect": "volunteers",
+        "lead": "partners"
+      }
+    },
+    "question": "What are your follow-ups for?",
+    "changeHint": "Names your three groups of contacts and adds matching templates. You can change it later in Settings."
+  },
+  "groups": {
+    "ownPlural": "{{name}} contacts"
   }
 }

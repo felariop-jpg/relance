@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AutoTextarea } from '../../components/AutoTextarea';
@@ -76,6 +77,7 @@ export function TemplateEditor({
   onDiscard: (unsaved: EditorState) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const id = useId();
   const [state, setState] = useState<EditorState>(initial);
   const [tab, setTab] = useState<UiLang>(i18n.language === 'fr' ? 'fr' : 'en');
@@ -237,7 +239,7 @@ export function TemplateEditor({
                     }))
                   }
                 />
-                {t(`contactTypesPlural.${type}`)}
+                {groupLabel(type, true)}
               </label>
             ))}
           </div>

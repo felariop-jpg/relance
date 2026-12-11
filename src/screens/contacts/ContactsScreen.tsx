@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -45,6 +46,7 @@ type Notice = { tone: 'success' | 'info' | 'error'; text: string };
 
 export function ContactsScreen() {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const settings = useSettings();
   const contacts = useLiveQuery(() => db.contacts.toArray(), []);
@@ -277,7 +279,7 @@ export function ContactsScreen() {
               <option value="">{t('contacts.allTypes')}</option>
               {CONTACT_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {t(`contactTypes.${type}`)}
+                  {groupLabel(type)}
                 </option>
               ))}
             </select>

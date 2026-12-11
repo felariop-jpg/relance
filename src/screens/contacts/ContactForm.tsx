@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { HelpTip } from '../../components/HelpTip';
@@ -49,6 +50,7 @@ export function ContactForm({
   onDeleteRequest: (contact: Contact) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const id = useId();
   const initial = useMemo(() => (contact ? contactToInput(contact) : emptyContact()), [contact]);
   const [draft, setDraft] = useState<ContactInput>(initialDraft ?? initial);
@@ -257,7 +259,7 @@ export function ContactForm({
             >
               {CONTACT_TYPES.map((type) => (
                 <option key={type} value={type}>
-                  {t(`contactTypes.${type}`)}
+                  {groupLabel(type)}
                 </option>
               ))}
             </select>

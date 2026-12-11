@@ -1,3 +1,4 @@
+import { useGroupName } from '../../lib/groups';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Checkbox } from '../../components/Checkbox';
@@ -50,6 +51,7 @@ export function ContactTable({
   dueIds,
 }: Props) {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const selectedCount = contacts.filter((c) => selected.has(c.id)).length;
   const allSelected = contacts.length > 0 && selectedCount === contacts.length;
@@ -58,7 +60,7 @@ export function ContactTable({
   const save = (id: string, patch: Partial<ContactInput>) =>
     updateContact(id, patch).catch(onSaveError);
 
-  const typeOptions = CONTACT_TYPES.map((type) => ({ value: type, label: t(`contactTypes.${type}`) }));
+  const typeOptions = CONTACT_TYPES.map((type) => ({ value: type, label: groupLabel(type) }));
 
   const header = (key: SortKey, extra = '', help?: ReactNode) => {
     const active = sort.key === key;

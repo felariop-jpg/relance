@@ -1,3 +1,6 @@
+import { useGroupName } from '../../lib/groups';
+
+const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
 import { CountUp } from '../../components/CountUp';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState, type ReactNode } from 'react';
@@ -42,6 +45,7 @@ function Card({ title, children, className = '' }: { title: string; children: Re
 /** The starting page: what's left to set up, who's due, what's waiting. Local data only. */
 export function OverviewScreen() {
   const { t, i18n } = useTranslation();
+  const groupLabel = useGroupName();
   const locale = i18n.language;
   const settings = useSettings();
   const contacts = useLiveQuery(() => db.contacts.toArray(), []);
@@ -155,7 +159,7 @@ export function OverviewScreen() {
             {CONTACT_TYPES.map((type) => (
               <Tile
                 key={type}
-                label={t(`overview.tiles.${type}`)}
+                label={capitalize(groupLabel(type, true))}
                 value={counts[type]}
                 share={counts.total ? counts[type] / counts.total : 0}
                 to={href('contacts', { type })}
@@ -197,7 +201,7 @@ export function OverviewScreen() {
                     {t('due.nextTitle', { name: data.next.family.name, month: monthName(data.next.month, locale) })}
                   </span>{' '}
                   <span className="text-stone-600">
-                    {t('due.nextCount', { count: data.next.count })} {ruleText(data.next.rule, data.next.appliesTo, locale, t)}
+                    {t('due.nextCount', { count: data.next.count })} {ruleText(data.next.rule, data.next.appliesTo, locale, t, settings)}
                   </span>
                 </p>
               )}

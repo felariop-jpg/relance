@@ -1,22 +1,57 @@
 import { db } from './db';
 import { isUiLang, type GateField, type Lang, type Template, type UiLang } from './schema';
-import { BUILT_IN_TEMPLATES } from './seed';
+import { ALL_BUILT_INS, templatesForUse, type UseCase } from './packs';
 import { getSettings, updateSettings } from './settings';
 
-/** Adds the built-in templates the first time the app runs. */
+/** Adds the built-in templates the first time the app runs (the original set, for clients). */
 export async function ensureTemplatesSeeded(): Promise<void> {
   const settings = await getSettings();
   if (settings.templatesSeeded) return;
   await db.transaction('rw', db.templates, db.settings, async () => {
-    await db.templates.bulkPut(BUILT_IN_TEMPLATES);
-    await updateSettings({ templatesSeeded: true });
+    await db.templates.bulkPut(templatesForUse('business'));
+    await updateSettings({ templatesSeeded: true, packsSeeded: ['business'] });
   });
 }
 
-/** Puts back any built-in template the user deleted. Never overwrites edits. */
+/**
+ * Sets what Relance is used for, and adds that use's templates the first time.
+ * `fresh` is the welcome screen, before anything was written: the original
+ * templates the new use doesn't need are removed too (untouched, nothing uses
+ * them). Otherwise nothing is removed: the person deletes what they don't need.
+ * Returns how many templates were added.
+ */
+export async function chooseUseCase(useCase: UseCase, options: { fresh?: boolean } = {}): Promise<number> {
+  return db.transaction('rw', db.templates, db.settings, db.drafts, async () => {
+    const settings = await getSettings();
+    const existing = await db.templates.toArray();
+    const ids = new Set(existing.map((t) => t.id));
+    const wanted = templatesForUse(useCase);
+    const firstTime = !(settings.packsSeeded ?? ['business']).includes(useCase);
+    // On the welcome screen nothing was deleted by the person yet, so switching back brings a set back whole.
+    const missing = firstTime || options.fresh ? wanted.filter((t) => !ids.has(t.id)) : [];
+    if (missing.length) await db.templates.bulkAdd(missing);
+    if (options.fresh && (await db.drafts.count()) === 0) {
+      const keep = new Set(wanted.map((t) => t.family));
+      const pristine = new Map(ALL_BUILT_INS.map((t) => [t.id, t]));
+      const unused = existing.filter((t) => {
+        const original = pristine.get(t.id);
+        return t.isBuiltIn && !keep.has(t.family) && original && JSON.stringify(original) === JSON.stringify(t);
+      });
+      if (unused.length) await db.templates.bulkDelete(unused.map((t) => t.id));
+    }
+    await updateSettings({
+      useCase,
+      packsSeeded: firstTime ? [...(settings.packsSeeded ?? ['business']), useCase] : settings.packsSeeded,
+    });
+    return missing.length;
+  });
+}
+
+/** Puts back any built-in template of the current use that the user deleted. Never overwrites edits. */
 export async function restoreBuiltInTemplates(): Promise<number> {
+  const settings = await getSettings();
   const existing = new Set((await db.templates.toArray()).map((t) => t.id));
-  const missing = BUILT_IN_TEMPLATES.filter((t) => !existing.has(t.id));
+  const missing = templatesForUse(settings.useCase ?? 'business').filter((t) => !existing.has(t.id));
   await db.templates.bulkAdd(missing);
   return missing.length;
 }
@@ -36,7 +71,7 @@ export function groupFamilies(templates: Template[], lang: UiLang): TemplateFami
     if (t.language === lang) entry.name = t.name;
     map.set(t.family, entry);
   }
-  const order = BUILT_IN_TEMPLATES.map((t) => t.family);
+  const order = ALL_BUILT_INS.map((t) => t.family);
   return [...map.values()].sort((a, b) => {
     const ia = order.indexOf(a.family);
     const ib = order.indexOf(b.family);
