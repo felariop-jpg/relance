@@ -13,40 +13,34 @@ This guide takes you from nothing to your first follow-up emails. It takes about
 ## Part 1: Open Relance
 
 1. Open your web browser.
-2. Go to **https://felariop-jpg.github.io/relance/**.
-3. Add the page to your bookmarks, so you can find it again.
+2. Go to **https://felariop-jpg.github.io/relance/**. The first time, a short page explains what Relance does.
+3. Click **Open Relance**.
+4. Add the page to your bookmarks, so you can find it again.
 
    Always open Relance in the same browser on the same computer. Your contacts are stored in that browser, not online.
 
-4. Read the welcome screen. It explains what Relance does, and that it never sends email by itself.
+5. If the screen is in English and you prefer French, click **Français** on the welcome screen.
 
    ![Welcome screen](screenshots/welcome.jpg)
 
-5. Click **Next**.
+## Part 2: Choose how to start
 
-## Part 2: Connect the AI (you can skip this)
+The welcome screen has three choices.
 
-1. If you have an API key, paste it into the box.
+- **To try Relance first:** click **Show me with sample contacts**. Relance adds twelve made-up people, writes three example drafts for them and opens **Review**, so you can see what a draft looks like. When you're ready for your own contacts, the **Contacts** page shows a banner: click **Start with my own contacts** to remove the made-up people and their drafts.
+- **To import your spreadsheet:** click **Use my own contacts**, then follow the steps under "Importing a spreadsheet" below.
+- **To start empty:** click **Start with an empty list**, then add contacts one by one with **Add contact**.
 
-   ![The API key step](screenshots/api-key-08.jpg)
-
-2. Click **Next**.
-
-   If you don't have a key yet, click **Next** anyway. Relance then runs in demo mode: the drafts are examples written in advance. You can add a key later, in **Settings**.
+You don't need an API key to start. Without one, Relance writes example drafts, prepared in advance, so you can see how everything works. For real drafts written from your notes, add a key in **Settings**: the guide [Getting an API key](api-key.md) explains how.
 
 ### Finding your way around
 
 - The tabs at the top are **Overview**, **Contacts**, **Due now**, **Review** and **Settings**. Once you have contacts, Relance opens on **Overview**: what's left to set up, how many people are due this month, which drafts are waiting, and buttons for the things you do most.
-- Next to the language switch, a small label says **Demo mode** (no API key yet) or **AI connected** (a key is saved). Click it to open the key setting.
-- The **?** button at the top right opens the help menu: **Show me around** starts the guided tour again, and there are links to this guide and to the privacy page.
+- Next to the language switch, a small label says **Example drafts** (no API key yet) or **AI connected** (a key is saved). Click it to open the key setting.
+- The sun or moon button switches between the dark and the light look. It changes nothing else.
+- The **?** button at the top right opens the help menu: **Show me around** starts the guided tour, and there are links to the guide and to the privacy page.
 
 ## Part 3: Add your contacts
-
-You have three choices on this screen.
-
-- **To try Relance first:** click **Load sample contacts**. You get twelve made-up people. You can delete them later.
-- **To start empty:** click **Start with an empty list**, then add contacts one by one with **Add contact**.
-- **To import your spreadsheet:** follow the steps below.
 
 ### Importing a spreadsheet
 
@@ -55,7 +49,7 @@ You have three choices on this screen.
    - In Excel: **File → Save As**, then choose **CSV UTF-8**.
    - In Numbers: **File → Export To → CSV**.
    - In Google Sheets: **File → Download → Comma-separated values (.csv)**.
-3. Back in Relance, click **Import a spreadsheet**.
+3. Back in Relance, click **Use my own contacts** on the welcome screen, or **Import spreadsheet** on the **Contacts** page.
 4. Click **Choose a file** and pick the CSV file you just saved.
 5. If Relance recognises every column (for example a file you exported from Relance), it says how many contacts are ready and goes straight to step 6. Click **Adjust columns** if you want to check them anyway.
 

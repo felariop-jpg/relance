@@ -43,7 +43,7 @@ describe('demo drafts', () => {
     expect(noNotes.output.personalizationUsed).toMatch(/No notes/);
     const stranger = demoOutput({ ...amelie, email: 'someone@else.test' }, spring, settings);
     expect(stranger.personal).toBe(false);
-    expect(stranger.output.personalizationUsed).toMatch(/demo mode/i);
+    expect(stranger.output.personalizationUsed).toMatch(/no AI key yet/i);
   });
 
   it('handle user-made template families', () => {
@@ -51,7 +51,7 @@ describe('demo drafts', () => {
     const contact = { ...emptyContact(), id: 'x', firstName: 'Zoé', notes: 'x', createdAt: '', updatedAt: '' };
     const { output } = demoOutput(contact, custom, defaultSettings('fr'));
     expect(output.body.startsWith('Hello {{firstName}},')).toBe(true);
-    expect(output.personalizationUsed).toMatch(/mode démo/);
+    expect(output.personalizationUsed).toMatch(/pas encore de clé IA/);
   });
 
   it('show their "used" line in the interface language, even after switching', () => {

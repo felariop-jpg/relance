@@ -59,7 +59,7 @@ The browser itself enforces this: Relance tells the browser that it may only con
 
 Every draft has a section called **"What was sent to the AI"**. Open it to see the exact information that left your browser for that email. You can copy it, for example into a compliance document.
 
-In demo mode (no API key), nothing is sent at all. The same section shows what *would* be sent.
+Without an API key (example drafts), nothing is sent at all. The same section shows what *would* be sent.
 
 ## Choosing to send less
 

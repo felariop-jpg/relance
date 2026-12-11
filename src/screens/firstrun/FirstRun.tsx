@@ -1,51 +1,57 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Banner } from '../../components/Banner';
-import { Button } from '../../components/Button';
-import { inputClass } from '../../components/Field';
-import { CheckIcon } from '../../components/icons';
-import { docUrl } from '../../config';
-import { LANGUAGE_ENDONYMS, LANGUAGES, type Lang } from '../../db/schema';
+import { ArrowUpRight, LogoMark } from '../../components/icons';
+import { LANGUAGE_ENDONYMS, LANGUAGES } from '../../db/schema';
 import { updateSettings, useSettings } from '../../db/settings';
 import { loadSampleContacts } from '../../lib/sample';
 import { href } from '../../nav';
+import { rememberExamples, writeExampleDrafts } from '../../tour/tourState';
+import { artUrl, SAMPLE } from '../../site/mock';
 import { ImportDialog } from '../contacts/ImportDialog';
 
-/** Three short steps, shown once. Every step can be skipped. */
+/**
+ * The welcome: one screen, two ways in. "Show me" loads the sample contacts,
+ * writes three example drafts (never the AI, never a cost) and opens Review,
+ * so the first thing a new visitor sees is a finished personal draft.
+ * "Use my own contacts" opens the import, then the guided tour as before.
+ */
 export function FirstRun() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const settings = useSettings();
-  const [step, setStep] = useState(1);
-  const [key, setKey] = useState(settings.apiKey);
   const [importing, setImporting] = useState(false);
+  const [writing, setWriting] = useState(false);
   const [sampleError, setSampleError] = useState(false);
 
-  // Completing the welcome queues the guided tour; skipping the introduction doesn't.
-  const finish = (tour = true) => {
-    void updateSettings({ firstRunDone: true, apiKey: key.trim(), ...(tour ? { tourState: 'queued' as const } : {}) });
-    window.location.hash = href('contacts');
+  const finish = (route: 'contacts' | 'review', tour: boolean) => {
+    void updateSettings({ firstRunDone: true, ...(tour ? { tourState: 'queued' as const } : {}) });
+    window.location.hash = href(route);
   };
 
-  async function sample() {
+  async function showMe() {
     setSampleError(false);
+    setWriting(true);
     try {
       await loadSampleContacts();
-      finish();
+      rememberExamples(await writeExampleDrafts(3));
+      // Contacts later offers to clear the made-up people and their drafts.
+      await updateSettings({ startFreshOffer: true });
+      finish('review', false);
     } catch {
       setSampleError(true);
+      setWriting(false);
     }
   }
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto bg-stone-50" role="dialog" aria-modal="true" aria-labelledby="firstrun-title">
-      {/* Pinned a fixed distance from the top, so the card doesn't jump as steps change height. */}
-      <div className="mx-auto flex min-h-full max-w-xl flex-col px-4 pt-8 pb-8 sm:pt-24">
-        <div className="mb-6 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <img src="./favicon.svg" alt="" className="h-8 w-8" />
-            <span className="text-lg font-semibold">{t('app.name')}</span>
-          </div>
-          <div className="flex rounded-md border border-stone-300 p-0.5 text-xs font-semibold">
+      <div className="mx-auto flex min-h-full max-w-screen-2xl flex-col px-6 py-8 sm:px-14 sm:py-10">
+        <div className="flex items-center justify-between gap-3">
+          <a href={href('home')} className="flex items-center gap-2.5 text-stone-950">
+            <LogoMark />
+            <span className="font-display text-xl font-medium">{t('app.name')}</span>
+          </a>
+          <div className="flex gap-0.5 bg-stone-100 p-0.5 text-sm">
             {LANGUAGES.map((lang) => (
               <button
                 key={lang}
@@ -53,7 +59,7 @@ export function FirstRun() {
                 lang={lang}
                 aria-pressed={settings.uiLanguage === lang}
                 onClick={() => void updateSettings({ uiLanguage: lang })}
-                className="rounded px-2 py-1 text-stone-600 aria-pressed:bg-stone-800 aria-pressed:text-white"
+                className="px-4 py-1.5 text-stone-600 aria-pressed:bg-stone-50 aria-pressed:text-stone-950 aria-pressed:shadow-[0_0_0_1px_var(--color-stone-300)]"
               >
                 {LANGUAGE_ENDONYMS[lang]}
               </button>
@@ -61,108 +67,120 @@ export function FirstRun() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-sm font-medium text-stone-600">{t('firstRun.step', { n: step })}</p>
+        <div className="flex flex-1 items-center gap-16 py-10">
+          <div className="seq w-full max-w-xl">
+            <span className="inline-flex rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-800">{t('firstRun.badge')}</span>
+            <h1 id="firstrun-title" className="mt-6 font-display text-4xl leading-none font-medium tracking-tight text-stone-950 sm:text-6xl">
+              {t('firstRun.title')}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-stone-600">{t('firstRun.lead')}</p>
 
-          {step === 1 && (
-            <>
-              <h1 id="firstrun-title" className="mt-2 text-2xl font-semibold">
-                {t('firstRun.welcome.title')}
-              </h1>
-              <p className="mt-3 text-stone-700">{t('firstRun.welcome.lead')}</p>
-              <ul className="mt-4 space-y-2">
-                {(['does1', 'does2', 'does3'] as const).map((k) => (
-                  <li key={k} className="flex gap-2 text-stone-700">
-                    <CheckIcon className="mt-1 shrink-0 text-accent-700" />
-                    {t(`firstRun.welcome.${k}`)}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 space-y-2 rounded-lg bg-accent-50 p-4 text-accent-800">
-                <p className="font-semibold">{t('firstRun.welcome.never')}</p>
-                <p>{t('firstRun.welcome.local')}</p>
+            {sampleError && (
+              <div className="mt-5">
+                <Banner tone="error">{t('contacts.sampleError')}</Banner>
               </div>
-            </>
-          )}
-
-          {step === 2 && (
-            <>
-              <h1 id="firstrun-title" className="mt-2 text-2xl font-semibold">
-                {t('firstRun.key.title')}
-              </h1>
-              <p className="mt-3 text-stone-700">{t('firstRun.key.body')}</p>
-              <a
-                href={docUrl('api-key', i18n.language as Lang)}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-3 inline-block font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:decoration-stone-800"
-              >
-                {t('firstRun.key.guide')}
-              </a>
-              <label htmlFor="firstrun-key" className="mt-5 block text-sm font-medium">
-                {t('settings.ai.key')}
-              </label>
-              <input
-                id="firstrun-key"
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                className={`${inputClass} mt-1 font-mono`}
-                value={key}
-                onChange={(e) => setKey(e.target.value)}
-              />
-              <p className="mt-3 text-sm text-stone-600">{t('firstRun.key.later')}</p>
-            </>
-          )}
-
-          {step === 3 && (
-            <>
-              <h1 id="firstrun-title" className="mt-2 text-2xl font-semibold">
-                {t('firstRun.contacts.title')}
-              </h1>
-              <p className="mt-3 text-stone-700">{t('firstRun.contacts.body')}</p>
-              {sampleError && (
-                <div className="mt-4">
-                  <Banner tone="error">{t('contacts.sampleError')}</Banner>
-                </div>
-              )}
-              <div className="mt-5 flex flex-col gap-2">
-                <Button variant="primary" className="min-h-12" onClick={() => setImporting(true)}>
-                  {t('firstRun.contacts.import')}
-                </Button>
-                <Button className="min-h-12" onClick={sample}>
-                  {t('firstRun.contacts.sample')}
-                </Button>
-                <Button variant="ghost" className="min-h-12" onClick={() => finish()}>
-                  {t('firstRun.contacts.empty')}
-                </Button>
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => finish(false)} className="text-sm text-stone-600 underline underline-offset-4 hover:text-stone-800">
-            {t('firstRun.skip')}
-          </button>
-          <div className="flex gap-2">
-            {step > 1 && <Button onClick={() => setStep(step - 1)}>{t('firstRun.back')}</Button>}
-            {step < 3 && (
-              <Button variant="primary" onClick={() => setStep(step + 1)}>
-                {t('firstRun.next')}
-              </Button>
             )}
+
+            <div className="mt-9 flex flex-col gap-3">
+              <button
+                type="button"
+                onClick={() => void showMe()}
+                disabled={writing}
+                className="press flex items-center gap-4 bg-accent-700 px-6 py-5 text-left text-white hover:bg-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600 disabled:cursor-wait"
+              >
+                <span className="flex-1">
+                  <span className="block font-display text-xl font-medium">{writing ? t('firstRun.writing') : t('firstRun.sample')}</span>
+                  <span className="mt-1.5 block font-mono text-xs opacity-70">{t('firstRun.sampleHint')}</span>
+                </span>
+                <ArrowUpRight className="nudge shrink-0" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setImporting(true)}
+                disabled={writing}
+                className="press flex items-center gap-4 border border-stone-300 bg-white px-6 py-5 text-left text-stone-900 hover:border-stone-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600"
+              >
+                <span className="flex-1">
+                  <span className="block font-display text-xl font-medium">{t('firstRun.own')}</span>
+                  <span className="mt-1.5 block font-mono text-xs text-stone-600">{t('firstRun.ownHint')}</span>
+                </span>
+                <ArrowUpRight className="nudge shrink-0" />
+              </button>
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-stone-600">
+              {(['fact1', 'fact2', 'fact3'] as const).map((k) => (
+                <span key={k} className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 bg-stone-900" />
+                  {t(`firstRun.${k}`)}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => finish('contacts', false)}
+              className="mt-7 text-sm text-stone-600 underline decoration-stone-400 underline-offset-4 hover:text-stone-900"
+            >
+              {t('firstRun.empty')}
+            </button>
           </div>
+
+          <Preview />
         </div>
       </div>
       {importing && (
         <ImportDialog
           onClose={() => {
             setImporting(false);
-            finish();
+            finish('contacts', true);
           }}
         />
       )}
+    </div>
+  );
+}
+
+/** What "Show me" leads to: a finished draft over the hero art. Decorative. */
+function Preview() {
+  const { t } = useTranslation();
+  return (
+    <div aria-hidden="true" className="rise relative hidden h-[640px] min-w-0 flex-1 overflow-hidden rounded-xl bg-[#000] shadow-[0_0_0_1px_var(--color-stone-200)] lg:block">
+      <div className="settle absolute inset-0 bg-cover bg-[position:70%_30%]" style={{ backgroundImage: `url(${artUrl('cta.jpg')})` }} />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#000]/85 to-[#000]/20" />
+      <span className="absolute top-6 left-7 inline-flex rounded-full bg-[#1f1f1f] px-2.5 py-1 text-xs font-medium text-[#ededed]">
+        {t('firstRun.previewLabel')}
+      </span>
+      <div className="absolute right-7 bottom-7 left-7 overflow-hidden rounded-xl bg-[#0a0a0a] text-[#ededed] shadow-[0_0_0_1px_rgba(255,255,255,0.145)]">
+        <div className="flex items-center justify-between border-b border-[#fff]/10 px-5 py-4">
+          <div>
+            <p className="font-medium text-[#fff]">{SAMPLE.name}</p>
+            <p className="mt-0.5 font-mono text-xs text-[#999]">{t('firstRun.previewCompany')}</p>
+          </div>
+          <span className="rounded-full bg-[#1f1f1f] px-2.5 py-0.5 font-mono text-[11px] text-[#999]">{SAMPLE.lang}</span>
+        </div>
+        <div className="px-5 pt-4">
+          <p className="font-display text-xl font-medium text-[#fff]">{t('firstRun.previewSubject')}</p>
+          <p className="mt-2.5 text-[15px] leading-6">
+            {t('firstRun.previewBefore')}
+            <span className="ink px-0.5">{t('firstRun.previewNote')}</span>
+            {t('firstRun.previewAfter')}
+            <span className="caret ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 bg-[#ff6b45]" />
+          </p>
+        </div>
+        <div className="mx-5 mt-4 flex items-center justify-between border-t border-[#fff]/10 py-3 font-mono text-xs text-[#999]">
+          <span>
+            {t('firstRun.previewUsed')} · “{t('firstRun.previewNote')}”
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[#ededed]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#62c073]" />
+            ✓
+          </span>
+        </div>
+        <div className="flex gap-2 px-5 pb-5">
+          <span className="bg-[#fff] px-3.5 py-2 text-sm text-[#121212]">{t('firstRun.previewApprove')}</span>
+          <span className="px-3.5 py-2 text-sm shadow-[0_0_0_1px_rgba(255,255,255,0.145)]">{t('firstRun.previewRewrite')}</span>
+        </div>
+      </div>
     </div>
   );
 }

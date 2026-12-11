@@ -108,7 +108,7 @@ export function DueNowScreen() {
   return (
     <section className={`space-y-4 ${groups.length > 0 ? 'pb-24' : ''}`}>
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{t('due.title')}</h1>
+        <h1 className="screen-title">{t('due.title')}</h1>
         <p className="text-sm text-stone-600">
           {t('due.today', { date: new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(today) })}
         </p>

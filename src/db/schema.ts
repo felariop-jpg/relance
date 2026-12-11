@@ -202,7 +202,12 @@ export interface Settings {
   startFreshOffer: boolean;
   /** Example drafts the tour wrote for the user's own contacts, offered for removal with the samples. */
   tourExampleIds: string[];
+  /** The app's colours: dark (the default) or light. Set by the header's switch. The website is always dark. */
+  theme: Theme;
 }
+
+export const THEMES = ['dark', 'light'] as const;
+export type Theme = (typeof THEMES)[number];
 
 /** Contacts table columns that can be shown or hidden (Columns menu). */
 export const OPTIONAL_COLUMNS = ['email', 'phone', 'externalId', 'whereMet'] as const;

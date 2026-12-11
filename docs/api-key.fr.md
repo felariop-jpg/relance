@@ -6,11 +6,11 @@
 
 Relance rédige les brouillons avec Claude, une IA créée par l'entreprise Anthropic. Relance n'a ni serveur ni compte : il ne peut pas payer l'IA à votre place. Vous connectez donc votre propre compte Anthropic grâce à une **clé** : un long code qui commence par `sk-ant-`. Elle fonctionne comme un mot de passe qui permet à Relance de demander des brouillons à Claude, facturés sur votre compte.
 
-Vous n'avez pas besoin de clé pour essayer Relance. Sans clé, il fonctionne en **mode démo** avec des brouillons d'exemple, et vous pouvez toujours écrire des e-mails à partir du texte des modèles, gratuitement.
+Vous n'avez pas besoin de clé pour essayer Relance. Sans clé, il écrit des **brouillons d'exemple**, préparés à l'avance, et vous pouvez toujours écrire des e-mails à partir du texte des modèles, gratuitement.
 
 ## Vous pouvez d'abord faire le tour
 
-Pas besoin de clé, ni de crédit, pour commencer. Sans clé, Relance fonctionne en **mode démo** : vous pouvez importer vos contacts, voir qui relancer et lire des brouillons d'exemple. Quand vous voudrez de vrais brouillons, revenez à ce guide. Anthropic vous permet aussi de créer un compte et de n'acheter du crédit que plus tard.
+Pas besoin de clé, ni de crédit, pour commencer. Sans clé, Relance écrit des brouillons d'exemple : vous pouvez importer vos contacts, voir qui relancer et voir à quoi ressemble un brouillon. Quand vous voudrez de vrais brouillons, revenez à ce guide. Anthropic vous permet aussi de créer un compte et de n'acheter du crédit que plus tard.
 
 ## Combien ça coûte
 
@@ -53,16 +53,11 @@ Comptez environ cinq minutes. Il vous faut une adresse e-mail ou un compte Googl
 
    ![L'enregistrement de la clé API, avec le bouton Copy key](screenshots/api-key-07.jpg)
 
-8. Revenez dans Relance et collez la clé :
-   - **Si vous êtes sur l'écran d'accueil**, collez-la à l'étape 2, **Connecter l'IA**, puis cliquez sur **Suivant**.
+8. Revenez dans Relance, cliquez sur **Réglages**, collez la clé dans **Clé API Anthropic** sous **Connexion à l'IA**, puis cliquez sur **Vérifier la clé**. Le message « La clé fonctionne. » doit s'afficher.
 
-     ![La case de la clé API sur l'écran d'accueil de Relance](screenshots/fr-welcome-api-key.jpg)
+   ![La clé API dans les Réglages de Relance](screenshots/fr-settings-api-key.jpg)
 
-   - **Sinon**, cliquez sur **Réglages**, collez-la dans **Clé API Anthropic** sous **Connexion à l'IA**, puis cliquez sur **Vérifier la clé**. Le message « La clé fonctionne. » doit s'afficher.
-
-     ![La clé API dans les Réglages de Relance](screenshots/fr-settings-api-key.jpg)
-
-Le bandeau jaune « Mode démo » disparaît. Les brouillons sont désormais rédigés par l'IA.
+Le bandeau « Brouillons d'exemple » disparaît. Les brouillons sont désormais rédigés par l'IA.
 
 ## Protéger votre clé
 

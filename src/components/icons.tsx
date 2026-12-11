@@ -119,3 +119,29 @@ export const ChevronDownIcon = (p: IconProps) => (
     <path d="M6 8l4 4 4-4" />
   </Icon>
 );
+
+/** The mark: a solid envelope with one square "unread" dot in signal orange. */
+export const LogoMark = ({ size = 20, ...p }: IconProps & { size?: number }) => (
+  <svg viewBox="0 0 20 20" width={size} height={size} aria-hidden="true" {...p}>
+    <path d="M1 5h18v13H1z" fill="currentColor" />
+    <path d="M1 5l9 6.5L19 5" fill="none" stroke="var(--color-stone-50)" strokeWidth={1.6} />
+    <rect x="14" y="1" width="5" height="5" fill="var(--color-signal)" />
+  </svg>
+);
+export const SunIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="3.5" />
+    <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M4.3 15.7l1.4-1.4M14.3 5.7l1.4-1.4" />
+  </Icon>
+);
+export const MoonIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M16 12.5A6.5 6.5 0 017.5 4a6.5 6.5 0 108.5 8.5z" />
+  </Icon>
+);
+/** The diagonal arrow on links that lead somewhere (nudges on hover inside .press). */
+export const ArrowUpRight = (p: IconProps) => (
+  <Icon className="nudge" {...p}>
+    <path d="M6 14L14 6M7.5 6H14v6.5" />
+  </Icon>
+);

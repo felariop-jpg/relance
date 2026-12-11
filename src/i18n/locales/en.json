@@ -17,10 +17,14 @@
     "help": "Help",
     "guide": "Getting started guide",
     "privacy": "Privacy",
-    "demo": "Demo mode",
-    "demoHint": "No API key yet: drafts are examples and no AI is used. Click to add a key in Settings.",
+    "demo": "Example drafts",
+    "demoHint": "No AI key yet: drafts are examples written in advance. Click to add a key in Settings.",
     "connected": "AI connected",
-    "connectedHint": "An API key is saved in Settings. Click to check it."
+    "connectedHint": "An API key is saved in Settings. Click to check it.",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode",
+    "about": "About Relance",
+    "home": "Relance home"
   },
   "footer": {
     "local": "Your contacts are stored only in this browser, on this computer. Relance never sends email: it writes drafts that you send yourself."
@@ -243,7 +247,7 @@
     "failed": "The drafts couldn't be created. Please try again.",
     "methodAi": "Write personal emails with AI",
     "methodAiHint": "Uses each contact's notes. You review every email before anything is sent.",
-    "methodDemo": "Example emails (demo, no AI)",
+    "methodDemo": "Example emails (no AI)",
     "methodDemoHint": "Shows how it works with drafts written in advance. Add an API key in Settings to write real ones.",
     "estimate": "About {{cost}} in AI costs for {{count}} emails. This is an estimate; the real cost is shown afterwards.",
     "free": "Free: no AI is used.",
@@ -341,7 +345,7 @@
       "title": "What was sent to the AI",
       "demoTitle": "What would be sent to the AI",
       "note": "This is everything that left your browser for this email. Nothing else was sent: not the surname, email address or phone number, and none of the fields you chose to withhold.",
-      "demoNote": "Demo mode: nothing was sent. This is exactly what would be sent if you added an API key.",
+      "demoNote": "Example draft: nothing was sent. This is exactly what would be sent if you added an AI key.",
       "readable": "Shown with the message text expanded so it is easier to read. Copy gives the exact text that was sent.",
       "copy": "Copy",
       "copied": "Copied"
@@ -444,7 +448,7 @@
       "title": "AI connection",
       "body": "Relance writes drafts with Claude, an AI made by Anthropic. It needs your own API key, which is stored only in this browser and sent only to Anthropic.",
       "key": "Anthropic API key",
-      "keyHint": "Starts with “sk-ant-”. Leave empty to use demo mode.",
+      "keyHint": "Starts with “sk-ant-”. Leave empty to keep getting example drafts.",
       "guide": "How to get an API key",
       "show": "Show",
       "hide": "Hide",
@@ -453,7 +457,7 @@
       "ok": "The key works.",
       "invalid": "This key was not accepted. Check that you copied all of it.",
       "network": "Couldn't reach Anthropic. Check your internet connection.",
-      "empty": "No key yet: Relance is in demo mode.",
+      "empty": "No key yet: Relance writes example drafts.",
       "maskedHint": "Only the last four characters are shown. Click Show to see or change the key."
     },
     "cost": {
@@ -541,7 +545,7 @@
         "confirm": "Write both",
         "unavailable": {
           "noSamples": "Add at least one example email above first. Without one there is nothing to compare.",
-          "noKey": "This needs your API key. In demo mode the drafts are written in advance, so your examples can’t change them.",
+          "noKey": "This needs your API key. Example drafts are written in advance, so your examples can’t change them.",
           "noContacts": "Add a contact first. The comparison writes an email for one of your contacts.",
           "noTemplate": "None of your templates can be used for this contact."
         }
@@ -565,7 +569,7 @@
     },
     "status": {
       "keySet": "API key added: AI connected",
-      "keyMissing": "No API key: demo mode",
+      "keyMissing": "No API key: example drafts",
       "nameSet": "Your name: {{name}}",
       "nameMissing": "Your name is missing"
     }
@@ -580,7 +584,7 @@
     "lessThanCent": "less than {{amount}}"
   },
   "demo": {
-    "banner": "Demo mode: drafts are examples written in advance, and no AI is used. To write real personalised emails, add your API key in Settings.",
+    "banner": "Example drafts: written in advance, with no AI yet. To write real personal emails, add your AI key in Settings.",
     "goSettings": "Open Settings"
   },
   "batch": {
@@ -591,7 +595,7 @@
     "failed_one": "{{count}} couldn't be written; see the card for the reason.",
     "failed_other": "{{count}} couldn't be written; see each card for the reason.",
     "cost": "Cost: {{cost}}.",
-    "demoCost": "Demo mode: no cost.",
+    "demoCost": "Example drafts: no cost.",
     "authFailed": "Your API key was not accepted, so Relance stopped. Check the key in Settings, then use Try again on each card.",
     "dismiss": "Hide",
     "offline": "You are offline, so Relance has paused. It will carry on by itself when the connection is back. Nothing is lost.",
@@ -711,33 +715,27 @@
     "requiresHint": "Leave all unticked to allow everyone. For example, the post-event email needs “Where you met”, and re-engagement needs something to pick up again."
   },
   "firstRun": {
-    "skip": "Skip the introduction",
-    "next": "Next",
-    "back": "Back",
-    "step": "Step {{n}} of 3",
-    "welcome": {
-      "title": "Welcome to Relance",
-      "lead": "Relance helps you write personal follow-up emails to the people you work with, at the right time of year.",
-      "does1": "It suggests who to get back in touch with, based on when you last wrote.",
-      "does2": "It writes a draft for each person, using your notes about them, in their language.",
-      "does3": "You read and edit every draft, then send it yourself from your usual email program.",
-      "never": "Relance never sends email. It has no way to.",
-      "local": "Your contacts stay in this browser, on this computer. There is no account and no server."
-    },
-    "key": {
-      "title": "Connect the AI (optional)",
-      "body": "To write personal drafts, Relance uses Claude, an AI by Anthropic. You need your own API key. It costs less than one euro cent per email, and the key stays in this browser.",
-      "guide": "Step-by-step guide to getting a key",
-      "later": "You can skip this. Relance then runs in demo mode, with example drafts, and you can add a key later in Settings."
-    },
-    "contacts": {
-      "title": "Add your contacts",
-      "body": "Import a spreadsheet of your contacts, or try Relance first with a few made-up people.",
-      "import": "Import a spreadsheet",
-      "sample": "Load sample contacts",
-      "empty": "Start with an empty list",
-      "done": "Get started"
-    }
+    "badge": "Free for everyone",
+    "title": "Let’s write your first three emails.",
+    "lead": "Relance is free for everyone, for good: no account, no card, no AI key to start. Try it on a few made-up people first, or start with your own list. Nothing is sent, and nothing leaves this browser.",
+    "sample": "Show me with sample contacts",
+    "sampleHint": "12 made-up people · 3 example drafts written for you",
+    "writing": "Writing three example drafts…",
+    "own": "Use my own contacts",
+    "ownHint": "Import a spreadsheet (CSV) from Excel, Outlook or LinkedIn",
+    "empty": "Start with an empty list",
+    "fact1": "Never sends email",
+    "fact2": "No account",
+    "fact3": "AI key only when you want real drafts",
+    "previewLabel": "In five seconds you’ll be here",
+    "previewCompany": "Maré Studio · Portugal",
+    "previewSubject": "A quick hello",
+    "previewBefore": "Hello Sofia, it was good to meet you at the ",
+    "previewNote": "regional HR meetup",
+    "previewAfter": ". It has been a while since we last spoke, and you came to mind.",
+    "previewUsed": "From your notes",
+    "previewApprove": "Approve",
+    "previewRewrite": "Rewrite"
   },
   "languagesInline": {
     "en": "English",
@@ -813,7 +811,7 @@
     },
     "end": {
       "title": "Start with your own contacts?",
-      "body": "The tour used made-up sample contacts. Remove them, and the drafts written for them, so Relance starts empty and ready for your own? You can undo this.",
+      "body": "You’ve been trying Relance with made-up sample contacts. Remove them, and the drafts written for them, so Relance starts empty and ready for your own? You can undo this.",
       "titleExamples": "Remove the example drafts?",
       "bodyExamples": "The tour wrote example drafts for some of your contacts. Remove them so they don’t get in the way? You can undo this.",
       "startFresh": "Start with my own contacts",
@@ -879,6 +877,436 @@
     "actions": {
       "title": "Quick actions",
       "backup": "Back up"
+    }
+  },
+  "site": {
+    "nav": {
+      "how": "How it works",
+      "privacy": "Privacy",
+      "guide": "Guide",
+      "about": "About",
+      "open": "Open Relance",
+      "menu": "Menu",
+      "home": "Relance home",
+      "label": "Website"
+    },
+    "free": "free for everyone · no sign-up · no card",
+    "footer": {
+      "tagline": "The follow‑up you meant to send.",
+      "madeBy": "Designed and built by",
+      "place": "Luxembourg",
+      "neverSends": "never sends email",
+      "start": "Getting started",
+      "key": "Getting an AI key",
+      "templates": "Templates",
+      "linkedin": "LinkedIn",
+      "home": "Home",
+      "label": "Footer"
+    },
+    "cta": {
+      "sub": "It opens with 12 made-up contacts and writes three example drafts. It takes five seconds."
+    },
+    "home": {
+      "titleShort": "The follow-up you meant to send",
+      "line1": "The follow‑up you",
+      "line2": "meant to send.",
+      "sub": "Personal emails to everyone you’ve lost touch with, drafted from your own notes.",
+      "cta": "See it write three emails",
+      "due": {
+        "chip": "Due this month",
+        "title": "Everyone you owe a reply, on one timeline.",
+        "sub": "Each template has a rule, like “August, clients not contacted for 60 days.” Relance lines up who that means today, and how long it’s been.",
+        "window": "due · late-summer planning",
+        "month": "august",
+        "count": "10 due",
+        "t": {
+          "spring": "spring check-in",
+          "summer": "late-summer planning",
+          "holiday": "holiday greeting",
+          "reengage": "re-engagement",
+          "event": "post-event"
+        },
+        "m": {
+          "spring": "apr",
+          "summer": "aug",
+          "holiday": "nov",
+          "reengage": "feb",
+          "event": "manual"
+        },
+        "contact": "Contact",
+        "since": "Since last contact",
+        "lang": "Lang",
+        "days": "Days",
+        "daysValue": "{{n}}d",
+        "never": "never"
+      },
+      "steps": {
+        "title": "Three steps, a few times a year.",
+        "sub": "Find who’s due, get a draft for each of them, read and approve. Sending stays in your own inbox, every time.",
+        "tabs": "Steps",
+        "due": {
+          "tab": "Due",
+          "title": "See who’s due",
+          "text": "Each template has a month, who it’s for and how long since you last wrote. Relance lists who that means today.",
+          "b1": "Five ready-made schedules you can change",
+          "b2": "Nobody gets two drafts for the same thing",
+          "b3": "Pick people yourself whenever you like"
+        },
+        "draft": {
+          "tab": "Draft",
+          "title": "Draft",
+          "text": "One email per person, opened with something specific from what you noted about them, in their language. If there’s nothing to go on, the draft says so instead of making something up.",
+          "b1": "Quotes the note it used",
+          "b2": "English or French, never mixed",
+          "b3": "No “just following up”"
+        },
+        "review": {
+          "tab": "Review",
+          "title": "Review and send yourself",
+          "text": "Read each draft, change anything, then approve it. Approved drafts become emails that open in Outlook, ready for you to press Send.",
+          "b1": "Rewrite any draft with a plain instruction",
+          "b2": "Or export a CSV for Brevo",
+          "b3": "Relance can’t press Send for you"
+        },
+        "col": {
+          "contact": "Contact",
+          "notes": "From your notes",
+          "lang": "Lang",
+          "status": "Status"
+        },
+        "n1": "regional HR meetup",
+        "n2": "conference in Geneva",
+        "n3": "busy season ends in October",
+        "n4": "team grew from 8 to 14",
+        "n5": "conference stand in Brussels",
+        "noNotes": "no notes on file",
+        "s": {
+          "new": "NEW",
+          "approved": "APPROVED",
+          "exported": "EXPORTED",
+          "notPersonal": "NOT PERSONAL"
+        },
+        "rule": "late-summer planning · august · clients, prospects · 60 days",
+        "export1": "Email files (.eml)",
+        "export1Hint": "open in Outlook, Apple Mail or Thunderbird as new emails",
+        "export2": "CSV for Brevo",
+        "export3": "Export 3 emails"
+      },
+      "bento": {
+        "title": "Built for the ways follow‑ups go wrong.",
+        "c1": {
+          "title": "Never invents a detail",
+          "text": "Every phrase a draft relies on is quoted back from your notes, so you can see nothing was made up.",
+          "q4": "your recent award"
+        },
+        "found": "FOUND",
+        "notInNotes": "NOT IN NOTES",
+        "c2": {
+          "title": "The right language, per person",
+          "text": "French for France, English by default, and your own rule for anywhere in between.",
+          "en": "english",
+          "fr": "français",
+          "auto": "set from country",
+          "mixed": "mixed in one email"
+        },
+        "c3": {
+          "title": "Rewrite with an instruction",
+          "text": "Tell it what to change in plain words. Every rewrite can be undone.",
+          "hello": "Hello Sofia,",
+          "old": "- I wanted to reach out about…",
+          "new1": "+ It was good to meet you at the",
+          "new2": "+ regional HR meetup.",
+          "instruction": "! warmer, no pitch"
+        }
+      },
+      "sheet": {
+        "title": "One spreadsheet. Nothing leaves your browser.",
+        "tab1": "contacts.csv",
+        "tab2": "sent to the AI",
+        "header": "first_name,last_name,email,company,country,notes",
+        "note1": "\"Met briefly at…\"",
+        "note2": "\"Speaker at the…\"",
+        "comment": "// surname, email, phone: never sent. Only you can see them."
+      },
+      "metrics": {
+        "m1u": "lines",
+        "m1": "of email‑sending code in the app",
+        "m2u": "servers",
+        "m2": "no account, no database, nothing hosted",
+        "m3u": "langs",
+        "m3": "English and French, picked per contact",
+        "m4u": "¢",
+        "m4": "per draft, on your own AI key"
+      },
+      "final": {
+        "title": "Who have you been meaning to write to?",
+        "sub": "It opens with sample contacts and runs in your browser."
+      }
+    },
+    "how": {
+      "chip": "How it works",
+      "title1": "Four steps,",
+      "title2": "a few times a year.",
+      "sub": "Relance is for people who keep in touch with clients, prospects and contacts from events by hand. It remembers who’s due, drafts a personal email for each of them, and leaves the sending to you.",
+      "s1": {
+        "title": "Bring in your contacts",
+        "text": "Import a spreadsheet from Excel, Outlook or a LinkedIn export, or add people one at a time. You confirm what each column means, so nothing is guessed silently.",
+        "b1": "French Excel files work as they are",
+        "b2": "Re-importing updates people, never duplicates them",
+        "b3": "Or load 12 made-up contacts to try it first",
+        "window": "import · clients.csv",
+        "cols": "7 columns",
+        "rows": "212 rows",
+        "yours": "Your column",
+        "field": "Relance field",
+        "status": "Status",
+        "choose": "CHOOSE",
+        "f": {
+          "first": "first name",
+          "last": "last name",
+          "company": "company",
+          "country": "country",
+          "notes": "notes",
+          "last_contact": "last contacted",
+          "type": "contact type"
+        }
+      },
+      "s2": {
+        "title": "See who’s due",
+        "text": "Each template has a simple rule: a month, who it’s for, and how long since you last wrote. Relance lists who that means today, and what’s coming up next.",
+        "b1": "Five ready-made schedules you can change",
+        "b2": "Nobody gets two drafts for the same thing",
+        "b3": "Pick people yourself whenever you like",
+        "window": "due · schedules",
+        "next": "next: february",
+        "template": "Template",
+        "month": "Month",
+        "who": "Who",
+        "gap": "Gap",
+        "due": "Due",
+        "w": {
+          "clients": "clients",
+          "clientsProspects": "clients, prospects",
+          "everyone": "everyone",
+          "prospects": "prospects",
+          "leadsProspects": "leads, prospects"
+        }
+      },
+      "s3": {
+        "title": "Get a draft for each person",
+        "text": "One email per person, in their language, opening with something specific from your notes. Relance shows the phrase it used, and never adds a fact you didn’t write.",
+        "b1": "Under 150 words, no pressure, no “just following up”",
+        "b2": "English or French, chosen per contact",
+        "b3": "Rewrite any draft with a plain instruction",
+        "company": "les jardins de sologne · fr",
+        "subject": "Avant la prochaine saison",
+        "hello": "Bonjour Isabelle,",
+        "before": "J’espère que la fin de la ",
+        "note": "saison chargée",
+        "after": " s’est bien passée. Si vous préparez déjà l’année prochaine, j’en discuterais volontiers avec vous.",
+        "used": "from your notes · “the busy season ends in October”"
+      },
+      "s4": {
+        "title": "Approve, export, send it yourself",
+        "text": "Approve the drafts you like and export them as emails that open in Outlook as new messages from your own account. Relance has no way to send anything.",
+        "b1": "Or export a CSV for Brevo",
+        "b2": "Every draft stays editable until you export",
+        "b3": "Nothing leaves without you pressing Send",
+        "window": "export · 3 approved",
+        "never": "never sends",
+        "brevoHint": "EMAIL, FIRSTNAME, LASTNAME, SUBJECT, BODY",
+        "mark": "mark these people as contacted today"
+      },
+      "cost": {
+        "chip": "What it costs",
+        "title": "Free for everyone. For good.",
+        "sub": "There’s no paid plan, and there never will be. The only cost is the AI itself: real drafts run on your own Anthropic key, at under a cent each, paid straight to Anthropic.",
+        "c1u": "forever",
+        "c1": "Relance and every feature, for everyone",
+        "c2u": "¢",
+        "c2": "per real draft, on your own AI key",
+        "c3u": "sign-ups",
+        "c3": "no account, no subscription, no card"
+      },
+      "final": "See it before you set anything up."
+    },
+    "privacy": {
+      "chip": "Privacy",
+      "title1": "Your contact list never",
+      "title2": "leaves your computer.",
+      "sub": "Relance has no server and no account. Everything you add is stored in your web browser, on your computer. Here’s exactly what goes where.",
+      "p1": {
+        "title": "It never sends email",
+        "text": "There’s no email-sending code in Relance, not even switched off. It writes drafts; you press Send in your own email program."
+      },
+      "p2": {
+        "title": "Contacts stay in your browser",
+        "text": "No server, no database, no account. The browser itself blocks every connection except the one to the AI, and only when you ask for drafts."
+      },
+      "p3": {
+        "title": "You can check what the AI saw",
+        "text": "Every draft has a panel that shows the exact text that left your computer to write it. Nothing else went with it."
+      },
+      "fields": {
+        "title": "What the AI sees, field by field.",
+        "text": "Drafts are written by Claude, an AI made by Anthropic, using your own key. For each draft it receives only the details it needs to make the email personal.",
+        "b1": "Surname, email and phone are filled in on your computer after the draft comes back",
+        "b2": "Switch off any sent field in Settings",
+        "b3": "A new field stays on your computer unless it’s added on purpose"
+      },
+      "col": {
+        "field": "Field",
+        "where": "Where it goes",
+        "off": "Can switch off"
+      },
+      "sent": "SENT FOR DRAFTS",
+      "stays": "STAYS HERE",
+      "yes": "yes",
+      "f": {
+        "firstName": "first name",
+        "lastName": "last name",
+        "email": "email address",
+        "phone": "phone number",
+        "company": "company",
+        "countryLang": "country and language",
+        "type": "client, prospect or lead",
+        "history": "what you did together",
+        "whereMet": "where you met",
+        "open": "what was left open",
+        "notes": "your notes"
+      },
+      "payload": {
+        "window": "what was sent · one draft",
+        "count": "1 request",
+        "notes": "“Met briefly at a regional HR meetup…”",
+        "comment": "// lastName, email, phone: not in this request"
+      },
+      "stored": {
+        "title": "Where everything is kept.",
+        "p1": "Contacts, drafts, templates and settings live in your browser’s own storage on this computer. They don’t sync to other computers or browsers.",
+        "p2": "Clearing your browser’s site data removes them, so download a backup file now and then (Settings › Backup). Your AI key is kept in the same place, sent only to Anthropic, and never included in backups."
+      },
+      "final": "Try it with made-up people first.",
+      "finalSub": "Start with 12 fictional contacts, so you can see everything before adding anyone real."
+    },
+    "guide": {
+      "chip": "Guide",
+      "title": "Getting started",
+      "sub": "About ten minutes from opening the page to your first exported emails. Every step can be skipped and changed later.",
+      "sections": "Guide sections",
+      "start": {
+        "title": "Try it with sample contacts",
+        "p": "Open Relance and choose “Show me with sample contacts”. You get 12 made-up people and three example drafts. No account, no card and no AI key needed."
+      },
+      "contacts": {
+        "title": "Add your contacts",
+        "p": "Go to Contacts › Import spreadsheet. On the next screen, Relance suggests what each column is; you confirm or change every one before anything is added.",
+        "t1": "Excel files: save as CSV first (File › Save as › CSV)",
+        "t2": "French Excel files with ; separators work as they are",
+        "t3": "Re-importing a file updates people, it doesn’t duplicate them",
+        "t4": "Accented names from older Excel files come through correctly"
+      },
+      "key": {
+        "title": "Connect the AI",
+        "p1": "Real personal drafts need your own Anthropic API key. Create one at platform.claude.com, add a little credit (about $5 covers roughly 500 emails), and paste the key into Settings › AI connection.",
+        "p2": "Until then, Relance writes example drafts instead. The key is stored only in this browser and sent only to Anthropic.",
+        "link": "Step-by-step guide to getting a key"
+      },
+      "details": {
+        "title": "Add your details",
+        "p": "In Settings, add your name, your email signature and, if you use one, a booking link such as Calendly. They’re filled into each draft on your computer and never sent to the AI."
+      },
+      "templates": {
+        "title": "Templates and schedules",
+        "p": "Five templates come ready to use. Each one has a month, who it’s for, and how long since you last wrote. Change any of them, or add your own, in Settings › Templates.",
+        "col": {
+          "template": "Template",
+          "month": "Month",
+          "who": "Who",
+          "gap": "Not written for"
+        },
+        "r1": "Spring check-in",
+        "r2": "Late-summer planning",
+        "r3": "Holiday greeting",
+        "r4": "Re-engagement",
+        "r5": "Post-event follow-up",
+        "m1": "April",
+        "m2": "August",
+        "m3": "November",
+        "m4": "February",
+        "m5": "you choose",
+        "w1": "clients",
+        "w2": "clients, prospects",
+        "w3": "everyone",
+        "w4": "prospects",
+        "w5": "leads, prospects",
+        "g1": "90 days",
+        "g2": "60 days",
+        "g4": "180 days"
+      },
+      "write": {
+        "title": "Write and review",
+        "p": "Due now lists who to write to this month. Untick anyone you’d rather leave out and click Write. On Review, read each draft, edit it if you like, then Approve, Rewrite or Skip. Each draft shows which of your notes it used."
+      },
+      "export": {
+        "title": "Export and send",
+        "p": "Export your approved drafts as email files. They open in Outlook, Apple Mail or Thunderbird as new emails from your own account, ready for you to check and press Send. Using Brevo? Export a CSV instead."
+      },
+      "backup": {
+        "title": "Back up",
+        "p": "Your contacts live only in this browser. Download a backup file now and then from Settings › Backup and keep it somewhere safe. Restoring it on another computer moves everything over."
+      },
+      "faq": {
+        "title": "Questions",
+        "q1": "Is Relance free?",
+        "a1": "Yes, for everyone, and it always will be. There’s no paid version. Real AI drafts use your own Anthropic key, and Anthropic charges less than one cent per draft.",
+        "q2": "Can it send an email by mistake?",
+        "a2": "No. There is no email-sending code in it at all. You always press Send yourself.",
+        "q3": "What if I clear my browser?",
+        "a3": "Your contacts are removed along with the site’s data. A backup file brings everything back.",
+        "q4": "Can I use it on two computers?",
+        "a4": "Each browser keeps its own copy. Move between them with a backup file.",
+        "q5": "Does it work in French?",
+        "a5": "Yes: the whole interface, and each draft is written in the contact’s language."
+      },
+      "final": "Ready when you are."
+    },
+    "about": {
+      "chip": "About",
+      "title1": "Built for the follow‑up",
+      "title2": "that never gets sent.",
+      "sub": "Relance is a small tool, free for everyone, that helps people keep in touch personally, a few times a year, without handing their contact list to anyone.",
+      "maker": "The maker",
+      "hi": "Hi, I’m Owen Felaris.",
+      "photoAlt": "Owen Felaris",
+      "p1": "I’m a finance student at Miami University with an entrepreneurship minor, and I spent the fall of 2026 studying in Luxembourg.",
+      "p2": "Relance started as my AI and operations internship project at a small social-impact company in Luxembourg. The goal was simple: personal follow-ups to clients, prospects and people met at events, in English and French, without handing the contact list to another platform. I designed and built it to be simple enough to keep using after the internship, and general enough for anyone else to use.",
+      "p3": "I’ve been starting small businesses since high school. The part I enjoy most is turning a messy, repeated chore into something that takes a few clicks.",
+      "linkedin": "Connect on LinkedIn",
+      "m1u": "lux",
+      "m1": "designed and built in Luxembourg",
+      "m2u": "langs",
+      "m2": "English and French from day one",
+      "m3u": "screens",
+      "m3": "kept simple on purpose",
+      "m4u": "servers",
+      "m4": "nothing to host, run or pay for",
+      "timeline": {
+        "title": "How it came together.",
+        "sub": "Built in phases over one semester, checking each one with the people who’d use it.",
+        "d1": "sep 2026",
+        "e1": "First call: personal follow-ups come out as the top priority",
+        "d2": "sep 28",
+        "e2": "Contacts and spreadsheet import working",
+        "d3": "oct 19",
+        "e3": "First demo to the team",
+        "d4": "oct 28",
+        "e4": "Contact IDs, so re-importing a list updates people",
+        "d5": "dec 2026",
+        "e5": "New look and public website"
+      },
+      "final": "See what it does in five seconds.",
+      "finalSub": "It opens with 12 made-up contacts and three example drafts."
     }
   }
 }

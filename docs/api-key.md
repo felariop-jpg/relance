@@ -6,11 +6,11 @@
 
 Relance writes drafts with Claude, an AI made by the company Anthropic. Relance has no server and no account of its own, so it cannot pay for the AI on your behalf. Instead, you connect your own Anthropic account using a **key**: a long code that starts with `sk-ant-`. It works like a password that lets Relance ask Claude for drafts, billed to your account.
 
-You don't need a key to try Relance. Without one it runs in **demo mode** with example drafts, and you can always write emails from the template text for free.
+You don't need a key to try Relance. Without one it writes **example drafts**, prepared in advance, and you can always write emails from the template text for free.
 
 ## You can look around first
 
-You don't need a key, or any credit, to start. Without a key Relance runs in **demo mode**: you can import contacts, see who is due, and read example drafts. When you're ready for real drafts, come back to this guide. Anthropic also lets you create an account and skip buying credit until later.
+You don't need a key, or any credit, to start. Without a key Relance writes example drafts: you can import contacts, see who is due, and read what a draft looks like. When you're ready for real drafts, come back to this guide. Anthropic also lets you create an account and skip buying credit until later.
 
 ## What it costs
 
@@ -53,16 +53,11 @@ It takes about five minutes. You need an email address or a Google account.
 
    ![Saving the API key, with the Copy key button](screenshots/api-key-07.jpg)
 
-8. Go back to Relance and paste the key:
-   - **If you're on the welcome screen**, paste it at step 2, **Connect the AI**, then click **Next**.
+8. Go back to Relance, click **Settings**, paste the key into **Anthropic API key** under **AI connection**, then click **Check the key**. You should see "The key works."
 
-     ![The API key box on Relance's welcome screen](screenshots/api-key-08.jpg)
+   ![The API key in Relance's Settings](screenshots/api-key-09.jpg)
 
-   - **Otherwise**, click **Settings**, paste it into **Anthropic API key** under **AI connection**, then click **Check the key**. You should see "The key works."
-
-     ![The API key in Relance's Settings](screenshots/api-key-09.jpg)
-
-The yellow "Demo mode" banner disappears. Drafts are now written by the AI.
+The "Example drafts" banner disappears. Drafts are now written by the AI.
 
 ## Keeping the key safe
 

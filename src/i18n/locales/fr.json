@@ -17,10 +17,14 @@
     "help": "Aide",
     "guide": "Guide de démarrage",
     "privacy": "Confidentialité",
-    "demo": "Mode démo",
-    "demoHint": "Pas encore de clé API : les brouillons sont des exemples et aucune IA n'est utilisée. Cliquez pour ajouter une clé dans les Réglages.",
+    "demo": "Brouillons d'exemple",
+    "demoHint": "Pas encore de clé IA : les brouillons sont des exemples écrits à l'avance. Cliquez pour ajouter une clé dans les Réglages.",
     "connected": "IA connectée",
-    "connectedHint": "Une clé API est enregistrée dans les Réglages. Cliquez pour la vérifier."
+    "connectedHint": "Une clé API est enregistrée dans les Réglages. Cliquez pour la vérifier.",
+    "toLight": "Passer en mode clair",
+    "toDark": "Passer en mode sombre",
+    "about": "À propos de Relance",
+    "home": "Accueil de Relance"
   },
   "footer": {
     "local": "Vos contacts sont enregistrés uniquement dans ce navigateur, sur cet ordinateur. Relance n'envoie jamais d'e-mail : il prépare des brouillons que vous envoyez vous-même."
@@ -262,7 +266,7 @@
     "failed": "Les brouillons n'ont pas pu être créés. Veuillez réessayer.",
     "methodAi": "Écrire des e-mails personnels avec l'IA",
     "methodAiHint": "Utilise les notes de chaque contact. Vous relisez chaque e-mail avant tout envoi.",
-    "methodDemo": "E-mails d'exemple (démo, sans IA)",
+    "methodDemo": "E-mails d'exemple (sans IA)",
     "methodDemoHint": "Montre le fonctionnement avec des brouillons écrits à l'avance. Ajoutez une clé API dans les Réglages pour en écrire de vrais.",
     "estimate": "Environ {{cost}} de frais d'IA pour {{count}} e-mails. C'est une estimation ; le coût réel s'affiche ensuite.",
     "free": "Gratuit : aucune IA n'est utilisée.",
@@ -364,7 +368,7 @@
       "title": "Ce qui a été envoyé à l'IA",
       "demoTitle": "Ce qui serait envoyé à l'IA",
       "note": "Voici tout ce qui a quitté votre navigateur pour cet e-mail. Rien d'autre n'a été envoyé : ni le nom de famille, ni l'adresse e-mail, ni le numéro de téléphone, ni aucun des champs que vous avez choisi de ne pas transmettre.",
-      "demoNote": "Mode démo : rien n'a été envoyé. Voici exactement ce qui serait envoyé si vous ajoutiez une clé API.",
+      "demoNote": "Brouillon d'exemple : rien n'a été envoyé. Voici exactement ce qui serait envoyé si vous ajoutiez une clé IA.",
       "readable": "Le texte du message est affiché développé pour faciliter la lecture. « Copier » donne le texte exact qui a été envoyé.",
       "copy": "Copier",
       "copied": "Copié"
@@ -472,7 +476,7 @@
       "title": "Connexion à l'IA",
       "body": "Relance rédige les brouillons avec Claude, une IA créée par Anthropic. Il faut votre propre clé API, qui est enregistrée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
       "key": "Clé API Anthropic",
-      "keyHint": "Commence par « sk-ant- ». Laissez vide pour utiliser le mode démo.",
+      "keyHint": "Commence par « sk-ant- ». Laissez vide pour continuer avec des brouillons d'exemple.",
       "guide": "Comment obtenir une clé API",
       "show": "Afficher",
       "hide": "Masquer",
@@ -481,7 +485,7 @@
       "ok": "La clé fonctionne.",
       "invalid": "Cette clé n'a pas été acceptée. Vérifiez que vous l'avez copiée en entier.",
       "network": "Impossible de joindre Anthropic. Vérifiez votre connexion internet.",
-      "empty": "Pas encore de clé : Relance est en mode démo.",
+      "empty": "Pas encore de clé : Relance écrit des brouillons d'exemple.",
       "maskedHint": "Seuls les quatre derniers caractères sont affichés. Cliquez sur Afficher pour voir ou modifier la clé."
     },
     "cost": {
@@ -569,7 +573,7 @@
         "confirm": "Rédiger les deux",
         "unavailable": {
           "noSamples": "Ajoutez d'abord au moins un e-mail d'exemple ci-dessus. Sans exemple, il n'y a rien à comparer.",
-          "noKey": "Il faut votre clé API. En mode démo, les brouillons sont écrits à l'avance : vos exemples ne peuvent pas les changer.",
+          "noKey": "Il faut votre clé API. Les brouillons d'exemple sont écrits à l'avance : vos exemples ne peuvent pas les changer.",
           "noContacts": "Ajoutez d'abord un contact. La comparaison rédige un e-mail pour l'un de vos contacts.",
           "noTemplate": "Aucun de vos modèles ne peut servir pour ce contact."
         }
@@ -593,7 +597,7 @@
     },
     "status": {
       "keySet": "Clé API ajoutée : IA connectée",
-      "keyMissing": "Pas de clé API : mode démo",
+      "keyMissing": "Pas de clé API : brouillons d'exemple",
       "nameSet": "Votre nom : {{name}}",
       "nameMissing": "Votre nom n'est pas renseigné"
     }
@@ -608,7 +612,7 @@
     "lessThanCent": "moins de {{amount}}"
   },
   "demo": {
-    "banner": "Mode démo : les brouillons sont des exemples écrits à l'avance, et aucune IA n'est utilisée. Pour écrire de vrais e-mails personnalisés, ajoutez votre clé API dans les Réglages.",
+    "banner": "Brouillons d'exemple : écrits à l'avance, sans IA pour l'instant. Pour écrire de vrais e-mails personnels, ajoutez votre clé IA dans les Réglages.",
     "goSettings": "Ouvrir les Réglages"
   },
   "batch": {
@@ -621,7 +625,7 @@
     "failed_many": "{{count}} n'ont pas pu être rédigés ; la raison est indiquée sur chaque carte.",
     "failed_other": "{{count}} n'ont pas pu être rédigés ; la raison est indiquée sur chaque carte.",
     "cost": "Coût : {{cost}}.",
-    "demoCost": "Mode démo : aucun coût.",
+    "demoCost": "Brouillons d'exemple : aucun coût.",
     "authFailed": "Votre clé API n'a pas été acceptée, Relance s'est donc arrêté. Vérifiez la clé dans les Réglages, puis utilisez Réessayer sur chaque carte.",
     "dismiss": "Masquer",
     "offline": "Vous êtes hors ligne : Relance a fait une pause. Il reprendra tout seul dès le retour de la connexion. Rien n'est perdu.",
@@ -749,33 +753,27 @@
     "requiresHint": "Ne cochez rien pour autoriser tout le monde. Par exemple, l'e-mail « Suite à une rencontre » a besoin du « Lieu de rencontre », et « Reprendre contact » a besoin d'un point à reprendre."
   },
   "firstRun": {
-    "skip": "Passer l'introduction",
-    "next": "Suivant",
-    "back": "Retour",
-    "step": "Étape {{n}} sur 3",
-    "welcome": {
-      "title": "Bienvenue dans Relance",
-      "lead": "Relance vous aide à écrire des e-mails de suivi personnels aux personnes avec qui vous travaillez, au bon moment de l'année.",
-      "does1": "Il vous suggère qui recontacter, selon la date de votre dernier échange.",
-      "does2": "Il rédige un brouillon pour chaque personne, à partir de vos notes, dans sa langue.",
-      "does3": "Vous relisez et modifiez chaque brouillon, puis vous l'envoyez vous-même depuis votre messagerie habituelle.",
-      "never": "Relance n'envoie jamais d'e-mail. Il n'en a pas la possibilité.",
-      "local": "Vos contacts restent dans ce navigateur, sur cet ordinateur. Pas de compte, pas de serveur."
-    },
-    "key": {
-      "title": "Connecter l'IA (facultatif)",
-      "body": "Pour écrire des brouillons personnels, Relance utilise Claude, une IA d'Anthropic. Il vous faut votre propre clé API. Cela coûte moins d'un centime d'euro par e-mail, et la clé reste dans ce navigateur.",
-      "guide": "Guide pas à pas pour obtenir une clé",
-      "later": "Vous pouvez passer cette étape. Relance fonctionne alors en mode démo, avec des brouillons d'exemple, et vous pourrez ajouter une clé plus tard dans les Réglages."
-    },
-    "contacts": {
-      "title": "Ajoutez vos contacts",
-      "body": "Importez un tableur de vos contacts, ou essayez d'abord Relance avec quelques personnes fictives.",
-      "import": "Importer un tableur",
-      "sample": "Charger les contacts d'exemple",
-      "empty": "Commencer avec une liste vide",
-      "done": "Commencer"
-    }
+    "badge": "Gratuit pour tout le monde",
+    "title": "Écrivons vos trois premiers e-mails.",
+    "lead": "Relance est gratuit pour tout le monde, pour de bon : pas de compte, pas de carte, pas de clé IA pour commencer. Essayez d’abord avec quelques personnes fictives, ou partez de votre propre liste. Rien n’est envoyé, et rien ne quitte ce navigateur.",
+    "sample": "Me montrer avec des contacts d’exemple",
+    "sampleHint": "12 personnes fictives · 3 brouillons d’exemple écrits pour vous",
+    "writing": "Rédaction de trois brouillons d’exemple…",
+    "own": "Utiliser mes propres contacts",
+    "ownHint": "Importer un tableur (CSV) depuis Excel, Outlook ou LinkedIn",
+    "empty": "Commencer avec une liste vide",
+    "fact1": "N’envoie jamais d’e-mail",
+    "fact2": "Aucun compte",
+    "fact3": "Une clé IA seulement pour de vrais brouillons",
+    "previewLabel": "Dans cinq secondes, vous serez ici",
+    "previewCompany": "Maré Studio · Portugal",
+    "previewSubject": "Petit bonjour",
+    "previewBefore": "Bonjour Sofia, ce fut un plaisir de vous rencontrer au ",
+    "previewNote": "salon RH régional",
+    "previewAfter": ". Cela fait un moment que nous n’avons pas échangé, et j’ai pensé à vous.",
+    "previewUsed": "D’après vos notes",
+    "previewApprove": "Approuver",
+    "previewRewrite": "Réécrire"
   },
   "languagesInline": {
     "en": "anglais",
@@ -854,7 +852,7 @@
     },
     "end": {
       "title": "Commencer avec vos propres contacts ?",
-      "body": "La visite a utilisé des contacts d'exemple fictifs. Les supprimer, avec les brouillons écrits pour eux, pour que Relance soit vide et prêt pour les vôtres ? Vous pourrez annuler.",
+      "body": "Vous avez essayé Relance avec des contacts d’exemple fictifs. Les supprimer, avec les brouillons écrits pour eux, pour que Relance soit vide et prêt pour les vôtres ? Vous pourrez annuler.",
       "titleExamples": "Supprimer les brouillons d'exemple ?",
       "bodyExamples": "La visite a rédigé des brouillons d'exemple pour certains de vos contacts. Les supprimer pour qu'ils ne gênent pas ? Vous pourrez annuler.",
       "startFresh": "Commencer avec mes propres contacts",
@@ -922,6 +920,436 @@
     "actions": {
       "title": "Actions rapides",
       "backup": "Sauvegarder"
+    }
+  },
+  "site": {
+    "nav": {
+      "how": "Comment ça marche",
+      "privacy": "Confidentialité",
+      "guide": "Guide",
+      "about": "À propos",
+      "open": "Ouvrir Relance",
+      "menu": "Menu",
+      "home": "Accueil de Relance",
+      "label": "Site"
+    },
+    "free": "gratuit pour tout le monde · sans inscription · sans carte",
+    "footer": {
+      "tagline": "La relance que vous vouliez envoyer.",
+      "madeBy": "Conçu et développé par",
+      "place": "Luxembourg",
+      "neverSends": "n’envoie jamais d’e-mail",
+      "start": "Premiers pas",
+      "key": "Obtenir une clé IA",
+      "templates": "Modèles",
+      "linkedin": "LinkedIn",
+      "home": "Accueil",
+      "label": "Pied de page"
+    },
+    "cta": {
+      "sub": "Relance s’ouvre avec 12 contacts fictifs et écrit trois brouillons d’exemple. Cela prend cinq secondes."
+    },
+    "home": {
+      "titleShort": "La relance que vous vouliez envoyer",
+      "line1": "La relance que",
+      "line2": "vous vouliez envoyer.",
+      "sub": "Des e-mails personnels pour toutes les personnes que vous avez perdues de vue, rédigés à partir de vos propres notes.",
+      "cta": "Le voir écrire trois e-mails",
+      "due": {
+        "chip": "À relancer ce mois-ci",
+        "title": "Toutes les personnes à recontacter, sur une même frise.",
+        "sub": "Chaque modèle a une règle, comme « en août, les clients sans nouvelles depuis 60 jours ». Relance aligne les personnes concernées aujourd’hui, et depuis combien de temps.",
+        "window": "à relancer · préparer la rentrée",
+        "month": "août",
+        "count": "10 à relancer",
+        "t": {
+          "spring": "point de printemps",
+          "summer": "préparer la rentrée",
+          "holiday": "vœux de fin d’année",
+          "reengage": "reprendre contact",
+          "event": "après un événement"
+        },
+        "m": {
+          "spring": "avr",
+          "summer": "août",
+          "holiday": "nov",
+          "reengage": "févr",
+          "event": "manuel"
+        },
+        "contact": "Contact",
+        "since": "Depuis le dernier contact",
+        "lang": "Langue",
+        "days": "Jours",
+        "daysValue": "{{n}} j",
+        "never": "jamais"
+      },
+      "steps": {
+        "title": "Trois étapes, quelques fois par an.",
+        "sub": "Voyez qui relancer, obtenez un brouillon pour chacun, relisez et approuvez. L’envoi reste dans votre propre messagerie, à chaque fois.",
+        "tabs": "Étapes",
+        "due": {
+          "tab": "À relancer",
+          "title": "Voir qui relancer",
+          "text": "Chaque modèle a un mois, un public et un délai depuis votre dernier message. Relance liste les personnes concernées aujourd’hui.",
+          "b1": "Cinq calendriers prêts à l’emploi, modifiables",
+          "b2": "Personne ne reçoit deux brouillons pour la même chose",
+          "b3": "Choisissez vous-même quand vous voulez"
+        },
+        "draft": {
+          "tab": "Brouillon",
+          "title": "Brouillon",
+          "text": "Un e-mail par personne, qui commence par un détail précis tiré de vos notes, dans sa langue. S’il n’y a rien sur quoi s’appuyer, le brouillon le dit au lieu d’inventer.",
+          "b1": "Cite la note utilisée",
+          "b2": "Anglais ou français, jamais mélangés",
+          "b3": "Pas de « je me permets de revenir vers vous »"
+        },
+        "review": {
+          "tab": "Relecture",
+          "title": "Relire et envoyer vous-même",
+          "text": "Relisez chaque brouillon, modifiez ce que vous voulez, puis approuvez-le. Les brouillons approuvés deviennent des e-mails qui s’ouvrent dans Outlook, prêts à être envoyés par vous.",
+          "b1": "Réécrivez un brouillon avec une simple consigne",
+          "b2": "Ou exportez un CSV pour Brevo",
+          "b3": "Relance ne peut pas appuyer sur Envoyer à votre place"
+        },
+        "col": {
+          "contact": "Contact",
+          "notes": "D’après vos notes",
+          "lang": "Langue",
+          "status": "Statut"
+        },
+        "n1": "salon RH régional",
+        "n2": "conférence à Genève",
+        "n3": "la saison chargée finit en octobre",
+        "n4": "équipe passée de 8 à 14",
+        "n5": "stand de salon à Bruxelles",
+        "noNotes": "aucune note",
+        "s": {
+          "new": "NOUVEAU",
+          "approved": "APPROUVÉ",
+          "exported": "EXPORTÉ",
+          "notPersonal": "PAS PERSONNEL"
+        },
+        "rule": "préparer la rentrée · août · clients, prospects · 60 jours",
+        "export1": "Fichiers e-mail (.eml)",
+        "export1Hint": "s’ouvrent dans Outlook, Apple Mail ou Thunderbird comme nouveaux e-mails",
+        "export2": "CSV pour Brevo",
+        "export3": "Exporter 3 e-mails"
+      },
+      "bento": {
+        "title": "Pensé pour tout ce qui rate dans une relance.",
+        "c1": {
+          "title": "N’invente jamais de détail",
+          "text": "Chaque élément d’un brouillon est cité depuis vos notes : vous voyez que rien n’a été inventé.",
+          "q4": "votre récent prix"
+        },
+        "found": "TROUVÉ",
+        "notInNotes": "ABSENT DES NOTES",
+        "c2": {
+          "title": "La bonne langue, pour chacun",
+          "text": "Le français pour la France, l’anglais par défaut, et votre propre règle pour le reste.",
+          "en": "anglais",
+          "fr": "français",
+          "auto": "d’après le pays",
+          "mixed": "mélangés dans un e-mail"
+        },
+        "c3": {
+          "title": "Réécrire avec une consigne",
+          "text": "Dites ce qu’il faut changer, avec vos mots. Chaque réécriture peut être annulée.",
+          "hello": "Bonjour Sofia,",
+          "old": "- Je me permets de revenir vers vous…",
+          "new1": "+ Ce fut un plaisir de vous rencontrer",
+          "new2": "+ au salon RH régional.",
+          "instruction": "! plus chaleureux, sans argumentaire"
+        }
+      },
+      "sheet": {
+        "title": "Un tableur. Rien ne quitte votre navigateur.",
+        "tab1": "contacts.csv",
+        "tab2": "envoyé à l’IA",
+        "header": "prenom,nom,email,societe,pays,notes",
+        "note1": "\"Rencontrée brièvement…\"",
+        "note2": "\"Intervenant à la…\"",
+        "comment": "// nom, e-mail, téléphone : jamais envoyés. Vous seul les voyez."
+      },
+      "metrics": {
+        "m1u": "lignes",
+        "m1": "de code d’envoi d’e-mail dans l’application",
+        "m2u": "serveur",
+        "m2": "ni compte, ni base de données, rien d’hébergé",
+        "m3u": "langues",
+        "m3": "anglais et français, choisis par contact",
+        "m4u": "¢",
+        "m4": "par brouillon, avec votre propre clé IA"
+      },
+      "final": {
+        "title": "À qui vouliez-vous écrire ?",
+        "sub": "Relance s’ouvre avec des contacts d’exemple et fonctionne dans votre navigateur."
+      }
+    },
+    "how": {
+      "chip": "Comment ça marche",
+      "title1": "Quatre étapes,",
+      "title2": "quelques fois par an.",
+      "sub": "Relance s’adresse à celles et ceux qui gardent le contact à la main avec clients, prospects et personnes rencontrées lors d’événements. Il se souvient de qui relancer, rédige un e-mail personnel pour chacun, et vous laisse l’envoi.",
+      "s1": {
+        "title": "Ajoutez vos contacts",
+        "text": "Importez un tableur depuis Excel, Outlook ou un export LinkedIn, ou ajoutez des personnes une par une. Vous confirmez le sens de chaque colonne : rien n’est deviné en silence.",
+        "b1": "Les fichiers Excel français fonctionnent tels quels",
+        "b2": "Réimporter met à jour, sans jamais créer de doublon",
+        "b3": "Ou chargez 12 contacts fictifs pour essayer",
+        "window": "import · clients.csv",
+        "cols": "7 colonnes",
+        "rows": "212 lignes",
+        "yours": "Votre colonne",
+        "field": "Champ Relance",
+        "status": "Statut",
+        "choose": "À CHOISIR",
+        "f": {
+          "first": "prénom",
+          "last": "nom",
+          "company": "société",
+          "country": "pays",
+          "notes": "notes",
+          "last_contact": "dernier contact",
+          "type": "type de contact"
+        }
+      },
+      "s2": {
+        "title": "Voyez qui relancer",
+        "text": "Chaque modèle a une règle simple : un mois, un public, et un délai depuis votre dernier message. Relance liste les personnes concernées aujourd’hui, et ce qui arrive ensuite.",
+        "b1": "Cinq calendriers prêts à l’emploi, modifiables",
+        "b2": "Personne ne reçoit deux brouillons pour la même chose",
+        "b3": "Choisissez vous-même quand vous voulez",
+        "window": "à relancer · calendriers",
+        "next": "prochain : février",
+        "template": "Modèle",
+        "month": "Mois",
+        "who": "Qui",
+        "gap": "Délai",
+        "due": "À relancer",
+        "w": {
+          "clients": "clients",
+          "clientsProspects": "clients, prospects",
+          "everyone": "tout le monde",
+          "prospects": "prospects",
+          "leadsProspects": "pistes, prospects"
+        }
+      },
+      "s3": {
+        "title": "Un brouillon pour chaque personne",
+        "text": "Un e-mail par personne, dans sa langue, qui commence par un détail précis de vos notes. Relance montre la phrase utilisée, et n’ajoute jamais un fait que vous n’avez pas écrit.",
+        "b1": "Moins de 150 mots, sans pression, sans « je me permets de revenir vers vous »",
+        "b2": "Anglais ou français, choisi par contact",
+        "b3": "Réécrivez un brouillon avec une simple consigne",
+        "company": "les jardins de sologne · fr",
+        "subject": "Avant la prochaine saison",
+        "hello": "Bonjour Isabelle,",
+        "before": "J’espère que la fin de la ",
+        "note": "saison chargée",
+        "after": " s’est bien passée. Si vous préparez déjà l’année prochaine, j’en discuterais volontiers avec vous.",
+        "used": "d’après vos notes · « la saison chargée finit en octobre »"
+      },
+      "s4": {
+        "title": "Approuvez, exportez, envoyez vous-même",
+        "text": "Approuvez les brouillons qui vous plaisent et exportez-les en e-mails qui s’ouvrent dans Outlook, depuis votre propre compte. Relance n’a aucun moyen d’envoyer quoi que ce soit.",
+        "b1": "Ou exportez un CSV pour Brevo",
+        "b2": "Chaque brouillon reste modifiable jusqu’à l’export",
+        "b3": "Rien ne part sans que vous appuyiez sur Envoyer",
+        "window": "export · 3 approuvés",
+        "never": "n’envoie jamais",
+        "brevoHint": "EMAIL, FIRSTNAME, LASTNAME, SUBJECT, BODY",
+        "mark": "marquer ces personnes comme contactées aujourd’hui"
+      },
+      "cost": {
+        "chip": "Combien ça coûte",
+        "title": "Gratuit pour tout le monde. Pour de bon.",
+        "sub": "Il n’y a pas de formule payante, et il n’y en aura jamais. Le seul coût est celui de l’IA : les vrais brouillons utilisent votre propre clé Anthropic, à moins d’un centime chacun, payé directement à Anthropic.",
+        "c1u": "pour toujours",
+        "c1": "Relance et toutes ses fonctions, pour tout le monde",
+        "c2u": "¢",
+        "c2": "par vrai brouillon, avec votre propre clé IA",
+        "c3u": "inscription",
+        "c3": "ni compte, ni abonnement, ni carte"
+      },
+      "final": "Voyez-le avant de configurer quoi que ce soit."
+    },
+    "privacy": {
+      "chip": "Confidentialité",
+      "title1": "Votre liste de contacts ne quitte",
+      "title2": "jamais votre ordinateur.",
+      "sub": "Relance n’a ni serveur ni compte. Tout ce que vous ajoutez est enregistré dans votre navigateur, sur votre ordinateur. Voici précisément ce qui va où.",
+      "p1": {
+        "title": "Il n’envoie jamais d’e-mail",
+        "text": "Relance ne contient aucun code d’envoi d’e-mail, même désactivé. Il écrit des brouillons ; vous appuyez sur Envoyer dans votre propre messagerie."
+      },
+      "p2": {
+        "title": "Vos contacts restent dans votre navigateur",
+        "text": "Ni serveur, ni base de données, ni compte. Le navigateur lui-même bloque toute connexion sauf celle vers l’IA, et seulement quand vous demandez des brouillons."
+      },
+      "p3": {
+        "title": "Vous pouvez vérifier ce que l’IA a vu",
+        "text": "Chaque brouillon a un panneau qui montre le texte exact sorti de votre ordinateur pour l’écrire. Rien d’autre n’est parti avec."
+      },
+      "fields": {
+        "title": "Ce que voit l’IA, champ par champ.",
+        "text": "Les brouillons sont écrits par Claude, une IA d’Anthropic, avec votre propre clé. Pour chaque brouillon, elle ne reçoit que les détails utiles pour personnaliser l’e-mail.",
+        "b1": "Nom, e-mail et téléphone sont ajoutés sur votre ordinateur, une fois le brouillon reçu",
+        "b2": "Désactivez n’importe quel champ envoyé dans les Réglages",
+        "b3": "Un nouveau champ reste sur votre ordinateur, sauf ajout volontaire"
+      },
+      "col": {
+        "field": "Champ",
+        "where": "Où il va",
+        "off": "Désactivable"
+      },
+      "sent": "ENVOYÉ POUR LES BROUILLONS",
+      "stays": "RESTE ICI",
+      "yes": "oui",
+      "f": {
+        "firstName": "prénom",
+        "lastName": "nom",
+        "email": "adresse e-mail",
+        "phone": "téléphone",
+        "company": "société",
+        "countryLang": "pays et langue",
+        "type": "client, prospect ou piste",
+        "history": "ce que vous avez fait ensemble",
+        "whereMet": "où vous vous êtes rencontrés",
+        "open": "ce qui est resté en suspens",
+        "notes": "vos notes"
+      },
+      "payload": {
+        "window": "ce qui a été envoyé · un brouillon",
+        "count": "1 requête",
+        "notes": "« Rencontrée brièvement au salon RH régional… »",
+        "comment": "// nom, e-mail, téléphone : absents de cette requête"
+      },
+      "stored": {
+        "title": "Où tout est conservé.",
+        "p1": "Contacts, brouillons, modèles et réglages sont enregistrés dans le stockage de votre navigateur, sur cet ordinateur. Ils ne se synchronisent pas avec d’autres ordinateurs ou navigateurs.",
+        "p2": "Effacer les données de site du navigateur les supprime : téléchargez donc une sauvegarde de temps en temps (Réglages › Sauvegarde). Votre clé IA est conservée au même endroit, envoyée uniquement à Anthropic, et jamais incluse dans les sauvegardes."
+      },
+      "final": "Essayez d’abord avec des personnes fictives.",
+      "finalSub": "Commencez avec 12 contacts fictifs, pour tout voir avant d’ajouter qui que ce soit de réel."
+    },
+    "guide": {
+      "chip": "Guide",
+      "title": "Premiers pas",
+      "sub": "Environ dix minutes entre l’ouverture de la page et vos premiers e-mails exportés. Chaque étape peut être passée et modifiée plus tard.",
+      "sections": "Sections du guide",
+      "start": {
+        "title": "Essayez avec des contacts d’exemple",
+        "p": "Ouvrez Relance et choisissez « Me montrer avec des contacts d’exemple ». Vous obtenez 12 personnes fictives et trois brouillons d’exemple. Sans compte, sans carte et sans clé IA."
+      },
+      "contacts": {
+        "title": "Ajoutez vos contacts",
+        "p": "Allez dans Contacts › Importer un tableur. À l’écran suivant, Relance propose le sens de chaque colonne ; vous confirmez ou modifiez chacune avant tout ajout.",
+        "t1": "Fichiers Excel : enregistrez d’abord en CSV (Fichier › Enregistrer sous › CSV)",
+        "t2": "Les fichiers Excel français avec séparateur ; fonctionnent tels quels",
+        "t3": "Réimporter un fichier met les personnes à jour, sans doublon",
+        "t4": "Les noms accentués des anciens fichiers Excel s’affichent correctement"
+      },
+      "key": {
+        "title": "Connectez l’IA",
+        "p1": "Les vrais brouillons personnels nécessitent votre propre clé API Anthropic. Créez-la sur platform.claude.com, ajoutez un peu de crédit (environ 5 $ couvrent à peu près 500 e-mails), puis collez la clé dans Réglages › Connexion IA.",
+        "p2": "En attendant, Relance écrit des brouillons d’exemple. La clé est enregistrée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
+        "link": "Guide pas à pas pour obtenir une clé"
+      },
+      "details": {
+        "title": "Ajoutez vos coordonnées",
+        "p": "Dans les Réglages, ajoutez votre nom, votre signature et, si vous en avez un, un lien de réservation comme Calendly. Ils sont ajoutés à chaque brouillon sur votre ordinateur et jamais envoyés à l’IA."
+      },
+      "templates": {
+        "title": "Modèles et calendriers",
+        "p": "Cinq modèles sont prêts à l’emploi. Chacun a un mois, un public, et un délai depuis votre dernier message. Modifiez-les ou ajoutez les vôtres dans Réglages › Modèles.",
+        "col": {
+          "template": "Modèle",
+          "month": "Mois",
+          "who": "Qui",
+          "gap": "Sans message depuis"
+        },
+        "r1": "Point de printemps",
+        "r2": "Préparer la rentrée",
+        "r3": "Vœux de fin d’année",
+        "r4": "Reprendre contact",
+        "r5": "Suite à une rencontre",
+        "m1": "avril",
+        "m2": "août",
+        "m3": "novembre",
+        "m4": "février",
+        "m5": "à votre choix",
+        "w1": "clients",
+        "w2": "clients, prospects",
+        "w3": "tout le monde",
+        "w4": "prospects",
+        "w5": "pistes, prospects",
+        "g1": "90 jours",
+        "g2": "60 jours",
+        "g4": "180 jours"
+      },
+      "write": {
+        "title": "Écrire et relire",
+        "p": "« À relancer » liste les personnes à contacter ce mois-ci. Décochez celles que vous préférez laisser de côté et cliquez sur Écrire. Dans Relecture, lisez chaque brouillon, modifiez-le si vous voulez, puis Approuver, Réécrire ou Passer. Chaque brouillon indique quelles notes il a utilisées."
+      },
+      "export": {
+        "title": "Exporter et envoyer",
+        "p": "Exportez vos brouillons approuvés en fichiers e-mail. Ils s’ouvrent dans Outlook, Apple Mail ou Thunderbird comme nouveaux e-mails depuis votre propre compte, prêts à être vérifiés et envoyés. Vous utilisez Brevo ? Exportez plutôt un CSV."
+      },
+      "backup": {
+        "title": "Sauvegardez",
+        "p": "Vos contacts n’existent que dans ce navigateur. Téléchargez de temps en temps une sauvegarde depuis Réglages › Sauvegarde et gardez-la en lieu sûr. La restaurer sur un autre ordinateur y transfère tout."
+      },
+      "faq": {
+        "title": "Questions",
+        "q1": "Relance est-il gratuit ?",
+        "a1": "Oui, pour tout le monde, et il le restera. Il n’existe pas de version payante. Les vrais brouillons IA utilisent votre propre clé Anthropic, et Anthropic facture moins d’un centime par brouillon.",
+        "q2": "Peut-il envoyer un e-mail par erreur ?",
+        "a2": "Non. Il ne contient aucun code d’envoi d’e-mail. C’est toujours vous qui appuyez sur Envoyer.",
+        "q3": "Et si j’efface les données de mon navigateur ?",
+        "a3": "Vos contacts sont supprimés avec les données du site. Un fichier de sauvegarde permet de tout récupérer.",
+        "q4": "Puis-je l’utiliser sur deux ordinateurs ?",
+        "a4": "Chaque navigateur garde sa propre copie. Passez de l’un à l’autre avec un fichier de sauvegarde.",
+        "q5": "Fonctionne-t-il en français ?",
+        "a5": "Oui : toute l’interface, et chaque brouillon est écrit dans la langue du contact."
+      },
+      "final": "Prêt quand vous l’êtes."
+    },
+    "about": {
+      "chip": "À propos",
+      "title1": "Conçu pour la relance",
+      "title2": "qu’on n’envoie jamais.",
+      "sub": "Relance est un petit outil, gratuit pour tout le monde, qui aide à garder le contact de façon personnelle, quelques fois par an, sans confier sa liste de contacts à qui que ce soit.",
+      "maker": "Le créateur",
+      "hi": "Bonjour, je suis Owen Felaris.",
+      "photoAlt": "Owen Felaris",
+      "p1": "Je suis étudiant en finance à Miami University, avec une mineure en entrepreneuriat, et j’ai passé l’automne 2026 à étudier au Luxembourg.",
+      "p2": "Relance est né de mon projet de stage en IA et opérations dans une petite entreprise à impact social au Luxembourg. L’objectif était simple : des relances personnelles auprès de clients, de prospects et de personnes rencontrées lors d’événements, en anglais et en français, sans confier la liste de contacts à une autre plateforme. Je l’ai conçu pour être assez simple à utiliser après le stage, et assez général pour servir à tout le monde.",
+      "p3": "Je crée de petites entreprises depuis le lycée. Ce que je préfère, c’est transformer une corvée répétitive et désordonnée en quelque chose qui prend quelques clics.",
+      "linkedin": "Me retrouver sur LinkedIn",
+      "m1u": "lux",
+      "m1": "conçu et développé au Luxembourg",
+      "m2u": "langues",
+      "m2": "anglais et français dès le premier jour",
+      "m3u": "écrans",
+      "m3": "volontairement simple",
+      "m4u": "serveur",
+      "m4": "rien à héberger, à faire tourner ni à payer",
+      "timeline": {
+        "title": "Comment il est né.",
+        "sub": "Construit par étapes sur un semestre, en validant chacune avec les personnes qui allaient l’utiliser.",
+        "d1": "sept. 2026",
+        "e1": "Premier échange : les relances personnelles ressortent comme la priorité",
+        "d2": "28 sept.",
+        "e2": "Contacts et import de tableur opérationnels",
+        "d3": "19 oct.",
+        "e3": "Première démonstration à l’équipe",
+        "d4": "28 oct.",
+        "e4": "Identifiants de contact : réimporter une liste met les personnes à jour",
+        "d5": "déc. 2026",
+        "e5": "Nouveau design et site public"
+      },
+      "final": "Voyez ce qu’il fait en cinq secondes.",
+      "finalSub": "Relance s’ouvre avec 12 contacts fictifs et trois brouillons d’exemple."
     }
   }
 }

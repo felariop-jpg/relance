@@ -8,4 +8,4 @@
 | Your templates · Vos modèles | [Editing templates](templates.md) | [Modifier les modèles](templates.fr.md) |
 | Your data · Vos données | [Privacy](../PRIVACY.md) | [Confidentialité](../PRIVACY.fr.md) |
 
-For whoever maintains the site: [Deploying Relance](deployment.md) · [Checking the .eml export in Outlook](eml-compatibility.md)
+For whoever maintains the site: [Checking the .eml export in Outlook](eml-compatibility.md)

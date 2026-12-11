@@ -96,7 +96,7 @@ export function SettingsScreen() {
   return (
     <div className="mx-auto max-w-[63rem] space-y-5">
       <div className="space-y-3">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('settings.title')}</h1>
+        <h1 className="screen-title">{t('settings.title')}</h1>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => jump('ai')} className={`${pill} ${hasKey ? ok : missing}`}>
             <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${hasKey ? 'bg-emerald-600' : 'bg-amber-500'}`} />

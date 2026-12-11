@@ -135,7 +135,7 @@ export function ReviewScreen() {
   return (
     <section className={`space-y-4 ${drafts.length > 0 ? 'pb-24' : ''}`}>
       <div className="flex max-w-4xl items-center justify-between gap-3 xl:max-w-none">
-        <h1 className="text-2xl font-semibold tracking-tight">{t('review.title')}</h1>
+        <h1 className="screen-title">{t('review.title')}</h1>
         {drafts.length > 0 && (
           <button
             type="button"
@@ -288,8 +288,8 @@ export function ReviewScreen() {
         </div>
 
           <div className="fixed inset-x-0 bottom-0 z-10 border-t border-stone-200 bg-white/95 py-3 backdrop-blur">
-            <div className={`${CONTAINER} flex items-center justify-between gap-3`}>
-              <p className="text-sm text-stone-600">
+            <div className={`${CONTAINER} flex items-center justify-end gap-3 sm:justify-between`}>
+              <p className="hidden text-sm text-stone-600 sm:block">
                 {exportItems.length === 0 ? t(sentApproved > 0 ? 'review.allApprovedSent' : 'review.noneApproved') : null}
               </p>
               <Button data-tour="export" variant="primary" className="min-h-11" disabled={exportItems.length === 0} onClick={() => setExporting(true)}>

@@ -174,7 +174,7 @@ export function ContactsScreen() {
     <section className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">{t('contacts.title')}</h1>
+          <h1 className="screen-title">{t('contacts.title')}</h1>
           {contacts && total > 0 && (
             <p className="text-sm text-stone-600">
               {filtering
