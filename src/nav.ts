@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 // Hash-based so a static host never 404s on refresh.
-export const ROUTES = ['overview', 'contacts', 'due', 'review', 'settings'] as const;
+export const ROUTES = ['overview', 'contacts', 'templates', 'due', 'review', 'settings'] as const;
 export type Route = (typeof ROUTES)[number];
 
 /**

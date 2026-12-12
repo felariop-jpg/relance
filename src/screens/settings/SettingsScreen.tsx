@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { routeParams, useHash } from '../../nav';
+import { href, routeParams, useHash } from '../../nav';
 import { useSettings } from '../../db/settings';
 import { AiSection, CostSection } from './AiSection';
 import { BackupSection } from './BackupSection';
 import { DangerSection } from './DangerSection';
 import { LanguagesSection } from './LanguagesSection';
 import { PrivacySection } from './PrivacySection';
-import { TemplatesSection } from './TemplatesSection';
 import { VoiceSection } from './VoiceSection';
 import { UseSection } from './UseSection';
 import { YouSection } from './YouSection';
@@ -32,7 +31,6 @@ const GROUPS = [
       ['you', 'settings.you.title'],
       ['languages', 'settings.languages.title'],
       ['voice', 'settings.voice.title'],
-      ['templates', 'templates.title'],
     ],
   },
   {
@@ -85,6 +83,11 @@ export function SettingsScreen() {
   // Links such as #/settings?section=you (from the Overview or the header badge) open at that section.
   useEffect(() => {
     const section = routeParams(hash).get('section');
+    // Templates used to be a section here; old links and bookmarks go to their own tab.
+    if (section === 'templates') {
+      window.location.replace(href('templates'));
+      return;
+    }
     if (!section || !SECTION_IDS.includes(section)) return;
     const timer = setTimeout(() => jump(section), 50);
     return () => clearTimeout(timer);
@@ -157,7 +160,6 @@ export function SettingsScreen() {
           <YouSection />
           <LanguagesSection />
           <VoiceSection />
-          <TemplatesSection />
           <GroupLabel>{t('settings.groups.data')}</GroupLabel>
           <BackupSection />
           <DangerSection />

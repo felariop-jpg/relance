@@ -10,7 +10,8 @@
     "review": "Relecture",
     "settings": "Réglages",
     "countLabel": "{{label}} ({{count}})",
-    "overview": "Vue d'ensemble"
+    "overview": "Vue d'ensemble",
+    "templates": "Modèles"
   },
   "header": {
     "uiLanguage": "Langue de l'interface",
@@ -285,7 +286,7 @@
     "done_one": "{{count}} brouillon est prêt à relire.",
     "done_many": "{{count}} brouillons sont prêts à relire.",
     "done_other": "{{count}} brouillons sont prêts à relire.",
-    "noTemplates": "Il n'y a encore aucun modèle. Vous pouvez en ajouter un dans les Réglages.",
+    "noTemplates": "Il n’y a pas encore de modèle. Vous pouvez en ajouter un dans Modèles.",
     "failed": "Les brouillons n'ont pas pu être créés. Veuillez réessayer.",
     "methodAi": "Écrire des e-mails personnels avec l'IA",
     "methodAiHint": "Utilise les notes de chaque contact. Vous relisez chaque e-mail avant tout envoi.",
@@ -761,7 +762,8 @@
       "description": "C’est le moment d’écrire ces relances. Ouvrez Relance dans votre navigateur habituel : {{link}}",
       "fileName": "relance-rappels.ics",
       "summary_many": "Relance : {{name}} ({{count}} personnes)"
-    }
+    },
+    "editSchedules": "Changer les mois et le public de chaque e-mail dans Modèles"
   },
   "contactTypesPlural": {
     "client": "clients",
@@ -817,7 +819,9 @@
     "purpose": "À quoi sert cet e-mail",
     "purposeHint": "Une phrase sur le rôle de cet e-mail, que vos autres modèles n'ont pas. L'IA s'en sert pour garder chaque type d'e-mail distinct.",
     "requires": "Seulement pour les contacts qui ont au moins l'un de ces éléments",
-    "requiresHint": "Ne cochez rien pour autoriser tout le monde. Par exemple, l'e-mail « Suite à une rencontre » a besoin du « Lieu de rencontre », et « Reprendre contact » a besoin d'un point à reprendre."
+    "requiresHint": "Ne cochez rien pour autoriser tout le monde. Par exemple, l'e-mail « Suite à une rencontre » a besoin du « Lieu de rencontre », et « Reprendre contact » a besoin d'un point à reprendre.",
+    "forUse": "Configuré pour : {{use}}.",
+    "changeUse": "Changer"
   },
   "firstRun": {
     "badge": "Gratuit pour tout le monde",
@@ -1354,7 +1358,7 @@
       },
       "templates": {
         "title": "Modèles et calendriers",
-        "p": "Cinq modèles sont prêts à l’emploi. Chacun a un mois, un public, et un délai depuis votre dernier message. Modifiez-les ou ajoutez les vôtres dans Réglages › Modèles.",
+        "p": "Des modèles sont prêts à l’emploi selon l’usage que vous avez choisi. Chacun a un mois, un public, et un délai depuis votre dernier message. Modifiez-les ou ajoutez les vôtres dans l’onglet Modèles.",
         "col": {
           "template": "Modèle",
           "month": "Mois",

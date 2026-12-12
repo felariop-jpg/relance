@@ -10,7 +10,8 @@
     "review": "Review",
     "settings": "Settings",
     "countLabel": "{{label}} ({{count}})",
-    "overview": "Overview"
+    "overview": "Overview",
+    "templates": "Templates"
   },
   "header": {
     "uiLanguage": "Interface language",
@@ -266,7 +267,7 @@
     "submit_other": "Write {{count}} emails",
     "done_one": "{{count}} draft is ready to review.",
     "done_other": "{{count}} drafts are ready to review.",
-    "noTemplates": "There are no templates yet. You can add one in Settings.",
+    "noTemplates": "There are no templates yet. You can add one in Templates.",
     "failed": "The drafts couldn't be created. Please try again.",
     "methodAi": "Write personal emails with AI",
     "methodAiHint": "Uses each contact's notes. You review every email before anything is sent.",
@@ -720,7 +721,8 @@
       "summaryNobody": "Relance: {{name}}",
       "description": "Time to write these follow-ups. Open Relance in the browser you always use: {{link}}",
       "fileName": "relance-reminders.ics"
-    }
+    },
+    "editSchedules": "Change the months and who each email is for in Templates"
   },
   "contactTypesPlural": {
     "client": "clients",
@@ -775,7 +777,9 @@
     "purpose": "What this email is for",
     "purposeHint": "One sentence about the job this email does that your other templates don't. The AI uses it to keep each kind of email distinct.",
     "requires": "Only for contacts that have at least one of",
-    "requiresHint": "Leave all unticked to allow everyone. For example, the post-event email needs “Where you met”, and re-engagement needs something to pick up again."
+    "requiresHint": "Leave all unticked to allow everyone. For example, the post-event email needs “Where you met”, and re-engagement needs something to pick up again.",
+    "forUse": "Set up for: {{use}}.",
+    "changeUse": "Change"
   },
   "firstRun": {
     "badge": "Free for everyone",
@@ -1307,7 +1311,7 @@
       },
       "templates": {
         "title": "Templates and schedules",
-        "p": "Five templates come ready to use. Each one has a month, who it’s for, and how long since you last wrote. Change any of them, or add your own, in Settings › Templates.",
+        "p": "Templates come ready to use for what your follow-ups are for. Each one has a month, who it’s for, and how long since you last wrote. Change any of them, or add your own, in the Templates tab.",
         "col": {
           "template": "Template",
           "month": "Month",
