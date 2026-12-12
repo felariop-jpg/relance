@@ -23,7 +23,8 @@ export function StartFreshBanner() {
   const { samples, examples } = tourLeftovers(contacts, drafts, settings.tourExampleIds);
   if (samples.length === 0 && examples.length === 0) return null;
   const hasSamples = samples.length > 0;
-  const dismiss = () => void updateSettings({ startFreshOffer: false, tourExampleIds: [] });
+  // Hiding the banner keeps track of the examples, so the header's Clear button can still remove them.
+  const dismiss = () => void updateSettings({ startFreshOffer: false });
 
   async function startFresh() {
     setBusy(true);
