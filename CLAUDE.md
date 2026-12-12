@@ -141,8 +141,9 @@ README notes that swapping models is a one-line change.
 
 ## Working rules
 
-- Five screens only (Overview, Contacts, Due now, Review, Settings) plus first-run flow.
-  (Was four; Overview added at the owner's request, see "Look and navigation" below.)
+- Six screens only (Overview, Contacts, Templates, Due now, Review, Settings) plus
+  first-run flow. (Was four; Overview and then Templates added at the owner's
+  request, see "Look and navigation" and "Templates tab" below.)
   The public website pages (home, how it works, privacy, guide, about) are separate
   from the app; see "Redesign" below.
 - Schedule rules are `{ month, minGapDays }`. No cron parser.
@@ -683,8 +684,7 @@ README notes that swapping models is a one-line change.
 - **Art**: `public/art/hero.jpg` and `cta.jpg` (a letter drawn in characters), `owen.jpg`
   (About), `public/og.jpg` (1200×630 link preview; `og:` and Twitter tags in index.html
   use absolute URLs on the current domain). Favicon: the envelope mark.
-- **Phones**: nav tabs are 13 px with tighter gaps below 640 px so all five fit on one
-  line in English; the Review export bar shows only its button there.
+- **Phones**: nav tabs are 13 px below 640 px (in a 3×2 grid since the Templates tab); the Review export bar shows only its button there.
 - **Guide screenshots** were retaken in the dark look (1280×720 at 1.25×) with the clock
   fixed to an April morning so Due now has people in it; the key check was answered
   locally, so no key was used.
@@ -772,4 +772,19 @@ README notes that swapping models is a one-line change.
   needed, use cases), seven languages in the language card and metrics, Gmail,
   Google Contacts and .vcf in the tools strip, and a How it works intro that names
   more than clients.
+
+### Templates tab (owner request, Dec 2026)
+- **Templates is its own tab** (`#/templates`, between Contacts and Due now), no
+  longer a section of Settings. `#/settings?section=templates` (old links and
+  bookmarks) redirects there. The page: title, the guide link, "Set up for: <use>"
+  with a link to Settings → What Relance is for, Restore and New template (the
+  primary action), then one card per template: name, languages, purpose, schedule.
+- **Cards are in schedule order** (`inScheduleOrder`): this month's first, then the
+  coming months, unscheduled last.
+- **Purposes are shown without code names** (`readablePurpose`): a bracket holding
+  only `(whereMet)` goes, and other code names become the contact form's labels.
+  The stored purpose, which the AI gets, is unchanged.
+- **Due now links to Templates** under Coming up, to change months and audiences.
+- **Phones**: the six tabs sit in a 3×2 grid below 640 px (they no longer fit one
+  line); the underline already follows the current tab's row.
 

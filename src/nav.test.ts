@@ -6,6 +6,7 @@ describe('routes', () => {
     expect(parseRoute('#/contacts')).toBe('contacts');
     expect(parseRoute('#/contacts?notes=missing')).toBe('contacts');
     expect(parseRoute('#/overview')).toBe('overview');
+    expect(parseRoute('#/templates')).toBe('templates');
   });
 
   it('has no route on a plain visit, and Overview for an unknown one', () => {

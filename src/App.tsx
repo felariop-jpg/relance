@@ -12,6 +12,7 @@ import { OverviewScreen } from './screens/overview/OverviewScreen';
 import { ContactsScreen } from './screens/contacts/ContactsScreen';
 import { DueNowScreen } from './screens/due/DueNowScreen';
 import { ReviewScreen } from './screens/review/ReviewScreen';
+import { TemplatesScreen } from './screens/templates/TemplatesScreen';
 import { SettingsScreen } from './screens/settings/SettingsScreen';
 import { Toaster } from './components/Toaster';
 import { DemoBanner } from './components/DemoBanner';
@@ -136,13 +137,13 @@ export function App() {
             <span className="font-display text-lg font-medium">{t('app.name')}</span>
           </a>
           <nav aria-label={t('nav.label')} className="order-last w-full self-stretch sm:order-none sm:w-auto">
-            <ul ref={navList} className="relative flex h-full flex-wrap justify-between gap-x-3 sm:justify-start sm:gap-x-7">
+            <ul ref={navList} className="relative grid h-full grid-cols-3 gap-x-3 sm:flex sm:flex-wrap sm:justify-start sm:gap-x-7">
               {ROUTES.map((r) => (
                 <li key={r} className="flex">
                   <a
                     href={href(r)}
                     aria-current={route === r ? 'page' : undefined}
-                    className="flex items-center gap-1.5 py-3 text-[13px] whitespace-nowrap text-stone-600 transition-colors sm:gap-2 sm:text-sm outline-none hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:text-stone-950"
+                    className="flex items-center gap-1.5 py-2 text-[13px] whitespace-nowrap sm:py-3 text-stone-600 transition-colors sm:gap-2 sm:text-sm outline-none hover:text-stone-900 focus-visible:ring-2 focus-visible:ring-accent-600 aria-[current=page]:text-stone-950"
                   >
                     {t(`nav.${r}`)}
                     {counts[r] > 0 && (
@@ -246,6 +247,7 @@ export function App() {
           <div key={route ?? ''} className="enter">
             {route === 'overview' && <OverviewScreen />}
             {route === 'contacts' && <ContactsScreen />}
+            {route === 'templates' && <TemplatesScreen />}
             {route === 'due' && <DueNowScreen />}
             {route === 'review' && <ReviewScreen />}
             {route === 'settings' && <SettingsScreen />}

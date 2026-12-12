@@ -37,7 +37,7 @@ Pas besoin de clé API. Sans clé, Relance rédige des brouillons personnels ave
 
 ### Se repérer
 
-- Les onglets en haut sont **Vue d'ensemble**, **Contacts**, **À relancer**, **Relecture** et **Réglages**. Dès que vous avez des contacts, Relance s'ouvre sur la **Vue d'ensemble** : ce qu'il reste à configurer, combien de personnes sont à relancer ce mois-ci, quels brouillons attendent, et des boutons pour ce que vous faites le plus souvent.
+- Les onglets en haut sont **Vue d'ensemble**, **Contacts**, **Modèles**, **À relancer**, **Relecture** et **Réglages**. **Modèles** regroupe chaque type d'e-mail, quand il est à envoyer et à qui il s'adresse. Dès que vous avez des contacts, Relance s'ouvre sur la **Vue d'ensemble** : ce qu'il reste à configurer, combien de personnes sont à relancer ce mois-ci, quels brouillons attendent, et des boutons pour ce que vous faites le plus souvent.
 - À côté du choix de langue, une petite étiquette indique **Brouillons d'exemple** (pas encore de clé API) ou **IA connectée** (une clé est enregistrée). Cliquez dessus pour ouvrir le réglage de la clé.
 - Le bouton soleil ou lune passe de l'apparence sombre à l'apparence claire. Il ne change rien d'autre.
 - Le bouton **?** en haut à droite ouvre le menu d'aide : **Visite guidée** lance la visite, et des liens mènent au guide et à la page sur la confidentialité.

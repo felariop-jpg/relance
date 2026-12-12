@@ -347,6 +347,9 @@ export function DueNowScreen() {
                   {t('due.calendar.button')}
                 </Button>
                 <p className="mt-1 text-xs text-stone-600">{t('due.calendar.hint')}</p>
+                <a href={href('templates')} className="mt-3 inline-block text-sm text-stone-700 underline decoration-stone-400 underline-offset-4 hover:text-stone-900 hover:decoration-stone-700">
+                  {t('due.editSchedules')}
+                </a>
               </div>
             </aside>
           )}

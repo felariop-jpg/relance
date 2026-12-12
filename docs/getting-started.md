@@ -37,7 +37,7 @@ You don't need an API key. Without one, Relance writes personal drafts with the 
 
 ### Finding your way around
 
-- The tabs at the top are **Overview**, **Contacts**, **Due now**, **Review** and **Settings**. Once you have contacts, Relance opens on **Overview**: what's left to set up, how many people are due this month, which drafts are waiting, and buttons for the things you do most.
+- The tabs at the top are **Overview**, **Contacts**, **Templates**, **Due now**, **Review** and **Settings**. **Templates** holds each kind of email, when it's due and who it's for. Once you have contacts, Relance opens on **Overview**: what's left to set up, how many people are due this month, which drafts are waiting, and buttons for the things you do most.
 - Next to the language switch, a small label says **Example drafts** (no API key yet) or **AI connected** (a key is saved). Click it to open the key setting.
 - The sun or moon button switches between the dark and the light look. It changes nothing else.
 - The **?** button at the top right opens the help menu: **Show me around** starts the guided tour, and there are links to the guide and to the privacy page.
