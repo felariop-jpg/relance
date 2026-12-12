@@ -29,7 +29,7 @@ En haut de l'écran d'accueil, Relance demande **À quoi vont servir vos relance
 
 En dessous, trois choix.
 
-- **Pour essayer Relance d'abord :** cliquez sur **Me montrer avec des contacts d'exemple**. Relance ajoute douze personnes fictives, rédige trois brouillons d'exemple pour elles et ouvre la **Relecture**, pour que vous voyiez à quoi ressemble un brouillon. Quand vous êtes prêt à passer à vos propres contacts, la page **Contacts** affiche un bandeau : cliquez sur **Commencer avec mes propres contacts** pour supprimer les personnes fictives et leurs brouillons.
+- **Pour essayer Relance d'abord :** cliquez sur **Me montrer avec des contacts d'exemple**. Relance ajoute douze personnes fictives, rédige trois brouillons d'exemple pour elles et ouvre la **Relecture**, pour que vous voyiez à quoi ressemble un brouillon. Quand vous êtes prêt à passer à vos propres contacts, cliquez sur **Effacer les contacts d’exemple** en haut à droite (sur un téléphone ou un petit écran, juste sous les onglets). Ce bouton retire les personnes fictives et leurs brouillons, garde tout ce qui est à vous, et reste affiché tant que des contacts d'exemple sont dans Relance.
 - **Pour importer votre tableur :** cliquez sur **Utiliser mes propres contacts**, puis suivez les étapes de « Importer un tableur » ci-dessous.
 - **Pour commencer avec une liste vide :** cliquez sur **Commencer avec une liste vide**, puis ajoutez les contacts un par un avec **Ajouter un contact**.
 
