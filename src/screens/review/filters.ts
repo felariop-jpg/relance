@@ -3,16 +3,21 @@ import type { Contact, Draft } from '../../db/schema';
 import type { ExportItem } from '../../export/bundle';
 import { needsInput } from '../../lib/needsInput';
 
-export const FILTERS = ['toReview', 'approved', 'toSend', 'skipped', 'all'] as const;
+export const FILTERS = ['toReview', 'approved', 'toSend', 'sent', 'skipped', 'all'] as const;
 export type Filter = (typeof FILTERS)[number];
 /** The everyday path, always shown; the rest sit in a smaller "More" menu. */
 export const MAIN_FILTERS = ['toReview', 'approved', 'toSend'] as const satisfies readonly Filter[];
-export const MORE_FILTERS = ['skipped', 'all'] as const satisfies readonly Filter[];
+export const MORE_FILTERS = ['sent', 'skipped', 'all'] as const satisfies readonly Filter[];
 
-/** toSend = "Exported, not sent": exported, not yet marked as sent, not skipped. */
+/**
+ * toSend = "Exported, not sent": exported, not yet marked as sent, not skipped.
+ * Sent drafts leave Approved for their own "Sent" list, so Approved stays the
+ * list of emails still to go out.
+ */
 export const inFilter = (d: Draft, f: Filter): boolean =>
   f === 'all' ||
-  (f === 'approved' && d.status === 'approved') ||
+  (f === 'approved' && d.status === 'approved' && !d.sentAt) ||
+  (f === 'sent' && d.status === 'approved' && Boolean(d.sentAt)) ||
   (f === 'toSend' && isWaitingToSend(d)) ||
   (f === 'skipped' && d.status === 'skipped') ||
   (f === 'toReview' && d.status !== 'approved' && d.status !== 'skipped');
@@ -23,6 +28,15 @@ export function filterCounts(drafts: Draft[]): Record<Filter, number> {
   for (const d of drafts) for (const f of FILTERS) if (inFilter(d, f)) counts[f] += 1;
   return counts;
 }
+
+/**
+ * Whether Rewrite makes sense for a draft. A sent email is history. Without an
+ * API key, only example drafts can be written again (as another example):
+ * rewriting template text or an AI or chat draft would silently swap it for an
+ * example.
+ */
+export const canRewriteDraft = (d: Draft, hasKey: boolean): boolean =>
+  !d.sentAt && d.status !== 'pending' && (hasKey || d.source === 'demo');
 
 /**
  * What "Export approved drafts" exports: approved, not yet marked as sent, with

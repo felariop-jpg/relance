@@ -10,7 +10,7 @@ You don't need a key to use Relance. Without one, you can write personal drafts 
 
 ## You can look around first
 
-You don't need a key, or any credit, to start. Without a key Relance writes example drafts: you can import contacts, see who is due, and read what a draft looks like. When you're ready for real drafts, come back to this guide. Anthropic also lets you create an account and skip buying credit until later.
+You don't need a key, or any credit, to start. Without a key you can import contacts, see who is due, and write personal drafts through your own AI chat. When you want drafts in one click, come back to this guide. Anthropic also lets you create an account and skip buying credit until later.
 
 ## What it costs
 

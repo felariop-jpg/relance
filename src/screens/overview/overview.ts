@@ -3,6 +3,8 @@ import { dueGroups, nextBatch, upcoming, type Upcoming } from '../../lib/schedul
 
 export const SETUP_ITEMS = ['apiKey', 'senderName', 'contacts', 'backup'] as const;
 export type SetupItem = (typeof SETUP_ITEMS)[number];
+/** The API key is optional (drafts can go through the person's own AI chat), so it never keeps the checklist open. */
+export const SETUP_REQUIRED = ['senderName', 'contacts', 'backup'] as const satisfies readonly SetupItem[];
 
 /** Drafts still waiting for a decision (same count as the Review tab). */
 export const REVIEW_STATUSES: Draft['status'][] = ['generated', 'edited', 'failed', 'pending'];
@@ -36,7 +38,7 @@ export function overviewData(
     .filter((g) => g.ids.length > 0);
   return {
     setup,
-    setupDone: SETUP_ITEMS.every((item) => setup[item]),
+    setupDone: SETUP_REQUIRED.every((item) => setup[item]),
     counts: {
       total: contacts.length,
       client: contacts.filter((c) => c.contactType === 'client').length,

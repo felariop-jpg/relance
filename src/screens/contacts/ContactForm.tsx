@@ -1,5 +1,7 @@
 import { useGroupName } from '../../lib/groups';
+import { useLiveQuery } from 'dexie-react-hooks';
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
+import { db } from '../../db/db';
 import { useTranslation } from 'react-i18next';
 import { HelpTip } from '../../components/HelpTip';
 import { Banner } from '../../components/Banner';
@@ -63,6 +65,16 @@ export function ContactForm({
   const [lastAdded, setLastAdded] = useState<string | null>(null);
 
   const countries = useMemo(() => countryOptions(i18n.language), [i18n.language]);
+  // Another contact with the same address (any capitals): imports skip those, so
+  // the form says so too. A warning, not a block: two people can share one inbox.
+  const typedEmail = draft.email.trim().toLowerCase();
+  const sameEmail = useLiveQuery(
+    async () =>
+      typedEmail.includes('@')
+        ? (await db.contacts.where('email').equalsIgnoreCase(typedEmail).toArray()).find((c) => c.id !== contact?.id) ?? null
+        : null,
+    [typedEmail, contact?.id],
+  );
   const dirty =
     JSON.stringify(normalizeContact(draft)) !== JSON.stringify(normalizeContact(initial));
 
@@ -198,7 +210,14 @@ export function ContactForm({
         <div className="grid gap-4 sm:grid-cols-2">
           {text('firstName')}
           {text('lastName')}
-          {text('email', 'email')}
+          <div>
+            {text('email', 'email')}
+            {sameEmail && !errors.email && (
+              <p role="status" className="mt-1 text-sm text-amber-800">
+                {t('form.sameEmail', { name: [sameEmail.firstName, sameEmail.lastName].filter(Boolean).join(' ') })}
+              </p>
+            )}
+          </div>
           {text('phone', 'tel')}
           {text('company', 'text', 'sm:col-span-2')}
 

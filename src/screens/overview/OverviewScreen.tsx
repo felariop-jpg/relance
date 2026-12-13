@@ -19,7 +19,7 @@ import { loadSampleContacts } from '../../lib/sample';
 import { showToast } from '../../lib/toast';
 import { href } from '../../nav';
 import { ruleText } from '../due/ruleText';
-import { overviewData, overviewPrimary, SETUP_ITEMS, type SetupItem } from './overview';
+import { overviewData, overviewPrimary, SETUP_ITEMS, SETUP_REQUIRED, type SetupItem } from './overview';
 
 const SETUP_LINKS: Record<SetupItem, string> = {
   apiKey: href('settings', { section: 'ai' }),
@@ -81,7 +81,7 @@ export function OverviewScreen() {
     }
   }
 
-  const done = SETUP_ITEMS.filter((item) => data.setup[item]).length;
+  const done = SETUP_REQUIRED.filter((item) => data.setup[item]).length;
   // One solid button per screen: drafts waiting come first, else people due.
   const primary = overviewPrimary(data);
   const { counts } = data;
@@ -118,17 +118,18 @@ export function OverviewScreen() {
 
       {!data.setupDone && (
         <Card title={t('overview.setup.title')}>
-          <p className="mb-2 text-sm text-stone-600">{t('overview.setup.progress', { done, total: SETUP_ITEMS.length })}</p>
+          <p className="mb-2 text-sm text-stone-600">{t('overview.setup.progress', { done, total: SETUP_REQUIRED.length })}</p>
           <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-100" aria-hidden="true">
-            <div className="grow h-full rounded-full bg-stone-600" style={{ width: `${(done / SETUP_ITEMS.length) * 100}%` }} />
+            <div className="grow h-full rounded-full bg-stone-600" style={{ width: `${(done / SETUP_REQUIRED.length) * 100}%` }} />
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {SETUP_ITEMS.map((item) => {
               const ok = data.setup[item];
+              const optional = !(SETUP_REQUIRED as readonly SetupItem[]).includes(item);
               return (
                 <li key={item} className="flex items-start gap-3 rounded-lg border border-stone-100 px-3 py-2">
                   <span
-                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${ok ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-stone-400'}`}
+                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${ok ? 'border-emerald-600 bg-emerald-600 text-white' : optional ? 'border-dashed border-stone-400' : 'border-stone-400'}`}
                   >
                     {ok && <CheckIcon className="text-xs" />}
                   </span>

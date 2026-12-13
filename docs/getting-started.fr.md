@@ -158,7 +158,7 @@ Deux façons de faire : ouvrir chaque e-mail dans votre messagerie, ou les expor
 
 8. Relisez une dernière fois, puis cliquez sur **Envoyer**.
 9. Recommencez pour chaque fichier e-mail.
-10. De retour dans Relance, cliquez sur **Relecture**, puis sur **Exportés, pas envoyés**. Vous y voyez les e-mails exportés qui ne sont pas encore indiqués comme envoyés. Vérifiez la date **Envoyé le** (elle commence à aujourd'hui ; changez-la si vous les avez envoyés un autre jour), puis cliquez sur **Indiquer les … comme envoyés**, ou sur **Indiquer comme envoyé** pour un seul e-mail. Relance met à jour **Dernier contact** pour ces personnes, et sait ainsi quand les relancer. En cas d'erreur, cliquez sur **Annuler** dans le message qui s'affiche.
+10. De retour dans Relance, cliquez sur **Relecture**, puis sur **Exportés, pas envoyés**. Vous y voyez les e-mails exportés qui ne sont pas encore indiqués comme envoyés. Vérifiez la date **Envoyé le** (elle commence à aujourd'hui ; changez-la si vous les avez envoyés un autre jour), puis cliquez sur **Indiquer les … comme envoyés**, ou sur **Indiquer comme envoyé** pour un seul e-mail. Relance met à jour **Dernier contact** pour ces personnes, et sait ainsi quand les relancer. En cas d'erreur, cliquez sur **Annuler** dans le message qui s'affiche. Les e-mails envoyés passent dans **Envoyés**, sous **Plus** dans Relecture.
 
    Tant qu'un e-mail n'est pas indiqué comme envoyé, **À relancer** affiche la personne comme **Exporté, en attente d'envoi**, pour que personne ne reçoive un deuxième e-mail par erreur.
 

@@ -10,7 +10,7 @@ Vous n'avez pas besoin de clé pour utiliser Relance. Sans clé, vous pouvez ré
 
 ## Vous pouvez d'abord faire le tour
 
-Pas besoin de clé, ni de crédit, pour commencer. Sans clé, Relance écrit des brouillons d'exemple : vous pouvez importer vos contacts, voir qui relancer et voir à quoi ressemble un brouillon. Quand vous voudrez de vrais brouillons, revenez à ce guide. Anthropic vous permet aussi de créer un compte et de n'acheter du crédit que plus tard.
+Pas besoin de clé, ni de crédit, pour commencer. Sans clé, vous pouvez importer vos contacts, voir qui relancer et rédiger des brouillons personnels avec votre propre chat IA. Quand vous voudrez des brouillons en un clic, revenez à ce guide. Anthropic vous permet aussi de créer un compte et de n'acheter du crédit que plus tard.
 
 ## Combien ça coûte
 

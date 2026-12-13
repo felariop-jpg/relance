@@ -173,7 +173,7 @@ There are two ways: open each email in your own email, or export them all as fil
 
 8. Read it one last time, then click **Send**.
 9. Repeat for each email file.
-10. Back in Relance, click **Review**, then **Exported, not sent**. It lists the emails you exported but haven't marked as sent yet. Check the **Sent on** date (it starts at today; change it if you sent them on another day), then click **Mark all … as sent**, or **Mark as sent** on a single email. Relance updates **Last contacted** for those people, so it knows when they are due again. If you clicked by mistake, click **Undo** in the message that appears.
+10. Back in Relance, click **Review**, then **Exported, not sent**. It lists the emails you exported but haven't marked as sent yet. Check the **Sent on** date (it starts at today; change it if you sent them on another day), then click **Mark all … as sent**, or **Mark as sent** on a single email. Relance updates **Last contacted** for those people, so it knows when they are due again. If you clicked by mistake, click **Undo** in the message that appears. Sent emails move to **Sent**, under **More** in Review.
 
    Until an email is marked as sent, **Due now** shows that person as **Exported, waiting to be sent**, so nobody gets a second email by accident.
 

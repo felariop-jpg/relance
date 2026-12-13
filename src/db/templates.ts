@@ -43,7 +43,7 @@ export async function chooseUseCase(useCase: UseCase, options: { fresh?: boolean
       useCase,
       packsSeeded: firstTime ? [...(settings.packsSeeded ?? ['business']), useCase] : settings.packsSeeded,
     });
-    return missing.length;
+    return new Set(missing.map((t) => t.family)).size; // one per template, not per language
   });
 }
 
@@ -53,7 +53,7 @@ export async function restoreBuiltInTemplates(): Promise<number> {
   const existing = new Set((await db.templates.toArray()).map((t) => t.id));
   const missing = templatesForUse(settings.useCase ?? 'business').filter((t) => !existing.has(t.id));
   await db.templates.bulkAdd(missing);
-  return missing.length;
+  return new Set(missing.map((t) => t.family)).size; // one per template, not per language
 }
 
 export interface TemplateFamily {

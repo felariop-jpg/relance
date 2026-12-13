@@ -18,8 +18,8 @@
     "help": "Help",
     "guide": "Getting started guide",
     "privacy": "Privacy",
-    "demo": "Example drafts",
-    "demoHint": "No AI key yet: drafts are examples written in advance. Click to add a key in Settings.",
+    "demo": "No AI key",
+    "demoHint": "No AI key yet: drafts are written through your own AI chat, by copy and paste. Click to add a key in Settings for one-click drafts.",
     "connected": "AI connected",
     "connectedHint": "An API key is saved in Settings. Click to check it.",
     "toLight": "Switch to light mode",
@@ -160,7 +160,8 @@
       "hint": "For someone who asked for a break, or who shouldn’t get these emails at all.",
       "pausedHint": "Due now leaves them out until this day.",
       "stopHint": "Never suggested, and left out when you write to several people."
-    }
+    },
+    "sameEmail": "{{name}} already has this email address. Saving adds a second contact with it."
   },
   "import": {
     "title": "Import contacts from a spreadsheet",
@@ -301,7 +302,8 @@
       "toSendShort": "Not sent",
       "skipped": "Skipped",
       "all": "All",
-      "more": "More"
+      "more": "More",
+      "sent": "Sent"
     },
     "empty": {
       "title": "No drafts yet",
@@ -435,7 +437,8 @@
       "outlook": "Outlook.com",
       "outlookWork": "Outlook (work or school account)",
       "done": "Opened in your email. Once you’ve pressed Send there, mark it as sent here."
-    }
+    },
+    "rewriteFailed": "The draft wasn’t rewritten, so your text is unchanged. {{reason}}"
   },
   "export": {
     "title": "Export approved drafts",
@@ -491,7 +494,7 @@
       "title": "AI connection",
       "body": "Relance writes drafts with Claude, an AI made by Anthropic. It needs your own API key, which is stored only in this browser and sent only to Anthropic.",
       "key": "Anthropic API key",
-      "keyHint": "Starts with “sk-ant-”. Leave empty to keep getting example drafts.",
+      "keyHint": "Starts with “sk-ant-”. Leave empty to keep writing drafts through your own AI chat.",
       "guide": "How to get an API key",
       "show": "Show",
       "hide": "Hide",
@@ -500,7 +503,7 @@
       "ok": "The key works.",
       "invalid": "This key was not accepted. Check that you copied all of it.",
       "network": "Couldn't reach Anthropic. Check your internet connection.",
-      "empty": "No key yet: Relance writes example drafts.",
+      "empty": "No key yet: drafts are written through your own AI chat, by copy and paste.",
       "maskedHint": "Only the last four characters are shown. Click Show to see or change the key."
     },
     "cost": {
@@ -613,7 +616,7 @@
     },
     "status": {
       "keySet": "API key added: AI connected",
-      "keyMissing": "No API key: example drafts",
+      "keyMissing": "No API key: drafts through your AI chat",
       "nameSet": "Your name: {{name}}",
       "nameMissing": "Your name is missing"
     },
@@ -639,7 +642,7 @@
     "lessThanCent": "less than {{amount}}"
   },
   "demo": {
-    "banner": "Example drafts: written in advance, with no AI yet. To write real personal emails, add your AI key in Settings.",
+    "banner": "No AI key yet: Relance writes personal drafts through your own AI chat, by copy and paste, for free. For one-click drafts, add a key in Settings.",
     "goSettings": "Open Settings"
   },
   "batch": {
@@ -882,13 +885,6 @@
       "body": "Approve the drafts you’re happy with, then click Export. You get email files to open in Outlook and send yourself: Relance never sends anything."
     },
     "end": {
-      "title": "Start with your own contacts?",
-      "body": "You’ve been trying Relance with made-up sample contacts. Remove them, and the drafts written for them, so Relance starts empty and ready for your own? You can undo this.",
-      "titleExamples": "Remove the example drafts?",
-      "bodyExamples": "The tour wrote example drafts for some of your contacts. Remove them so they don’t get in the way? You can undo this.",
-      "startFresh": "Start with my own contacts",
-      "removeExamples": "Remove the examples",
-      "keep": "Keep them for now",
       "cleared": "The examples are gone. Add your own contacts: import a spreadsheet, or use Add contact."
     },
     "overview": {
@@ -907,7 +903,7 @@
       "progress": "{{done}} of {{total}} done",
       "done": "done",
       "apiKey": "Add your API key",
-      "apiKeyHint": "Without one, Relance writes example drafts only.",
+      "apiKeyHint": "Optional. Without one, you write drafts through your own AI chat by copy and paste.",
       "senderName": "Add your name",
       "senderNameHint": "It goes in the signature of every email.",
       "contacts": "Add your contacts",
@@ -1029,13 +1025,13 @@
           "title": "Draft",
           "text": "One email per person, opened with something specific from what you noted about them, in their language. If there’s nothing to go on, the draft says so instead of making something up.",
           "b1": "Quotes the note it used",
-          "b2": "English or French, never mixed",
+          "b2": "In their language, never mixed",
           "b3": "No “just following up”"
         },
         "review": {
           "tab": "Review",
           "title": "Review and send yourself",
-          "text": "Read each draft, change anything, then approve it. Approved drafts become emails that open in Outlook, ready for you to press Send.",
+          "text": "Read each draft, change anything, then approve it. Open it in your own email, or export the lot, and press Send yourself.",
           "b1": "Rewrite any draft with a plain instruction",
           "b2": "Or export a CSV for Brevo",
           "b3": "Relance can’t press Send for you"
@@ -1189,7 +1185,7 @@
         "title": "Get a draft for each person",
         "text": "One email per person, in their language, opening with something specific from your notes. Relance shows the phrase it used, and never adds a fact you didn’t write.",
         "b1": "Under 150 words, no pressure, no “just following up”",
-        "b2": "English or French, chosen per contact",
+        "b2": "Seven languages, chosen per contact",
         "b3": "Rewrite any draft with a plain instruction",
         "company": "les jardins de sologne · fr",
         "subject": "Avant la prochaine saison",
@@ -1200,8 +1196,8 @@
         "used": "from your notes · “the busy season ends in October”"
       },
       "s4": {
-        "title": "Approve, export, send it yourself",
-        "text": "Approve the drafts you like and export them as emails that open in Outlook as new messages from your own account. Relance has no way to send anything.",
+        "title": "Approve, open or export, send it yourself",
+        "text": "Approve the drafts you like, then open each one in Gmail, Outlook or your mail app, or export them all as emails that open as new messages from your own account. Relance has no way to send anything.",
         "b1": "Or export a CSV for Brevo",
         "b2": "Every draft stays editable until you export",
         "b3": "Nothing leaves without you pressing Send",
@@ -1213,11 +1209,11 @@
       "cost": {
         "chip": "What it costs",
         "title": "Free for everyone. For good.",
-        "sub": "There’s no paid plan, and there never will be. The only cost is the AI itself: real drafts run on your own Anthropic key, at under a cent each, paid straight to Anthropic.",
+        "sub": "There’s no paid plan, and there never will be. Drafts written with the AI chat you already use cost nothing extra. With your own Anthropic key it’s one click, at under a cent a draft, paid straight to Anthropic.",
         "c1u": "forever",
         "c1": "Relance and every feature, for everyone",
         "c2u": "¢",
-        "c2": "per real draft, on your own AI key",
+        "c2": "per draft on your own AI key, or free with your own AI chat",
         "c3u": "sign-ups",
         "c3": "no account, no subscription, no card"
       },
@@ -1301,8 +1297,8 @@
       },
       "key": {
         "title": "Connect the AI",
-        "p1": "Real personal drafts need your own Anthropic API key. Create one at platform.claude.com, add a little credit (about $5 covers roughly 500 emails), and paste the key into Settings › AI connection.",
-        "p2": "Until then, Relance writes example drafts instead. The key is stored only in this browser and sent only to Anthropic.",
+        "p1": "Relance writes personal drafts two ways. Without any setup, it gives you one text to paste into the AI chat you already use (Claude, ChatGPT or another), then reads the answer back. Free.",
+        "p2": "For one-click drafts, create an Anthropic API key at platform.claude.com, add a little credit (about $5 covers roughly 500 emails), and paste it into Settings › AI connection. The key is stored only in this browser and sent only to Anthropic.",
         "link": "Step-by-step guide to getting a key"
       },
       "details": {
@@ -1343,7 +1339,7 @@
       },
       "export": {
         "title": "Export and send",
-        "p": "Export your approved drafts as email files. They open in Outlook, Apple Mail or Thunderbird as new emails from your own account, ready for you to check and press Send. Using Brevo? Export a CSV instead."
+        "p": "On an approved draft, click Open in email to open it in Gmail, Outlook or your mail app, ready to send. Or export all your approved drafts as email files that open in Outlook, Apple Mail or Thunderbird. Using Brevo? Export a CSV instead."
       },
       "backup": {
         "title": "Back up",
@@ -1352,7 +1348,7 @@
       "faq": {
         "title": "Questions",
         "q1": "Is Relance free?",
-        "a1": "Yes, for everyone, and it always will be. There’s no paid version. Real AI drafts use your own Anthropic key, and Anthropic charges less than one cent per draft.",
+        "a1": "Yes, for everyone, and it always will be. There’s no paid version. Drafts written with your own AI chat cost nothing; with your own Anthropic key, Anthropic charges less than one cent per draft.",
         "q2": "Can it send an email by mistake?",
         "a2": "No. There is no email-sending code in it at all. You always press Send yourself.",
         "q3": "What if I clear my browser?",
@@ -1360,7 +1356,7 @@
         "q4": "Can I use it on two computers?",
         "a4": "Each browser keeps its own copy. Move between them with a backup file.",
         "q5": "Does it work in French?",
-        "a5": "Yes: the whole interface, and each draft is written in the contact’s language."
+        "a5": "Yes: the whole interface, and each draft is written in the contact’s language: English, French, German, Spanish, Italian, Portuguese or Dutch."
       },
       "final": "Ready when you are."
     },
