@@ -115,12 +115,12 @@ function DueSection() {
                   </li>
                 ))}
               </ul>
-              <div className="min-w-0 flex-1 overflow-x-auto px-6 pt-5 pb-6">
-                <table className="w-full min-w-[540px] border-collapse font-mono text-[13px]">
+              <div className="min-w-0 flex-1 overflow-x-auto px-4 pt-5 pb-6 sm:px-6">
+                <table className="w-full border-collapse sm:min-w-[540px] font-mono text-[13px]">
                   <thead>
                     <tr className="font-display text-xs text-[#999]">
-                      <th className="w-52 pb-3.5 text-left font-normal uppercase">{t('site.home.due.contact')}</th>
-                      <th className="pb-3.5 text-left font-normal uppercase">{t('site.home.due.since')}</th>
+                      <th className="pb-3.5 text-left font-normal uppercase sm:w-52">{t('site.home.due.contact')}</th>
+                      <th className="hidden pb-3.5 text-left font-normal uppercase sm:table-cell">{t('site.home.due.since')}</th>
                       <th className="w-16 pb-3.5 text-center font-normal uppercase">{t('site.home.due.lang')}</th>
                       <th className="w-20 pb-3.5 text-right font-normal uppercase">{t('site.home.due.days')}</th>
                     </tr>
@@ -129,7 +129,7 @@ function DueSection() {
                     {DUE_ROWS.map((row) => (
                       <tr key={row.handle} className={`h-9 border-t border-[#fff]/[0.08] ${row.focus ? 'bg-[#ff6b45]/[0.07]' : ''}`}>
                         <td className="text-[#fff]">{row.handle}</td>
-                        <td className="pr-6">
+                        <td className="hidden pr-6 sm:table-cell">
                           <div className="relative h-1.5">
                             {row.days === null ? (
                               <span className="absolute inset-y-0 left-0 border-l border-dashed border-[#555]" />

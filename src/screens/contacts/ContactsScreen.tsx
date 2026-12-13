@@ -16,7 +16,6 @@ import { CONTACT_TYPES, LANGUAGES, OPTIONAL_COLUMNS, type Contact, type ContactI
 import { deleteContacts, restoreContacts } from '../../db/contacts';
 import { showToast } from '../../lib/toast';
 import { BackupReminder } from '../settings/BackupReminder';
-import { StartFreshBanner } from './StartFreshBanner';
 import { CreateDraftsDialog } from '../review/CreateDraftsDialog';
 import { MailIcon } from '../../components/icons';
 import { useTrash } from '../../db/trash';
@@ -216,7 +215,6 @@ export function ContactsScreen() {
         </Banner>
       )}
 
-      <StartFreshBanner />
       {contacts && <BackupReminder contactCount={total} />}
 
       {!contacts && <p className="py-10 text-center text-stone-600">{t('common.loading')}</p>}

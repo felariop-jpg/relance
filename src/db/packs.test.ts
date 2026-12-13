@@ -43,7 +43,7 @@ describe('template packs', () => {
 
   it('on the welcome screen, swaps the original templates for the chosen use', async () => {
     await ensureTemplatesSeeded();
-    expect(await chooseUseCase('nonprofit', { fresh: true })).toBe(templatesForUse('nonprofit').length - 2); // post-event was there
+    expect(await chooseUseCase('nonprofit', { fresh: true })).toBe(3); // counted per template, not per language; post-event was there
     expect(await families()).toEqual([...PACK_FAMILIES.nonprofit].sort());
     expect((await getSettings()).useCase).toBe('nonprofit');
     // Changing their mind on the same screen brings the original set back.
@@ -71,7 +71,7 @@ describe('template packs', () => {
     expect(await chooseUseCase('jobSearch')).toBe(0);
     expect(await db.templates.get('builtin-job-thanks-en')).toBeUndefined();
     // "Restore built-in templates" puts back the current use's.
-    expect(await restoreBuiltInTemplates()).toBe(2);
+    expect(await restoreBuiltInTemplates()).toBe(1); // the job-thanks template, both languages
   });
 
   it('keeps everything as it was for people who never choose', async () => {

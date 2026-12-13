@@ -106,6 +106,9 @@ export function LiveArt({ name, position, startWhenVisible = false, parallax = f
       oy = (cssH - grid.h * s) * (py / 100);
       // On a phone the picture is cropped hard: centre the letter so its words aren't cut off.
       if (cssW < 640 && textCenter > 0) ox = Math.min(0, Math.max(cssW - grid.w * s, cssW / 2 - textCenter * s));
+      // ...and lift it, so the letter's last lines clear the headline at the bottom
+      // (the gap this leaves sits under the dark gradient).
+      if (cssW < 640 && textCenter > 0) oy -= cssH * 0.14;
       if (glow.current) glow.current.style.backgroundPosition = `${ox}px ${oy}px`;
       redrawAll();
     };

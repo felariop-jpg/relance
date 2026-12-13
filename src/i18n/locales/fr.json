@@ -18,8 +18,8 @@
     "help": "Aide",
     "guide": "Guide de démarrage",
     "privacy": "Confidentialité",
-    "demo": "Brouillons d'exemple",
-    "demoHint": "Pas encore de clé IA : les brouillons sont des exemples écrits à l'avance. Cliquez pour ajouter une clé dans les Réglages.",
+    "demo": "Pas de clé IA",
+    "demoHint": "Pas encore de clé IA : les brouillons passent par votre propre chat IA, par copier-coller. Cliquez pour ajouter une clé dans les Réglages et rédiger en un clic.",
     "connected": "IA connectée",
     "connectedHint": "Une clé API est enregistrée dans les Réglages. Cliquez pour la vérifier.",
     "toLight": "Passer en mode clair",
@@ -164,7 +164,8 @@
       "hint": "Pour quelqu’un qui a demandé une pause, ou qui ne doit plus recevoir ces e-mails.",
       "pausedHint": "La liste « À relancer » ne les propose pas avant ce jour.",
       "stopHint": "Jamais proposé, et laissé de côté quand vous écrivez à plusieurs personnes."
-    }
+    },
+    "sameEmail": "{{name}} a déjà cette adresse e-mail. En enregistrant, vous ajoutez un second contact avec la même adresse."
   },
   "import": {
     "title": "Importer des contacts depuis un tableur",
@@ -324,7 +325,8 @@
       "toSendShort": "Pas envoyés",
       "skipped": "Écartés",
       "all": "Tous",
-      "more": "Plus"
+      "more": "Plus",
+      "sent": "Envoyés"
     },
     "empty": {
       "title": "Aucun brouillon pour l'instant",
@@ -463,7 +465,8 @@
       "outlook": "Outlook.com",
       "outlookWork": "Outlook (compte professionnel ou scolaire)",
       "done": "Ouvert dans votre messagerie. Une fois l’e-mail envoyé, indiquez-le comme envoyé ici."
-    }
+    },
+    "rewriteFailed": "Le brouillon n’a pas été réécrit : votre texte est inchangé. {{reason}}"
   },
   "export": {
     "title": "Exporter les brouillons validés",
@@ -521,7 +524,7 @@
       "title": "Connexion à l'IA",
       "body": "Relance rédige les brouillons avec Claude, une IA créée par Anthropic. Il faut votre propre clé API, qui est enregistrée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
       "key": "Clé API Anthropic",
-      "keyHint": "Commence par « sk-ant- ». Laissez vide pour continuer avec des brouillons d'exemple.",
+      "keyHint": "Commence par « sk-ant- ». Laissez vide pour continuer à rédiger avec votre propre chat IA.",
       "guide": "Comment obtenir une clé API",
       "show": "Afficher",
       "hide": "Masquer",
@@ -530,7 +533,7 @@
       "ok": "La clé fonctionne.",
       "invalid": "Cette clé n'a pas été acceptée. Vérifiez que vous l'avez copiée en entier.",
       "network": "Impossible de joindre Anthropic. Vérifiez votre connexion internet.",
-      "empty": "Pas encore de clé : Relance écrit des brouillons d'exemple.",
+      "empty": "Pas encore de clé : les brouillons passent par votre propre chat IA, par copier-coller.",
       "maskedHint": "Seuls les quatre derniers caractères sont affichés. Cliquez sur Afficher pour voir ou modifier la clé."
     },
     "cost": {
@@ -643,7 +646,7 @@
     },
     "status": {
       "keySet": "Clé API ajoutée : IA connectée",
-      "keyMissing": "Pas de clé API : brouillons d'exemple",
+      "keyMissing": "Pas de clé API : rédaction via votre chat IA",
       "nameSet": "Votre nom : {{name}}",
       "nameMissing": "Votre nom n'est pas renseigné"
     },
@@ -670,7 +673,7 @@
     "lessThanCent": "moins de {{amount}}"
   },
   "demo": {
-    "banner": "Brouillons d'exemple : écrits à l'avance, sans IA pour l'instant. Pour écrire de vrais e-mails personnels, ajoutez votre clé IA dans les Réglages.",
+    "banner": "Pas encore de clé IA : Relance rédige des brouillons personnels avec votre propre chat IA, par copier-coller, gratuitement. Pour rédiger en un clic, ajoutez une clé dans les Réglages.",
     "goSettings": "Ouvrir les Réglages"
   },
   "batch": {
@@ -927,13 +930,6 @@
       "body": "Validez les brouillons qui vous conviennent, puis cliquez sur Exporter. Vous obtenez des fichiers e-mail à ouvrir dans Outlook et à envoyer vous-même : Relance n'envoie jamais rien."
     },
     "end": {
-      "title": "Commencer avec vos propres contacts ?",
-      "body": "Vous avez essayé Relance avec des contacts d’exemple fictifs. Les supprimer, avec les brouillons écrits pour eux, pour que Relance soit vide et prêt pour les vôtres ? Vous pourrez annuler.",
-      "titleExamples": "Supprimer les brouillons d'exemple ?",
-      "bodyExamples": "La visite a rédigé des brouillons d'exemple pour certains de vos contacts. Les supprimer pour qu'ils ne gênent pas ? Vous pourrez annuler.",
-      "startFresh": "Commencer avec mes propres contacts",
-      "removeExamples": "Supprimer les exemples",
-      "keep": "Les garder pour le moment",
       "cleared": "Les exemples sont supprimés. Ajoutez vos propres contacts : importez un tableur, ou utilisez Ajouter un contact."
     },
     "overview": {
@@ -952,7 +948,7 @@
       "progress": "{{done}} sur {{total}} terminé",
       "done": "terminé",
       "apiKey": "Ajouter votre clé API",
-      "apiKeyHint": "Sans clé, Relance n'écrit que des brouillons d'exemple.",
+      "apiKeyHint": "Facultatif. Sans clé, vous rédigez avec votre propre chat IA, par copier-coller.",
       "senderName": "Ajouter votre nom",
       "senderNameHint": "Il figure dans la signature de chaque e-mail.",
       "contacts": "Ajouter vos contacts",
@@ -1076,13 +1072,13 @@
           "title": "Brouillon",
           "text": "Un e-mail par personne, qui commence par un détail précis tiré de vos notes, dans sa langue. S’il n’y a rien sur quoi s’appuyer, le brouillon le dit au lieu d’inventer.",
           "b1": "Cite la note utilisée",
-          "b2": "Anglais ou français, jamais mélangés",
+          "b2": "Dans sa langue, jamais mélangée",
           "b3": "Pas de « je me permets de revenir vers vous »"
         },
         "review": {
           "tab": "Relecture",
           "title": "Relire et envoyer vous-même",
-          "text": "Relisez chaque brouillon, modifiez ce que vous voulez, puis approuvez-le. Les brouillons approuvés deviennent des e-mails qui s’ouvrent dans Outlook, prêts à être envoyés par vous.",
+          "text": "Relisez chaque brouillon, modifiez ce que vous voulez, puis approuvez-le. Ouvrez-le dans votre messagerie, ou exportez-les tous, et c’est vous qui envoyez.",
           "b1": "Réécrivez un brouillon avec une simple consigne",
           "b2": "Ou exportez un CSV pour Brevo",
           "b3": "Relance ne peut pas appuyer sur Envoyer à votre place"
@@ -1236,7 +1232,7 @@
         "title": "Un brouillon pour chaque personne",
         "text": "Un e-mail par personne, dans sa langue, qui commence par un détail précis de vos notes. Relance montre la phrase utilisée, et n’ajoute jamais un fait que vous n’avez pas écrit.",
         "b1": "Moins de 150 mots, sans pression, sans « je me permets de revenir vers vous »",
-        "b2": "Anglais ou français, choisi par contact",
+        "b2": "Sept langues, choisies par contact",
         "b3": "Réécrivez un brouillon avec une simple consigne",
         "company": "les jardins de sologne · fr",
         "subject": "Avant la prochaine saison",
@@ -1247,8 +1243,8 @@
         "used": "d’après vos notes · « la saison chargée finit en octobre »"
       },
       "s4": {
-        "title": "Approuvez, exportez, envoyez vous-même",
-        "text": "Approuvez les brouillons qui vous plaisent et exportez-les en e-mails qui s’ouvrent dans Outlook, depuis votre propre compte. Relance n’a aucun moyen d’envoyer quoi que ce soit.",
+        "title": "Approuvez, ouvrez ou exportez, envoyez vous-même",
+        "text": "Approuvez les brouillons qui vous plaisent, puis ouvrez-les un par un dans Gmail, Outlook ou votre messagerie, ou exportez-les tous en e-mails qui s’ouvrent comme nouveaux messages depuis votre propre compte. Relance n’a aucun moyen d’envoyer quoi que ce soit.",
         "b1": "Ou exportez un CSV pour Brevo",
         "b2": "Chaque brouillon reste modifiable jusqu’à l’export",
         "b3": "Rien ne part sans que vous appuyiez sur Envoyer",
@@ -1260,11 +1256,11 @@
       "cost": {
         "chip": "Combien ça coûte",
         "title": "Gratuit pour tout le monde. Pour de bon.",
-        "sub": "Il n’y a pas de formule payante, et il n’y en aura jamais. Le seul coût est celui de l’IA : les vrais brouillons utilisent votre propre clé Anthropic, à moins d’un centime chacun, payé directement à Anthropic.",
+        "sub": "Il n’y a pas de formule payante, et il n’y en aura jamais. Les brouillons écrits avec le chat IA que vous utilisez déjà ne coûtent rien de plus. Avec votre propre clé Anthropic, c’est un clic, à moins d’un centime par brouillon, payé directement à Anthropic.",
         "c1u": "pour toujours",
         "c1": "Relance et toutes ses fonctions, pour tout le monde",
         "c2u": "¢",
-        "c2": "par vrai brouillon, avec votre propre clé IA",
+        "c2": "par brouillon avec votre clé IA, ou gratuit avec votre chat IA",
         "c3u": "inscription",
         "c3": "ni compte, ni abonnement, ni carte"
       },
@@ -1348,8 +1344,8 @@
       },
       "key": {
         "title": "Connectez l’IA",
-        "p1": "Les vrais brouillons personnels nécessitent votre propre clé API Anthropic. Créez-la sur platform.claude.com, ajoutez un peu de crédit (environ 5 $ couvrent à peu près 500 e-mails), puis collez la clé dans Réglages › Connexion IA.",
-        "p2": "En attendant, Relance écrit des brouillons d’exemple. La clé est enregistrée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
+        "p1": "Relance rédige des brouillons personnels de deux façons. Sans rien installer, il vous donne un texte à coller dans le chat IA que vous utilisez déjà (Claude, ChatGPT ou un autre), puis relit la réponse. Gratuit.",
+        "p2": "Pour des brouillons en un clic, créez une clé API Anthropic sur platform.claude.com, ajoutez un peu de crédit (environ 5 $ couvrent à peu près 500 e-mails), puis collez-la dans Réglages › Connexion IA. La clé est enregistrée uniquement dans ce navigateur et envoyée uniquement à Anthropic.",
         "link": "Guide pas à pas pour obtenir une clé"
       },
       "details": {
@@ -1390,7 +1386,7 @@
       },
       "export": {
         "title": "Exporter et envoyer",
-        "p": "Exportez vos brouillons approuvés en fichiers e-mail. Ils s’ouvrent dans Outlook, Apple Mail ou Thunderbird comme nouveaux e-mails depuis votre propre compte, prêts à être vérifiés et envoyés. Vous utilisez Brevo ? Exportez plutôt un CSV."
+        "p": "Sur un brouillon validé, cliquez sur Ouvrir dans ma messagerie pour l’ouvrir dans Gmail, Outlook ou votre messagerie, prêt à envoyer. Ou exportez tous vos brouillons validés en fichiers e-mail qui s’ouvrent dans Outlook, Apple Mail ou Thunderbird. Vous utilisez Brevo ? Exportez plutôt un CSV."
       },
       "backup": {
         "title": "Sauvegardez",
@@ -1399,7 +1395,7 @@
       "faq": {
         "title": "Questions",
         "q1": "Relance est-il gratuit ?",
-        "a1": "Oui, pour tout le monde, et il le restera. Il n’existe pas de version payante. Les vrais brouillons IA utilisent votre propre clé Anthropic, et Anthropic facture moins d’un centime par brouillon.",
+        "a1": "Oui, pour tout le monde, et il le restera. Il n’existe pas de version payante. Les brouillons écrits avec votre chat IA ne coûtent rien ; avec votre propre clé Anthropic, Anthropic facture moins d’un centime par brouillon.",
         "q2": "Peut-il envoyer un e-mail par erreur ?",
         "a2": "Non. Il ne contient aucun code d’envoi d’e-mail. C’est toujours vous qui appuyez sur Envoyer.",
         "q3": "Et si j’efface les données de mon navigateur ?",
@@ -1407,7 +1403,7 @@
         "q4": "Puis-je l’utiliser sur deux ordinateurs ?",
         "a4": "Chaque navigateur garde sa propre copie. Passez de l’un à l’autre avec un fichier de sauvegarde.",
         "q5": "Fonctionne-t-il en français ?",
-        "a5": "Oui : toute l’interface, et chaque brouillon est écrit dans la langue du contact."
+        "a5": "Oui : toute l’interface, et chaque brouillon est écrit dans la langue du contact : anglais, français, allemand, espagnol, italien, portugais ou néerlandais."
       },
       "final": "Prêt quand vous l’êtes."
     },

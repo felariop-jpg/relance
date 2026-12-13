@@ -8,7 +8,7 @@ import { ChevronDownIcon, DownloadIcon, KeyboardIcon } from '../../components/ic
 import { db } from '../../db/db';
 import { deleteDrafts, isWaitingToSend, restoreDrafts, setDraftStatus } from '../../db/drafts';
 import { MarkSentForm } from './MarkSent';
-import { exportableItems, filterCounts, inFilter, filterLabelKey, MAIN_FILTERS, MORE_FILTERS, type Filter } from './filters';
+import { canRewriteDraft, exportableItems, filterCounts, inFilter, filterLabelKey, MAIN_FILTERS, MORE_FILTERS, type Filter } from './filters';
 import { Menu, menuItemClass } from '../../components/Menu';
 import { ContactPanel } from './ContactPanel';
 import { enqueueDrafts } from '../../ai/batch';
@@ -16,7 +16,7 @@ import { rewriteDraft } from '../../ai/rewrite';
 import { ShortcutsDialog } from './ShortcutsDialog';
 import { useReviewKeys } from './useReviewKeys';
 import { useContactMap, useTemplates } from '../../db/hooks';
-import type { Draft } from '../../db/schema';
+import type { Draft, DraftErrorCode } from '../../db/schema';
 import type { ExportItem } from '../../export/bundle';
 import { showToast } from '../../lib/toast';
 import { needsInput } from '../../lib/needsInput';
@@ -82,7 +82,7 @@ export function ReviewScreen() {
   }, []);
 
   const toggle = useCallback((d: Draft | undefined, status: 'approved' | 'skipped') => {
-    if (!d || d.status === 'pending' || d.status === 'failed') return;
+    if (!d || d.status === 'pending' || d.status === 'failed' || d.sentAt) return;
     if (status === 'approved' && d.status !== 'approved' && needsInput(d)) {
       showToast({ tone: 'error', message: t('review.needsInputShort') });
       return;
@@ -108,8 +108,11 @@ export function ReviewScreen() {
         body.setSelectionRange(body.value.length, body.value.length);
       },
       rewrite: () => {
-        if (active && active.status !== 'pending' && !(active.source === 'chat' && !settings.apiKey.trim())) {
-          void rewriteDraft(active.id, '', { done: t('review.rewritten') });
+        if (active && canRewriteDraft(active, settings.apiKey.trim() !== '')) {
+          void rewriteDraft(active.id, '', {
+            done: t('review.rewritten'),
+            failed: (code) => t('review.rewriteFailed', { reason: t(`review.errors.${code as DraftErrorCode}`, { defaultValue: t('review.errors.unknown') }) }),
+          });
         }
       },
       help: () => setShowKeys(true),

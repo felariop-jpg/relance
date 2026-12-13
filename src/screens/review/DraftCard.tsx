@@ -1,3 +1,4 @@
+import { canRewriteDraft } from './filters';
 import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { demoUsedIn } from '../../ai/demo';
@@ -13,7 +14,7 @@ import { showToast } from '../../lib/toast';
 import { todayIso } from '../../lib/dates';
 import { MarkSentForm } from './MarkSent';
 import { useSettings } from '../../db/settings';
-import type { Contact, Draft, Template } from '../../db/schema';
+import type { Contact, Draft, DraftErrorCode, Template } from '../../db/schema';
 import { formatDate } from '../../lib/dates';
 import { unknownPlaceholders } from '../../lib/placeholders';
 import { inputPlaceholders } from '../../lib/needsInput';
@@ -90,8 +91,10 @@ export const DraftCard = forwardRef<
   const skipped = draft.status === 'skipped';
 
   const canOpen = approved && !blocked && !draft.sentAt && Boolean(contact);
-  // A draft from the person's own AI chat can only be rewritten with an API key (or written again from the chat).
-  const canRewrite = !(draft.source === 'chat' && !settings.apiKey.trim());
+  const sent = Boolean(draft.sentAt);
+  const rewriteFailed = (code: string) =>
+    t('review.rewriteFailed', { reason: t(`review.errors.${code as DraftErrorCode}`, { defaultValue: t('review.errors.unknown') }) });
+  const canRewrite = canRewriteDraft(draft, settings.apiKey.trim() !== '');
   const openIn = async (target: ComposeTarget) => {
     await flush();
     openCompose(target, { to: contact?.email ?? '', subject, body });
@@ -102,7 +105,7 @@ export const DraftCard = forwardRef<
   const rewrite = (text: string) => {
     setAsking(false);
     setInstruction('');
-    void rewriteDraft(draft.id, text, { done: t('review.rewritten') });
+    void rewriteDraft(draft.id, text, { done: t('review.rewritten'), failed: rewriteFailed });
   };
 
   return (
@@ -238,6 +241,7 @@ export const DraftCard = forwardRef<
       )}
 
       <footer data-tour="draft-actions" className="flex flex-wrap items-center gap-2 border-t border-stone-100 px-4 py-3">
+        {!sent && (
         <Button
           variant={approved ? 'done' : 'secondary'}
           aria-pressed={approved}
@@ -249,6 +253,7 @@ export const DraftCard = forwardRef<
           <CheckIcon key={approved ? 'on' : 'off'} className={approved ? 'pop' : undefined} />
           {approved ? t('review.approved') : t('review.approve')}
         </Button>
+        )}
         {canOpen && (
           <Menu
             align="left"
@@ -281,6 +286,7 @@ export const DraftCard = forwardRef<
             )}
           </Menu>
         )}
+        {!sent && (
         <Button
           aria-pressed={skipped}
           disabled={busy}
@@ -289,6 +295,7 @@ export const DraftCard = forwardRef<
         >
           {skipped ? t('review.skipped') : t('review.skip')}
         </Button>
+        )}
         {canRewrite && (
           <>
             <Button

@@ -37,6 +37,8 @@ describe('overviewData', () => {
     const settings = { ...defaultSettings('en'), apiKey: 'sk-x', senderName: 'Sam', lastBackupAt: '2026-11-01T09:00:00Z' };
     expect(overviewData(contacts, [], BUILT_IN_TEMPLATES, settings, nov).setupDone).toBe(true);
     expect(overviewData(contacts, [], BUILT_IN_TEMPLATES, { ...settings, senderName: ' ' }, nov).setup.senderName).toBe(false);
+    // No key is fine: drafts can go through the person's own AI chat.
+    expect(overviewData(contacts, [], BUILT_IN_TEMPLATES, { ...settings, apiKey: '' }, nov).setupDone).toBe(true);
   });
 
   it('counts people due and not drafted yet, like Due now', () => {

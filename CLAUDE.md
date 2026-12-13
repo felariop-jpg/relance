@@ -402,16 +402,14 @@ README notes that swapping models is a one-line change.
     writer, forced even when an API key is set (`forceDemo`), so the tour never spends
     or sends anything. Sample contacts are used first. They are ordinary drafts
     labelled Example.
-  - **The tour ends on an empty start, offered by a banner.** When it ends (Finish,
-    Skip or Escape) and there are sample contacts (recognised by the bundled
-    addresses, whoever loaded them) or example drafts, `settings.startFreshOffer` is
-    set and Contacts shows a dismissible banner: "Start with my own contacts" or
-    "Keep them for now" (✕ does the same). It used to be a card that popped up the
-    moment the tour ended, over the export bar. Starting fresh deletes the samples
-    with all their drafts and the tour's other examples (`settings.tourExampleIds`)
-    and shows an Undo toast. It bypasses Recently deleted (made-up
-    data; a new user shouldn't meet "Recently deleted (12)"); the undo re-adds only
-    what is missing. The user's own contacts and drafts are never touched.
+  - **Clearing the tour's leftovers** is the header's "Clear sample contacts" (see
+    "Clearing sample data"). The Contacts banner that used to offer it was removed in
+    the polish sweep: with the header strip and the example-drafts banner it made
+    three stacked banners on phones. Clearing deletes the samples (recognised by the
+    bundled addresses) with all their drafts and the tour's other examples
+    (`settings.tourExampleIds`), bypasses Recently deleted (made-up data), and its
+    Undo re-adds only what is missing. The user's own contacts and drafts are never
+    touched.
   - Keys: Escape skips (unless a dialog or popover is open, which gets it first);
     → or Enter moves on and ← goes back, only while focus is on the card or nowhere,
     never while typing in a field. Focus moves to the step's heading and returns to
@@ -796,10 +794,26 @@ README notes that swapping models is a one-line change.
   keeps made-up contacts), hides during the tour, uses the same
   `clearTourLeftovers` as the Contacts banner (own contacts untouched, Undo toast)
   and opens Contacts. `useSampleLeftovers` is computed once in App.
-- **Dismissing the Contacts banner no longer forgets the tour's examples**
-  (`tourExampleIds` stays), so the header button can still remove them.
 - **Header room**: tab gaps are tighter below 1280 px, and with no key the
   "Example drafts" badge shows only from 1536 px and never beside the Clear chip
   (the banner under the header already says it), so the header stays one row in
   English and French from 1024 px.
+
+### Polish sweep (owner request, Dec 2026)
+- **Sent drafts have their own filter** (Review → More → Sent). "Approved" means
+  approved and not sent yet; a sent draft shows no Approve, Skip or Rewrite.
+- **Rewrite is offered only where it helps** (`canRewriteDraft`): never on a sent or
+  pending draft, and without a key only on Example drafts (it used to turn a
+  template-text or chat draft into an Example draft).
+- **A failed rewrite keeps the text**: the earlier draft is restored and a toast gives
+  the reason. It used to replace the user's edited draft with a failed card.
+- **Same email in the contact form** shows a warning naming the other contact; saving
+  still works (two people can share an address).
+- **"Added N templates"** counts templates (families), not language versions.
+- **No key is a normal way to work**: the setup checklist no longer needs a key to be
+  complete (`SETUP_REQUIRED`), and the no-key wording says drafts go through the
+  user's own AI chat. The website copy names seven languages, Open in email and the
+  free chat option.
+- **Website on phones**: the hero letter sits higher so it doesn't run under the
+  headline, and the Due timeline drops its bar column so the table isn't cut off.
 

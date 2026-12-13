@@ -22,7 +22,7 @@ describe('templates', () => {
     await ensureTemplatesSeeded();
     await db.templates.update('builtin-spring-checkin-en', { subject: 'Edited' });
     await db.templates.bulkDelete(['builtin-holiday-en', 'builtin-holiday-fr']);
-    expect(await restoreBuiltInTemplates()).toBe(2);
+    expect(await restoreBuiltInTemplates()).toBe(1); // one template, in both languages
     expect((await db.templates.get('builtin-spring-checkin-en'))?.subject).toBe('Edited');
     expect(await restoreBuiltInTemplates()).toBe(0);
   });
