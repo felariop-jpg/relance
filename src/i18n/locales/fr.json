@@ -1558,5 +1558,21 @@
     "part_one": "Partie {{n}} sur {{total}} : {{count}} personne",
     "part_other": "Partie {{n}} sur {{total}} : {{count}} personnes",
     "part_many": "Partie {{n}} sur {{total}} : {{count}} personnes"
+  },
+  "samples": {
+    "clear": "Effacer les contacts d’exemple",
+    "clearExamples": "Effacer les brouillons d’exemple",
+    "clearHint_one": "Retire le contact d’exemple inventé et les brouillons écrits pour lui. Vos propres contacts restent, et vous pouvez annuler.",
+    "clearHint_other": "Retire les {{count}} contacts d’exemple inventés et les brouillons écrits pour eux. Vos propres contacts restent, et vous pouvez annuler.",
+    "clearExamplesHint_one": "Retire le brouillon d’exemple écrit pendant la visite. Vos propres brouillons restent, et vous pouvez annuler.",
+    "clearExamplesHint_other": "Retire les {{count}} brouillons d’exemple écrits pendant la visite. Vos propres brouillons restent, et vous pouvez annuler.",
+    "strip_one": "Vous essayez Relance avec un contact d’exemple inventé.",
+    "strip_other": "Vous essayez Relance avec {{count}} contacts d’exemple inventés.",
+    "stripExamples_one": "Le brouillon d’exemple de la visite est toujours là.",
+    "stripExamples_other": "Les {{count}} brouillons d’exemple de la visite sont toujours là.",
+    "clearHint_many": "Retire les {{count}} contacts d’exemple inventés et les brouillons écrits pour eux. Vos propres contacts restent, et vous pouvez annuler.",
+    "clearExamplesHint_many": "Retire les {{count}} brouillons d’exemple écrits pendant la visite. Vos propres brouillons restent, et vous pouvez annuler.",
+    "strip_many": "Vous essayez Relance avec {{count}} contacts d’exemple inventés.",
+    "stripExamples_many": "Les {{count}} brouillons d’exemple de la visite sont toujours là."
   }
 }

@@ -1507,5 +1507,17 @@
     "nobody": "Nobody here can get this template.",
     "part_one": "Part {{n}} of {{total}}: {{count}} person",
     "part_other": "Part {{n}} of {{total}}: {{count}} people"
+  },
+  "samples": {
+    "clear": "Clear sample contacts",
+    "clearExamples": "Clear example drafts",
+    "clearHint_one": "Removes the made-up sample contact and the drafts written for it. Your own contacts stay, and you can undo this.",
+    "clearHint_other": "Removes the {{count}} made-up sample contacts and the drafts written for them. Your own contacts stay, and you can undo this.",
+    "clearExamplesHint_one": "Removes the example draft the tour wrote. Your own drafts stay, and you can undo this.",
+    "clearExamplesHint_other": "Removes the {{count}} example drafts the tour wrote. Your own drafts stay, and you can undo this.",
+    "strip_one": "You’re trying Relance with a made-up sample contact.",
+    "strip_other": "You’re trying Relance with {{count}} made-up sample contacts.",
+    "stripExamples_one": "The tour’s example draft is still here.",
+    "stripExamples_other": "The tour’s {{count}} example drafts are still here."
   }
 }

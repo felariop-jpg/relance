@@ -29,7 +29,7 @@ At the top of the welcome screen, Relance asks **What are your follow-ups for?**
 
 Below that are three choices.
 
-- **To try Relance first:** click **Show me with sample contacts**. Relance adds twelve made-up people, writes three example drafts for them and opens **Review**, so you can see what a draft looks like. When you're ready for your own contacts, the **Contacts** page shows a banner: click **Start with my own contacts** to remove the made-up people and their drafts.
+- **To try Relance first:** click **Show me with sample contacts**. Relance adds twelve made-up people, writes three example drafts for them and opens **Review**, so you can see what a draft looks like. When you're ready for your own contacts, click **Clear sample contacts** at the top right (on a phone or a smaller screen, just under the tabs). It removes the made-up people and their drafts, keeps anything of your own, and stays there for as long as sample contacts are in Relance.
 - **To import your spreadsheet:** click **Use my own contacts**, then follow the steps under "Importing a spreadsheet" below.
 - **To start empty:** click **Start with an empty list**, then add contacts one by one with **Add contact**.
 

@@ -581,7 +581,8 @@ README notes that swapping models is a one-line change.
   language=fr` pre-filter Contacts; `?action=import|add` opens the dialog once (then
   removed from the URL); `#/settings?section=<id>` scrolls to a section.
 - **Header**: "Demo mode" / "AI connected" badge (key present, not verified; hidden
-  under 640 px where the demo banner says it), EN/FR, and a "?" Help menu (Show me
+  under 640 px where the demo banner says it; see "Clearing sample data" for when the
+  no-key badge shows), EN/FR, and a "?" Help menu (Show me
   around, Getting started guide, Privacy). `Menu` is a disclosure (not an ARIA menu):
   Escape/outside click/tabbing away close it and focus returns to its button.
   Selected tab = neutral grey background; focus ring only on `:focus-visible`.
@@ -787,4 +788,18 @@ README notes that swapping models is a one-line change.
 - **Due now links to Templates** under Coming up, to change months and audiences.
 - **Phones**: the six tabs sit in a 3×2 grid below 640 px (they no longer fit one
   line); the underline already follows the current tab's row.
+
+### Clearing sample data (owner request, Dec 2026)
+- **"Clear sample contacts" stays in view** while sample contacts (or the tour's
+  example drafts) are in Relance: a chip at the top right of the header from
+  1280 px, and below that a strip under the header. It can't be dismissed (nobody
+  keeps made-up contacts), hides during the tour, uses the same
+  `clearTourLeftovers` as the Contacts banner (own contacts untouched, Undo toast)
+  and opens Contacts. `useSampleLeftovers` is computed once in App.
+- **Dismissing the Contacts banner no longer forgets the tour's examples**
+  (`tourExampleIds` stays), so the header button can still remove them.
+- **Header room**: tab gaps are tighter below 1280 px, and with no key the
+  "Example drafts" badge shows only from 1536 px and never beside the Clear chip
+  (the banner under the header already says it), so the header stays one row in
+  English and French from 1024 px.
 

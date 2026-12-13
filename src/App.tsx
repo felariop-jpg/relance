@@ -15,6 +15,7 @@ import { ReviewScreen } from './screens/review/ReviewScreen';
 import { TemplatesScreen } from './screens/templates/TemplatesScreen';
 import { SettingsScreen } from './screens/settings/SettingsScreen';
 import { Toaster } from './components/Toaster';
+import { ClearSamplesChip, ClearSamplesStrip, useSampleLeftovers } from './components/ClearSamples';
 import { DemoBanner } from './components/DemoBanner';
 import { OtherTabsNotice } from './components/OtherTabsNotice';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -82,6 +83,7 @@ export function App() {
   const tour = useTour();
   const contactCount = useLiveQuery(() => db.contacts.count(), []);
   const hasKey = settings.apiKey.trim() !== '';
+  const leftovers = useSampleLeftovers();
   const onSite = isSiteRoute(route);
   const { navList, navBar } = useNavIndicator(`${route}|${i18n.language}|${ROUTES.map((r) => counts[r]).join(',')}|${onSite}`);
 
@@ -137,7 +139,7 @@ export function App() {
             <span className="font-display text-lg font-medium">{t('app.name')}</span>
           </a>
           <nav aria-label={t('nav.label')} className="order-last w-full self-stretch sm:order-none sm:w-auto">
-            <ul ref={navList} className="relative grid h-full grid-cols-3 gap-x-3 sm:flex sm:flex-wrap sm:justify-start sm:gap-x-7">
+            <ul ref={navList} className="relative grid h-full grid-cols-3 gap-x-3 sm:flex sm:flex-wrap sm:justify-start sm:gap-x-5 xl:gap-x-7">
               {ROUTES.map((r) => (
                 <li key={r} className="flex">
                   <a
@@ -163,10 +165,11 @@ export function App() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-2 py-3">
+            <ClearSamplesChip leftovers={leftovers} />
             <a
               href={href('settings', { section: 'ai' })}
               title={hasKey ? t('header.connectedHint') : t('header.demoHint')}
-              className="hidden items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-stone-800 outline-none hover:bg-stone-200 focus-visible:ring-2 focus-visible:ring-accent-600 sm:inline-flex"
+              className={`hidden items-center gap-1.5 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-stone-800 outline-none hover:bg-stone-200 focus-visible:ring-2 focus-visible:ring-accent-600 ${hasKey ? 'sm:inline-flex' : leftovers ? '' : '2xl:inline-flex'}`}
             >
               <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${hasKey ? 'bg-emerald-600' : 'bg-signal'}`} />
               {hasKey ? t('header.connected') : t('header.demo')}
@@ -239,6 +242,7 @@ export function App() {
           </div>
         </div>
       </header>
+      <ClearSamplesStrip leftovers={leftovers} />
       <DemoBanner />
       <OtherTabsNotice />
 
